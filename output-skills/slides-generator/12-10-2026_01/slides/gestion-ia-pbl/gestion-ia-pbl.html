@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de proyectos con IA en el PBL Transaccional</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="../../dist/main.css">
+  <style>
+    body { margin: 0; background: #1a1a2e; }
+    .reveal .slides { overflow: visible; }
+    .reveal-viewport { background: #1a1a2e; }
+    /* Componentes propios de esta presentación */
+    .row-card { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid #CECFD4; border-radius:8px; padding:10px 14px; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+    .row-card .ri { flex-shrink:0; width:40px; height:40px; display:flex; align-items:center; justify-content:center; }
+    .row-card .rt { flex:1; min-width:0; font-size:17px; line-height:23px; color:#393939; }
+    .row-card .rt b { display:block; font-size:18px; color:#5454E9; margin-bottom:2px; }
+    .stack { display:flex; flex-direction:column; gap:12px; }
+    .bcard { background:#fff; border:1px solid #CECFD4; border-left:5px solid #5454E9; border-radius:8px; padding:14px 16px; box-shadow:0 3px 10px rgba(0,0,0,0.05); }
+    .bcard h3 { display:flex; align-items:center; gap:10px; margin:0 0 6px 0; font-size:20px; color:#5454E9; }
+    .bcard p { margin:0; font-size:17px; line-height:24px; color:#393939; }
+    .bcard.green { border-left-color:#4CB979; } .bcard.green h3 { color:#2f9a5c; }
+    .bcard.orange { border-left-color:#E9683B; } .bcard.orange h3 { color:#E9683B; }
+    .bcard.purple { border-left-color:#865CF0; } .bcard.purple h3 { color:#865CF0; }
+    .roles-table { width:100%; max-width:100%; box-sizing:border-box; border-collapse:collapse; font-size:16px; line-height:21px; }
+    .roles-table th { background:#5454E9; color:#fff; text-align:left; padding:8px 12px; font-size:15px; }
+    .roles-table td { padding:7px 12px; border-bottom:1px solid #e4e4ee; vertical-align:top; }
+    .roles-table td:first-child { font-weight:700; color:#393939; width:27%; }
+    .roles-table tr:nth-child(even) td { background:#f7f7fe; }
+    .chips { display:flex; gap:14px; margin-top:14px; }
+    .chip { flex:1; display:flex; align-items:center; gap:10px; background:rgba(84,84,233,0.07); border-radius:8px; padding:8px 12px; font-size:15px; line-height:20px; color:#393939; }
+    .chip svg { flex-shrink:0; }
+    .card-list { list-style:none; padding-left:0 !important; margin:0; }
+    .card-list li { position:relative; padding-left:20px; margin-bottom:7px !important; font-size:16px !important; line-height:22px !important; }
+    .card-list li::before { content:''; position:absolute; left:2px; top:8px; width:8px; height:8px; border-radius:2px; background:currentColor; opacity:0.55; }
+    .card-list li.note { padding-left:0; margin-top:10px; font-weight:700; }
+    .card-list li.note::before { display:none; }
+    .q-row { display:flex; align-items:flex-start; gap:14px; margin-bottom:13px; }
+    .q-num { flex-shrink:0; width:32px; height:32px; border-radius:50%; background:#865CF0; color:#fff; font-weight:700; font-size:16px; display:flex; align-items:center; justify-content:center; }
+    .q-txt { font-size:17px; line-height:23px; color:#393939; padding-top:4px; }
+    .caption { font-size:15px; color:#5f6066; text-align:center; margin-top:6px; }
+  </style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides" id="icesi-slides"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="../../dist/main.js"></script>
+
+<script>
+  // ── Iconos SVG (sin emojis) ─────────────────────────────────────
+  const C = { blue:'#5454E9', purple:'#865CF0', green:'#4CB979', orange:'#E9683B', dark:'#393939', yellow:'#E4EB60' };
+  const S = 'stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  function ic(color, inner, size) {
+    size = size || 36;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" fill="${color}"/>${inner}</svg>`;
+  }
+  const G = {
+    gear:   `<circle cx="18" cy="18" r="5" ${S}/><line x1="18" y1="7" x2="18" y2="10" ${S}/><line x1="18" y1="26" x2="18" y2="29" ${S}/><line x1="7" y1="18" x2="10" y2="18" ${S}/><line x1="26" y1="18" x2="29" y2="18" ${S}/><line x1="10.5" y1="10.5" x2="12.5" y2="12.5" ${S}/><line x1="23.5" y1="23.5" x2="25.5" y2="25.5" ${S}/><line x1="25.5" y1="10.5" x2="23.5" y2="12.5" ${S}/><line x1="10.5" y1="25.5" x2="12.5" y2="23.5" ${S}/>`,
+    balance:`<line x1="18" y1="9" x2="18" y2="27" ${S}/><line x1="9" y1="13" x2="27" y2="13" ${S}/><path d="M9 13 L6 20 L12 20 Z" ${S}/><path d="M27 13 L24 20 L30 20 Z" ${S}/><line x1="13" y1="27" x2="23" y2="27" ${S}/>`,
+    cycles: `<circle cx="18" cy="18" r="10" ${S}/><circle cx="18" cy="18" r="4" ${S}/><polyline points="26,10 28,8 28,12" ${S}/>`,
+    alert:  `<path d="M18 8 L29 27 L7 27 Z" ${S}/><line x1="18" y1="15" x2="18" y2="21" ${S}/><circle cx="18" cy="24" r="0.8" fill="white"/>`,
+    doc:    `<rect x="11" y="8" width="14" height="19" rx="2" ${S}/><line x1="14" y1="13" x2="22" y2="13" ${S}/><line x1="14" y1="17" x2="22" y2="17" ${S}/><line x1="14" y1="21" x2="19" y2="21" ${S}/>`,
+    lens:   `<circle cx="16" cy="16" r="6" ${S}/><line x1="20.5" y1="20.5" x2="27" y2="27" ${S}/>`,
+    hero:   `<circle cx="13" cy="11" r="3" ${S}/><path d="M8 26 L8 20 Q8 16 13 16 Q18 16 18 20 L18 26" ${S}/><rect x="21" y="9" width="7" height="5" rx="1" ${S}/><rect x="21" y="15.5" width="7" height="5" rx="1" ${S}/><rect x="21" y="22" width="7" height="5" rx="1" ${S}/>`,
+    puzzle: `<rect x="8" y="12" width="10" height="12" rx="2" ${S}/><rect x="18" y="12" width="10" height="12" rx="2" ${S}/><circle cx="18" cy="18" r="2" fill="white"/>`,
+    person: `<circle cx="18" cy="12" r="4" ${S}/><path d="M10 28 Q10 19 18 19 Q26 19 26 28" ${S}/>`,
+    rotate: `<path d="M26 18 A8 8 0 1 1 22 11" ${S}/><polyline points="21,7 23,11 19,13" ${S}/>`,
+    chat:   `<path d="M9 10 H27 V22 H17 L12 27 V22 H9 Z" ${S}/>`,
+    cal:    `<rect x="9" y="11" width="18" height="16" rx="2" ${S}/><line x1="9" y1="16" x2="27" y2="16" ${S}/><line x1="14" y1="8" x2="14" y2="12" ${S}/><line x1="22" y1="8" x2="22" y2="12" ${S}/>`,
+    flag:   `<line x1="11" y1="8" x2="11" y2="28" ${S}/><path d="M11 9 H25 L22 14 L25 19 H11" ${S}/>`,
+    group:  `<circle cx="12" cy="13" r="3" ${S}/><circle cx="24" cy="13" r="3" ${S}/><circle cx="18" cy="11" r="3" ${S}/><path d="M7 26 Q7 19 12 19" ${S}/><path d="M29 26 Q29 19 24 19" ${S}/><path d="M12 27 Q12 18 18 18 Q24 18 24 27" ${S}/>`,
+    lock:   `<rect x="11" y="17" width="14" height="10" rx="2" ${S}/><path d="M14 17 V13 A4 4 0 0 1 22 13 V17" ${S}/>`,
+    wrench: `<path d="M23 9 A5 5 0 0 0 19 16 L10 25 L12 27 L21 18 A5 5 0 0 0 27 13 L24 15 L21 15 L21 12 Z" ${S}/>`,
+    plus:   `<line x1="18" y1="10" x2="18" y2="26" ${S}/><line x1="10" y1="18" x2="26" y2="18" ${S}/>`
+  };
+  function row(color, glyph, title, text) {
+    return `<div class="row-card"><div class="ri">${ic(color, glyph, 40)}</div><div class="rt"><b>${title}</b>${text}</div></div>`;
+  }
+
+  // ── SVG: flujo de spec-kit (barra lateral azul) ─────────────────
+  const F = "font-family=\"'Plus Jakarta Sans', sans-serif\"";
+  function node(y, label, sub, tag, tagColor) {
+    return `<rect x="10" y="${y}" width="240" height="64" rx="10" fill="#FFFFFF"/>
+      <text x="130" y="${y+28}" text-anchor="middle" fill="${C.blue}" font-size="18" font-weight="700" ${F}>${label}</text>
+      <text x="130" y="${y+49}" text-anchor="middle" fill="#5f6066" font-size="13" ${F}>${sub}</text>
+      <rect x="266" y="${y+17}" width="104" height="30" rx="15" fill="${tagColor}"/>
+      <text x="318" y="${y+37}" text-anchor="middle" fill="${C.dark}" font-size="13" font-weight="700" ${F}>${tag}</text>`;
+  }
+  function arrow(y) {
+    return `<line x1="130" y1="${y}" x2="130" y2="${y+22}" stroke="#FFFFFF" stroke-width="3"/><polyline points="122,${y+14} 130,${y+23} 138,${y+14}" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  const flowSVG = `<svg width="380px" height="470px" viewBox="0 0 380 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+    ${node(0,   'Constitución',    'principios del proyecto',   'decide', C.yellow)}${arrow(66)}
+    ${node(92,  'Especificación',  'qué y por qué',             'decide', C.yellow)}${arrow(158)}
+    ${node(184, 'Plan',            'cómo: diseño técnico',      'decide', C.yellow)}${arrow(250)}
+    ${node(276, 'Tareas',          'descomposición',            'revisa', '#FFFFFF')}${arrow(342)}
+    ${node(368, 'Implementación',  'la hace el agente',         'verifica', '#BFEBD0')}
+    <text x="190" y="462" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700" ${F}>Etiqueta = lo que hace una persona</text>
+  </svg>`;
+
+  // ── SVG: reparto vertical por funcionalidad ─────────────────────
+  const layers = [['Interfaz', 40], ['Lógica transaccional', 92], ['Base de datos', 144]];
+  const stripes = [C.blue, C.purple, C.green, C.orange];
+  let vSVG = `<svg width="560px" height="200px" viewBox="0 0 560 200" fill="none" xmlns="http://www.w3.org/2000/svg">`;
+  layers.forEach(([l, y]) => { vSVG += `<rect x="0" y="${y}" width="560" height="44" rx="6" fill="#F1F1F8"/><text x="10" y="${y+27}" fill="${C.dark}" font-size="13" font-weight="700" ${F}>${l}</text>`; });
+  stripes.forEach((col, i) => {
+    const x = 170 + i * 98;
+    vSVG += `<rect x="${x}" y="30" width="70" height="166" rx="8" fill="${col}" opacity="0.88"/>
+      <text x="${x+35}" y="20" text-anchor="middle" fill="${col}" font-size="13" font-weight="700" ${F}>Func. ${i+1}</text>`;
+  });
+  vSVG += `</svg>`;
+
+  // ── SVG: agenda del weekly (20 min) ─────────────────────────────
+  const agenda = [['Compromisos',3,C.blue],['Defensa corta',7,C.orange],['Métricas',4,C.purple],['Riesgos',3,C.green],['Próximos',3,C.dark]];
+  let ax = 14, aSVG = `<svg width="600px" height="120px" viewBox="0 0 608 120" fill="none" xmlns="http://www.w3.org/2000/svg">`;
+  agenda.forEach(([l, m, col]) => {
+    const w = m * 29;
+    aSVG += `<rect x="${ax}" y="${l==='Defensa corta'?4:14}" width="${w-4}" height="${l==='Defensa corta'?62:52}" rx="8" fill="${col}"/>
+      <text x="${ax+(w-4)/2}" y="47" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700" ${F}>${m}'</text>
+      <text x="${ax+(w-4)/2}" y="92" text-anchor="middle" fill="${col}" font-size="14" font-weight="700" ${F}>${l}</text>`;
+    ax += w;
+  });
+  aSVG += `<text x="304" y="116" text-anchor="middle" fill="#5f6066" font-size="13" ${F}>~20 minutos por equipo</text></svg>`;
+
+  const slides = [
+
+    // 1 ─ Portada
+    icesi.titleSlideA(
+      'Gestión de proyectos con IA<br>en el PBL Transaccional',
+      'Propuesta de roles y seguimiento · borrador para discusión'
+    ),
+
+    // 2 ─ Qué cambia con SDD e IA
+    icesi.slideSidebarLeftBlue(
+      'Qué cambia con SDD e IA',
+      `<div class="stack" style="margin-top:-30px;">
+        ${row(C.blue,   G.gear,    'Producir cuesta poco', 'HU, diagramas, código y pruebas los genera el agente en minutos.')}
+        ${row(C.green,  G.balance, 'El valor se mueve', 'Entender el problema, decidir, priorizar y verificar.')}
+        ${row(C.purple, G.cycles,  'Modelo híbrido', 'Sprints por fuera; una especificación por funcionalidad por dentro.')}
+        ${row(C.orange, G.alert,   'Riesgo principal', 'Un producto que funciona, pero que el estudiante no entiende ni defiende.')}
+      </div>`,
+      { type: 'graphic', html: flowSVG }
+    ),
+
+    // 3 ─ Roles por funcionalidad
+    icesi.slideTwoCols(
+      'Roles — capa 1: por funcionalidad',
+      `<div class="stack">
+        <div class="bcard"><h3>${ic(C.blue, G.doc, 30)} Dueño de especificación</h3>
+          <p>Especifica la funcionalidad, revisa el plan del agente, dirige la implementación y la defiende. <b>Mínimo 1 por integrante por sprint.</b></p></div>
+        <div class="bcard green"><h3>${ic(C.green, G.lens, 30)} Revisor</h3>
+          <p>Revisa la especificación y el PR de <b>otro</b> integrante. Lo aprueba y responde por él.</p></div>
+        <p style="font-size:16px; line-height:22px; margin:2px 0 0 0;">Todos los integrantes tienen esta capa. Un rol transversal <b>no exime</b> de ser dueño.</p>
+      </div>`,
+      `<div class="bcard orange"><h3>${ic(C.orange, G.hero, 30)} El riesgo del héroe</h3>
+        <p>Con un agente, una persona puede construir casi todo. Por eso el reparto es <b>vertical por funcionalidad</b>, no por capas: así todos tocan el núcleo transaccional.</p></div>
+       <div style="margin-top:14px;">${vSVG}</div>
+       <div class="caption">Cada integrante es dueño de funcionalidades completas, de la BD a la interfaz.</div>`
+    ),
+
+    // 4 ─ Roles transversales
+    icesi.slideStandard(
+      'Roles — capa 2: transversales',
+      `<table class="roles-table">
+        <tr><th>Rol (uno por persona)</th><th>Responsabilidad</th><th>Evidencia</th></tr>
+        <tr><td>Dueño de producto / enlace con el cliente</td><td>Relación con el cliente, backlog, priorización (MoSCoW), aceptación</td><td>Backlog priorizado, actas con el cliente</td></tr>
+        <tr><td>Facilitador</td><td>Reuniones e impedimentos, tablero, burndown y valor ganado</td><td>Actas, tablero al día, métricas</td></tr>
+        <tr><td>Arquitecto / guardián de la constitución</td><td>Constitución, arquitectura de referencia, esquema de BD, configuración del agente</td><td><code>constitution.md</code>, ADR</td></tr>
+        <tr><td>Calidad</td><td>Plan de pruebas, trazabilidad de criterios a pruebas, análisis estático</td><td>Reporte de calidad por sprint</td></tr>
+        <tr><td>Integrador / DevOps</td><td>Ramas, CI/CD, ambientes y despliegue</td><td><i>Pipeline</i> y ambiente desplegado</td></tr>
+      </table>
+      <div class="chips">
+        <div class="chip">${ic(C.blue, G.puzzle, 30)}<span><b>Equipos de 4:</b> Calidad + Integración = "Calidad y entrega"</span></div>
+        <div class="chip">${ic(C.purple, G.person, 30)}<span><b>Primera asignación</b> según Belbin (fortalezas)</span></div>
+        <div class="chip">${ic(C.green, G.rotate, 30)}<span><b>Rotación</b> en cada sprint: 4 periodos, 3–4 roles por persona</span></div>
+      </div>`
+    ),
+
+    // 5 ─ Seguimiento semanal
+    icesi.slideTwoCols(
+      'Seguimiento semanal (weekly)',
+      `<h3 style="margin:0 0 10px 0;">Tres ritmos</h3>
+       <div class="stack">
+        ${row(C.purple, G.chat, 'Check-in asíncrono', 'Del equipo, 2–3 veces por semana. Reemplaza las dailies presenciales.')}
+        ${row(C.blue,   G.cal,  'Weekly presencial', '~20 min por equipo. Alternan profesor del curso y líder técnico.')}
+        ${row(C.green,  G.flag, 'Cierre de sprint', 'Review con el cliente y retro: semanas 6, 9, 12 y 16.')}
+       </div>`,
+      `<h3 style="margin:0 0 10px 0;">Agenda del weekly</h3>
+       ${aSVG}
+       <div class="stack" style="margin-top:14px;">
+        <div class="bcard orange"><p><b>Defensa corta:</b> una especificación o PR elegido <b>al azar</b>, explicado por un integrante elegido <b>al azar</b>.</p></div>
+        <div class="bcard"><p><b>Antes:</b> informe semanal de una página en el repositorio, 24 h antes.</p></div>
+       </div>`
+    ),
+
+    // 6 ─ Rúbrica del weekly
+    icesi.slideCards('Rúbrica del weekly', [
+      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.group, 26), title:'Grupales (por equipo)',
+        body:`<ul class="card-list" style="color:${C.blue}">
+          <li style="color:#393939">Preparación del informe</li>
+          <li style="color:#393939">Cumplimiento de compromisos</li>
+          <li style="color:#393939">Estado y métricas</li>
+          <li style="color:#393939">Riesgos e impedimentos</li>
+          <li style="color:#393939">Gestión y equipo <i>o</i> proceso técnico, según quién conduce</li>
+          <li class="note" style="color:${C.blue}">Van a la nota de proceso del sprint</li></ul>` },
+      { color:'purple', icon: ic('rgba(255,255,255,0.25)', G.person, 26), title:'Individuales · escala 0–3',
+        body:`<ul class="card-list" style="color:${C.purple}">
+          <li style="color:#393939">Defensa corta (quien fue elegido)</li>
+          <li style="color:#393939">Compromisos propios cumplidos</li>
+          <li style="color:#393939">Participación</li>
+          <li class="note" style="color:${C.purple}">Van al factor individual del sprint</li></ul>` },
+      { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.alert, 26), title:'Señales de alerta',
+        body:`<ul class="card-list" style="color:${C.orange}">
+          <li style="color:#393939">El héroe concentra el trabajo</li>
+          <li style="color:#393939">PR aprobados sin revisión</li>
+          <li style="color:#393939">Especificación desactualizada</li>
+          <li style="color:#393939">Pruebas que confirman el código y no la especificación</li>
+          <li style="color:#393939">Nadie más puede explicar el código</li>
+          <li class="note" style="color:${C.orange}">No califican: se registran y se tratan</li></ul>` }
+    ]),
+
+    // 7 ─ Unidad 1
+    icesi.slideCards('Unidad 1: qué se mantiene, ajusta y agrega', [
+      { color:'green', icon: ic('rgba(255,255,255,0.25)', G.lock, 26), title:'Se mantiene',
+        body:`<ul class="card-list" style="color:${C.green}">
+          <li style="color:#393939">Tuckman y Belbin</li>
+          <li style="color:#393939">Enfoques de proyecto y reuniones</li>
+          <li style="color:#393939">Interesados y OKR</li>
+          <li style="color:#393939">Elicitación con el cliente</li>
+          <li style="color:#393939">HU, criterios de aceptación y MoSCoW</li>
+          <li style="color:#393939">Gestión de riesgos</li></ul>` },
+      { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.wrench, 26), title:'Se ajusta',
+        body:`<ul class="card-list" style="color:${C.orange}">
+          <li style="color:#393939">EDT de producto y roadmap por sprint</li>
+          <li style="color:#393939">Ruta crítica y presupuesto sobre hitos</li>
+          <li style="color:#393939">Puntos de historia y velocidad: se enseñan <b>y se discute su distorsión con IA</b></li>
+          <li style="color:#393939">Estimación por incertidumbre y esfuerzo de revisión</li>
+          <li style="color:#393939">Sale TSP</li></ul>` },
+      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.plus, 26), title:'Se agrega',
+        body:`<ul class="card-list" style="color:${C.blue}">
+          <li style="color:#393939">SDD como enfoque híbrido</li>
+          <li style="color:#393939">Constitución del proyecto y acuerdos de IA</li>
+          <li style="color:#393939">Roles de un equipo con IA</li>
+          <li style="color:#393939">Definition of Ready / Done de una especificación</li>
+          <li style="color:#393939">Invariantes de negocio en las especificaciones</li></ul>` }
+    ]),
+
+    // 8 ─ Preguntas
+    icesi.slideSidebarLeftPurple(
+      'Necesitamos sus aportes',
+      `<div style="margin-top:-40px;">
+        <div class="q-row"><div class="q-num">1</div><div class="q-txt">¿Equipos de 4–5 con 5 roles transversales son adecuados? ¿Rotar en cada sprint o cada dos?</div></div>
+        <div class="q-row"><div class="q-num">2</div><div class="q-txt">¿Cómo enseñar puntos de historia, velocidad y valor ganado cuando la IA distorsiona la estimación?</div></div>
+        <div class="q-row"><div class="q-num">3</div><div class="q-txt">¿La rúbrica del weekly debe tener peso en la nota o ser solo evidencia?</div></div>
+        <div class="q-row"><div class="q-num">4</div><div class="q-txt">¿Jira o GitHub Projects como herramienta de seguimiento?</div></div>
+        <div class="q-row"><div class="q-num">5</div><div class="q-txt">¿Qué talleres del bloque (gestión del tiempo, presentaciones efectivas) pueden apoyar el curso?</div></div>
+      </div>`,
+      { type: 'icons', items: [
+        { icon: ic('rgba(255,255,255,0.22)', G.group, 28), label: 'Roles' },
+        { icon: ic('rgba(255,255,255,0.22)', G.cal, 28),   label: 'Seguimiento' },
+        { icon: ic('rgba(255,255,255,0.22)', G.doc, 28),   label: 'Unidad 1' }
+      ]}
+    )
+  ];
+
+  document.getElementById('icesi-slides').innerHTML = slides.join('\n');
+  icesi.init();
+</script>
+</body>
+</html>

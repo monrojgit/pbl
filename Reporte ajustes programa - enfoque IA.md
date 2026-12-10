@@ -1,0 +1,442 @@
+# Ajustes al programa del curso para el enfoque de desarrollo con IA
+
+**Curso:** Arquitectura e Ingeniería de Software para Sistemas Transaccionales (PBL) · 2027-1
+**Documento revisado:** `arquitectura_e_ingenieria_de_software_para_sistemas_transaccionales_pbl.docx`
+**Contrastado con:** `PBL Trx - PBL.xlsx` (DistribucionTiempos, Pre-Planeador, Evaluaciones)
+**Propósito:** base de discusión para la próxima reunión del equipo docente.
+
+---
+
+## 1. Contexto
+
+El curso se desarrollará con **desarrollo guiado por especificaciones (SDD)** usando **spec-kit** y agentes de IA. Cada funcionalidad recorre el ciclo *constitución → especificación → aclaración → plan → tareas → implementación*. El equipo escribe y revisa especificaciones y el agente genera la mayor parte del código.
+
+Este enfoque cambia dónde está el esfuerzo y qué hay que evaluar:
+
+- **Producir** artefactos (HU, diagramas, código, pruebas) cuesta poco.
+- Lo que gana valor es **entender el problema, decidir, priorizar y verificar** lo que genera el agente.
+- El riesgo principal es que el estudiante entregue un producto que funciona pero que **no entiende ni puede defender**.
+
+El programa actual ya menciona la IA en RAA2 y RAA4 y define niveles de uso. Sin embargo, **no describe el enfoque SDD en ninguna parte**, y varias decisiones de evaluación no son coherentes con que el código lo escriba un agente.
+
+### Perfil de entrada de los estudiantes
+
+Los estudiantes están en sexto semestre. Lo que ya saben define qué se puede delegar a la IA y qué conviene que intenten primero.
+
+| Curso previo o paralelo | Lo que aporta | Implicación para este curso |
+|---|---|---|
+| Dos cursos de ingeniería de software | Requisitos, HU, casos de uso, diagramas de clases y de secuencia | La notación y el modelado básico no se reenseñan; se pueden delegar a la IA y revisar. |
+| Sistemas intensivos en datos | Modelo de datos relacional | El modelo de datos lo construyen ellos **completo**, no como boceto, y lo comparan con el de la IA. La Unidad 3 debe evitar repetir modelado y gestión de RDBMS ya vistos. |
+| Seminario de ingeniería de software | Búsqueda y análisis de información con IA, fundamentos de computación en la nube, desarrollo asistido por IA con asistentes de consola, y frontend con SDD | El uso del agente y SDD no son nuevos: se reduce el tiempo de introducción. Lo nuevo es el ciclo completo de spec-kit aplicado a lógica de negocio y transacciones, sobre un backend propio. Revisar el solapamiento con la Unidad 4 (frontend) y aprovechar la base de nube para el despliegue. |
+| Ingesoft 3 (en paralelo) | Arquitectura de software | Al inicio todavía no la han visto: el curso entrega una arquitectura de referencia y luego se coordinan ADR con Ingesoft 3 (ver 3.7, Unidad 2). |
+
+**Invariantes de negocio (aporte propio de este curso).** Se propone que las especificaciones de cada funcionalidad declaren los **invariantes de negocio** que las transacciones deben preservar. Ejemplos: "el saldo nunca es negativo" o "el inventario reservado no supera el disponible". Esto conecta directamente con la C de ACID: una transacción consistente lleva el sistema de un estado que cumple los invariantes a otro que también los cumple. Además, esos invariantes se convierten en pruebas verificables del código que genera el agente. Es un tema que hay que enseñar explícitamente (Unidad 1 o 3).
+
+---
+
+## 2. Resumen: los ajustes más importantes
+
+| # | Ajuste | Sección | Prioridad |
+|---|---|---|---|
+| 1 | Describir el enfoque SDD / spec-kit en la introducción y la metodología. Hoy no aparece. | Introducción, Metodología | Alta |
+| 2 | Revisar los niveles de IAG de las evaluaciones. Algunos son incompatibles con el enfoque (p. ej., "Configuración del ambiente" en nivel 2). | Evaluación | Alta |
+| 3 | Definir cómo se calcula el **factor individual** de los sprints (45 % de la nota) cuando los commits los genera un agente. | Evaluación | Alta |
+| 4 | Darle a los **talleres disciplinares** nivel de IAG y peso en la nota. Hoy el programa dice que los expertos evalúan con talleres, pero no tienen porcentaje. | Evaluación | Alta |
+| 5a | Definir la **organización de los equipos**: autogestión con reparto por funcionalidad (dueño y revisor por especificación) y mínimos del curso para evitar que una persona haga todo con el agente. | Metodología | Alta |
+| 5b | Ampliar los acuerdos de IAG con reglas propias del curso: herramienta, registro, qué no se delega, privacidad de los datos del cliente y equidad de acceso. | Acuerdos IAG | Alta |
+| 6 | Cubrir dos vacíos de saberes: **arquitectura** (el curso se llama "Arquitectura…" pero ninguna unidad la desarrolla) y **despliegue / CI-CD** (RAA6 no tiene saberes asociados). | Unidades | Alta |
+| 6b | Definir la estrategia de diseño: los estudiantes **intentan primero** las decisiones transaccionales, las comparan con la propuesta de la IA y delegan lo que ya dominan (UML, CRUD). Coordinar la arquitectura con Ingesoft 3. | Unidad 2, Evaluación | Alta |
+| 6c | Definir la estrategia de diseño de la BD en tres niveles: modelo conceptual completo en equipo (Sprint 0), esquema del núcleo transaccional antes de la primera funcionalidad y extensión por sprint con migraciones revisadas por el arquitecto. | Unidad 2, Unidad 3 | Alta |
+| 7 | Incorporar en cada unidad la **verificación de lo generado por IA** como saber explícito. | Unidades 1–5 | Media |
+| 8 | Actualizar la bibliografía (2004–2018) y agregar spec-kit, PMBOK 8, Scrum Guide 2020 y SWEBOK v4. | Medios educativos | Media |
+| 9 | Corregir inconsistencias entre el programa y el Excel de planeación (ver sección 4). | Varias | Media |
+
+---
+
+## 3. Análisis por sección
+
+### 3.1 Introducción y objetivo general
+
+**Situación actual.** Describe el ciclo de vida completo (análisis, diseño, implementación, pruebas, despliegue y operación) y el énfasis transaccional. No menciona la IA, el enfoque SDD ni spec-kit, aunque son el rasgo distintivo del curso.
+
+**Ajuste propuesto.**
+- Agregar un párrafo que explique que el proyecto se desarrolla con SDD apoyado en agentes de IA, y que el foco formativo es la capacidad de especificar, decidir, verificar y justificar.
+- En el objetivo general, agregar algo como: "…apoyándose de manera responsable y verificable en herramientas de IA generativa a lo largo del ciclo de vida".
+
+*Propuesta de redacción: Anexo A.*
+
+### 3.2 Resultados de aprendizaje (RAA)
+
+| RAA | Situación actual | Ajuste propuesto | Prioridad |
+|---|---|---|---|
+| **RAA1** Configurar la estructura de gestión | Equipo, ciclo de vida, marco de gestión y herramientas. | Mencionar el ciclo de vida guiado por especificaciones y las **herramientas de IA** como parte de lo que se configura (constitución, agentes, repositorio). Ej.: "…y las herramientas de desarrollo, incluidas las de IA generativa, necesarias…". | Media |
+| **RAA2** Definir especificaciones | Ya incluye "uso responsable de IAG". | Precisar que las especificaciones deben ser **verificables** (criterios de aceptación que se convierten en pruebas) y que declaren los **invariantes de negocio** que las transacciones deben preservar (ver 1, Perfil de entrada). | Media |
+| **RAA3** Diseñar el sistema | Tiene **dos redacciones distintas**: en la tabla de RAA termina en "…contexto del problema"; en la de evaluación agrega "…comunicando de manera efectiva las decisiones de diseño a los actores del proyecto". | Unificar. Con IA conviene la versión larga, porque el diseño lo propone el agente y el estudiante lo justifica. Considerar mencionar la **evaluación crítica de alternativas de diseño propuestas por IA**. | Alta (inconsistencia) |
+| **RAA4** Construir en equipo | Ya incluye "uso responsable, documentado y validado de IAG". | Sin cambio de fondo. Es el RAA mejor alineado con el enfoque. | — |
+| **RAA5** Evaluar la calidad | Planeación y ejecución de mecanismos de calidad. Sus PI (6-PI1 a 6-PI3) no indican nivel (Teach/Apply). | Agregar "…incluyendo los artefactos y el código generados con IA". Completar los niveles de los PI. | Media |
+| **RAA6** Desplegar | Desplegar desde el repositorio y probar en un ambiente de calidad o producción. | Sin cambio en el texto, pero **no tiene saberes que lo desarrollen** (ver 3.7). | Alta (vacío) |
+| **RAA7** Comunicar la solución | Comunicación oral y escrita justificando decisiones. | Sin cambio en el texto. **Gana peso con IA**: es la evidencia de que el estudiante entiende lo que entregó. | — |
+
+**Oportunidad (SIS-06 Experimentación).** Hoy solo se trabaja desde RAA5. El enfoque permite experimentos naturales: provocar problemas de concurrencia (aislamiento, deadlocks) sobre el código generado por el agente, o comparar una implementación manual con la del agente.
+
+### 3.3 Evaluación de aprendizajes
+
+#### a) Niveles de IAG por mecanismo
+
+Los niveles definen el **máximo** uso permitido. Según su descripción en el programa, en el **nivel 2** "el producto final debe ser de su propia autoría y no puede contener contenido creado con IAG". Ese nivel es incompatible con artefactos que en SDD genera o coescribe el agente.
+
+| Mecanismo | % | Nivel actual | Propuesta | Razón |
+|---|---|---|---|---|
+| Plan de gestión del proyecto | 5 | 2 | **3** | Si incluye la constitución del proyecto y los acuerdos de IA, se coescriben con el agente (`/speckit.constitution`). |
+| Product Backlog (Epic, HU, Specs) | 10 | 3 | 3 | Adecuado. Exigir que el borrador salga de la elicitación con el cliente y que el registro muestre qué se aceptó y qué se rechazó de la IA. |
+| Modelo de datos | 5 | 3 | 3 | Adecuado. |
+| Plan y escenarios de pruebas | 5 | 3 | 3 | Adecuado. Los escenarios deben trazarse a los criterios de aceptación. |
+| Diseño (clases y secuencia) | 5 | 3 | 3 | Adecuado. En SDD es parte de `plan.md`. Evaluar también el **boceto propio y la comparación con la propuesta de la IA** (`research.md`), no solo los diagramas (ver 3.7, Unidad 2). |
+| Justificación de diseño (individual, en clase) | 10 | 1 | **1 (mantener)** | Es la principal garantía de autoría y comprensión individual. No cambiar. |
+| Configuración y pruebas del ambiente | 5 | 2 | **3 o 4** | Los archivos de configuración, CI y estructura base los genera el agente. Con nivel 2 la entrega queda fuera de las reglas por definición. |
+| Sprints 1, 2 y 3 | 45 | 3 | **3 o 4 (decidir)** | Implementar con agentes encaja más con el nivel 4 ("uso estratégico… en cualquier etapa", con citación). El nivel 3 exige registrar los prompts, lo cual es viable si el registro es el propio repositorio. Ver la decisión D2. |
+| Presentación final | 10 | 2 | 2 | Adecuado: se puede usar IA para preparar, pero la presentación y la defensa son propias. |
+| **Talleres disciplinares** | — | **no definido** | Definir por taller | Ver b). |
+
+#### b) Talleres disciplinares sin nivel ni peso
+
+La metodología dice que los profesores expertos "evalúan el logro en su área mediante talleres, ejercicios o revisiones técnicas". Sin embargo, la tabla de evaluación no tiene ningún componente de talleres, y el Pre-Planeador marca muchos como "Individual". Hay que decidir:
+
+- **Si los talleres tienen nota** y dentro de qué componente.
+- **Qué nivel de IAG tienen.** Propuesta: los talleres de fundamentos (JDBC, DAO, transacciones manuales, aislamiento, SQL) en **nivel 1–2**, con el patrón "primero a mano, luego con el agente y se compara". Sin esos fundamentos, el estudiante no puede revisar lo que genera el agente.
+
+#### c) Factor individual de los sprints (45 %)
+
+El Excel lista como fuentes del factor: coevaluación, aporte en GitHub y Jira, presentación y dailies. Con agentes, **contar commits o líneas de código pierde validez**. Propuesta de fuentes:
+
+1. **Autoría de especificaciones:** qué funcionalidades especificó y defendió cada estudiante (`spec.md`, `plan.md`).
+2. **Revisión de PR:** calidad de las revisiones hechas a otros, no solo los PR propios.
+3. **Defensa oral por sprint:** preguntas a un integrante elegido al azar sobre cualquier parte del producto, no solo la suya.
+4. **Coevaluación** (CATME u otra), como ya está.
+5. **Registro de uso de IA:** coherencia entre lo declarado y lo entregado.
+
+#### d) Cortes
+
+El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la semana 12): hoy suman 35 % y 75 %. Si "Plan y escenarios de pruebas" pasa de la semana 2 a la 5, como en la propuesta de las semanas 1–4, el corte 1 sigue cumpliéndose.
+
+### 3.4 Acuerdos sobre el uso de IAG
+
+**Situación actual.** Es el texto institucional general con la escala de 5 niveles. No dice nada específico del curso.
+
+**Ajuste propuesto.** Agregar una sección "Uso de IAG en este curso" con:
+
+| Tema | Qué definir |
+|---|---|
+| Herramientas | Qué agente(s) se usan y con qué licencias. Todos los equipos deben tener acceso equivalente (**equidad**). |
+| Registro | El registro de uso es el **repositorio**: especificaciones, planes, constitución, descripciones de PR y un archivo de prompts por funcionalidad. Así se evita un documento paralelo. |
+| Qué no se delega | Decisiones de alcance y prioridad, aceptación de criterios, aprobación de PR, justificación de diseño y comunicación con el cliente. |
+| Verificación | Todo código generado debe pasar pruebas y revisión humana antes de integrarse. Quien aprueba un PR responde por él. |
+| Comprensión | Cualquier integrante debe poder explicar cualquier parte del código de su equipo. Se verifica en las defensas orales. |
+| Privacidad | Si el cliente es real, **qué información suya se puede enviar a servicios de IA**: datos personales, información confidencial, código propietario. Conviene alinearlo con el lineamiento institucional. |
+| Citación | Cómo se indica en el código y los documentos qué fue generado (p. ej., en la descripción del PR o con la etiqueta de coautoría del commit). |
+
+*Propuesta de redacción: Anexo B.*
+
+### 3.5 Metodología
+
+**Situación actual.** Describe bien el PBL, los roles docentes, la coevaluación y el seguimiento semanal. No describe el ciclo de trabajo con IA.
+
+**Ajustes propuestos.**
+- **Describir el ciclo SDD**: cómo se relacionan sprints, backlog y especificaciones por funcionalidad. También que **la trazabilidad entre requerimientos, decisiones y entregables**, que la metodología ya pide, la da el propio repositorio (HU ↔ especificación ↔ rama ↔ PR).
+- **Rol del líder técnico:** agregar la revisión de la constitución, de los planes técnicos (`plan.md`) y de una muestra de PR.
+- **Sesiones semanales de seguimiento:** agregar que se revisa el estado de las especificaciones y los PR, no solo los compromisos, y que incluyen una defensa corta (ver 3.7, Unidad 1, y Anexo C).
+- **Tamaño de los equipos (5–6):** con agentes, un equipo grande puede paralelizar demasiado y generar conflictos de integración. Proponer **funcionalidades con dueño** y discutir si 5–6 sigue siendo el tamaño adecuado (ver 3.6).
+- **Herramienta de gestión:** Jira aparece en los nombres de las evaluaciones de los sprints, pero spec-kit se integra con GitHub Issues/Projects. Decidir una (ver D3).
+
+### 3.6 Organización de los equipos y reparto del trabajo
+
+**Pregunta de partida.** ¿Siguen siendo necesarios los equipos si un agente puede construir casi todo? Sí, y deben autogestionarse. Pero la autogestión necesita reglas mínimas del curso, porque la IA cambia cómo puede fallar el reparto del trabajo.
+
+**Por qué siguen los equipos**
+- **Es un resultado de aprendizaje.** SIS-05 (Trabajo en equipo) y RAA1 están en el programa. Sin equipo no hay cómo evidenciarlos.
+- **La revisión necesita a otra persona.** En SDD el control de calidad está en que alguien distinto al autor revise la especificación y el PR.
+- **Hay partes compartidas que coordinar:** la constitución, el modelo de datos y las reglas transaccionales. Varias funcionalidades tocan las mismas tablas y alguien tiene que integrarlas.
+
+**Riesgo nuevo: el "héroe" con IA.** Con un agente, una sola persona puede construir casi todo el producto. Si el equipo se autogestiona sin reglas, uno hace todo y los demás miran. El producto queda bien, pero el aprendizaje no se distribuye y la nota individual pierde sentido.
+
+**Reparto por funcionalidad, no por capa**
+- **Funcionalidades verticales.** Cada especificación va de punta a punta (BD → lógica transaccional → interfaz) y tiene un **dueño**. El dueño la especifica, revisa el plan del agente, dirige la implementación y la defiende.
+- **Evitar el reparto por capas** ("tú la BD, tú el frontend"). Así, algunos integrantes nunca tocan el núcleo transaccional, que es lo central del curso.
+- **Cada especificación tiene un revisor distinto al dueño**, que aprueba el PR y responde por él.
+- **Lo compartido tiene un guardián con rotación:** constitución, esquema de BD y configuración. Los cambios entran por PR revisado por el equipo.
+
+**Qué decide el equipo y qué fija el curso**
+
+| Lo decide el equipo | Lo fija el curso (mínimos) |
+|---|---|
+| Qué especificaciones toma cada uno | Cada integrante es dueño de al menos 1 especificación por sprint |
+| Orden y prioridad (con el cliente) | Al menos una de ellas, en el semestre, con lógica transaccional real |
+| Quién revisa qué | Cada integrante revisa PR de otros, con un mínimo por sprint |
+| Roles de Belbin y de equipo | Los roles transversales (facilitador, guardián de la constitución, QA, integrador) rotan |
+| Cómo se coordinan | El reparto es visible en el tablero y se revisa en el seguimiento semanal |
+
+**Roles del equipo (para equipos de 4–5 personas).** Se proponen dos capas.
+
+*Capa 1: roles por funcionalidad (todos los integrantes).*
+
+| Rol | Qué hace |
+|---|---|
+| **Dueño de especificación** | Especifica la funcionalidad, revisa el plan del agente, dirige la implementación y la defiende. Mínimo 1 por integrante por sprint. |
+| **Revisor** | Revisa la especificación y el PR de otro integrante, lo aprueba y responde por él. |
+
+Esta capa evita que una persona construya todo con la IA y es la base del factor individual. Tener un rol transversal **no exime** de ser dueño de especificaciones.
+
+*Capa 2: roles transversales (uno por persona).*
+
+| Rol | Responsabilidades | Evidencia | Momento de más carga |
+|---|---|---|---|
+| **Dueño de producto / enlace con el cliente** | Relación con el cliente, backlog, priorización (MoSCoW), aceptación de lo entregado | Backlog priorizado, actas con el cliente, aceptación en las reviews | Semanas 1–5 y cada review |
+| **Facilitador** (tipo Scrum Master) | Agenda y actas de reuniones, impedimentos, tablero, métricas (burndown, valor ganado), preparación del seguimiento semanal | Actas, tablero al día, métricas por sprint | Todo el semestre |
+| **Arquitecto / guardián de la constitución** | Constitución y arquitectura de referencia, esquema de BD compartido, reglas transaccionales, ADR, coherencia entre los `plan.md`; también la configuración del agente (archivo de contexto, *skills*) | `constitution.md`, ADR, revisión de los planes técnicos | Semanas 3–8 |
+| **Responsable de calidad** | Plan de pruebas, trazabilidad de criterios de aceptación a pruebas, análisis estático, indicadores de calidad | Plan de pruebas, reporte de calidad por sprint | Semanas 4–5 y del sprint 1 en adelante |
+| **Integrador / DevOps** | Repositorio y ramas, CI/CD, ambientes, despliegue, resolución de conflictos de integración | *Pipeline* funcionando, ambiente desplegado, reglas de protección de ramas | Semanas 5–7 y al final de cada sprint |
+
+- **Equipos de 4:** Calidad e Integración se juntan en un solo rol, "Calidad y entrega". Encajan bien porque el *pipeline* de CI es donde corren las pruebas y el análisis estático.
+- **Sin "responsable de IA" aparte.** Todos usan el agente. Si se le asigna a una sola persona, se recrea el problema del héroe. La configuración del agente queda con el arquitecto, porque la constitución es, en la práctica, el contexto del agente.
+
+*Asignación y rotación.*
+- **Primera asignación según Belbin.** Cada persona arranca en un rol que aprovecha sus fortalezas, como pide 5-PI1 ("considerando las debilidades y fortalezas de los integrantes").
+- **Rotación en cada cambio de sprint.** Hay 4 periodos (sprint 0, 1, 2 y 3), así que cada persona pasa por 3 o 4 roles. Quien entrega un rol deja una nota corta de traspaso.
+- **Excepción posible:** el enlace con el cliente puede durar dos periodos para no romper la relación con el cliente.
+
+*Roles fuera del equipo (referencia).*
+
+| Rol | Función |
+|---|---|
+| Cliente | Define necesidades, prioriza con el dueño de producto y acepta en las reviews. |
+| Profesor del curso | Coach de gestión y equipo; conduce el seguimiento semanal. |
+| Líder técnico | Consultor técnico; revisa la constitución, los planes y una muestra de PR. |
+| Profesores expertos | Talleres y consultoría en su área. |
+
+**Conexión con la evaluación.** Estos mínimos alimentan el factor individual de los sprints (3.3 c): autoría de especificaciones, revisiones de PR y defensa oral. Así, reparto y evaluación quedan conectados.
+
+**Tamaño de los equipos.** Con IA, un equipo de 5–6 personas produce mucho. Hay dos salidas: que el alcance del proyecto crezca en proporción, para que haya especificaciones con sustancia para todos, o bajar a 4–5 integrantes (decisión D10).
+
+**Ajuste al programa.** Incluir en la metodología un párrafo con el reparto por funcionalidad, las dos capas de roles (por funcionalidad y transversales, con rotación) y los mínimos del curso.
+
+### 3.7 Unidades de aprendizaje
+
+#### Unidad 1 — Conformación de equipo y gestión de proyectos
+
+| Saber actual | Con IA | Ajuste |
+|---|---|---|
+| Tuckman, Belbin, reuniones | No cambia | Mantener. Agregar los **roles de un equipo con IA** (dueño de especificación, revisor, integrador, guardián de la constitución). |
+| Enfoques prescriptivo, ágil e híbrido | Se amplía | Agregar **SDD como enfoque híbrido actual**: sprints por fuera, especificación → plan → tareas por dentro. |
+| Interesados, EDT, cronograma, **ruta crítica**, **presupuesto base** | Cambia su aplicación | **Mantener (están en el programa)**, aplicados a hitos y releases y no a tareas de código. El presupuesto puede incluir el costo de las herramientas de IA (licencias y consumo), un ángulo nuevo y realista. |
+| Valor ganado | Se distorsiona | Mantener el método. Discutir cómo cambia el valor planeado cuando las estimaciones de construcción son poco confiables. |
+| Épicas, HU, criterios de aceptación | Gana peso | Mantener, sin reenseñar lo visto en los cursos previos de ingeniería de software. Agregar **especificación ejecutable**: CA que se convierten en pruebas y en `spec.md`, con **invariantes de negocio** declarados. Introducir SDD como continuación de lo visto en el Seminario de ingeniería de software, no desde cero. |
+| **Puntos de historia y velocidad**, burndown | Se distorsionan | **Mantener (están en el programa)** y discutir explícitamente por qué se inflan con IA. Complementar con estimación por incertidumbre y esfuerzo de revisión, y con métricas de flujo (tiempo de especificación a merge, retrabajo). |
+| *(nuevo)* | — | Constitución del proyecto, acuerdos de uso de IA, Definition of Ready / Done de una especificación. |
+
+**Seguimiento del proyecto (weekly).** La gestión que se enseña en esta unidad se practica en el seguimiento semanal. Con IA cambia qué se revisa: no basta con preguntar "qué hicieron", hay que comprobar con evidencia que entienden lo que entregan. La propuesta tiene tres ritmos (check-in asíncrono del equipo, weekly presencial de unos 20 minutos y cierre de sprint con el cliente), una **defensa corta** al azar en cada weekly y una rúbrica con criterios grupales e individuales (`Rúbrica weekly.md`). El detalle está en el **Anexo C**.
+
+#### Unidad 2 — Diseño detallado
+
+- **Vacío de arquitectura.** La unidad dice "partiendo de la arquitectura establecida", pero **ninguna unidad enseña a establecerla**, y RAA3 incluye el PI 2-PI1 "Diseño de alto nivel". Con IA el vacío pesa más, porque el agente propone la arquitectura en `plan.md` y el estudiante tiene que poder evaluarla. Propuesta: agregar saberes de **decisiones arquitectónicas** (estilos, capas, registros de decisión ADR) y de **evaluación de alternativas propuestas por IA**.
+- **Nombre de la unidad:** el programa dice "Aspectos de Diseño Detallado…" y el Excel "Aspectos de Diseño Arquitectónico y Detallado…". Unificar; si se cubre el vacío, el nombre del Excel es el adecuado.
+- El documento tiene un comentario pendiente: "Patrones de diseño aplicables a sistemas transaccionales". Resolverlo al ajustar los saberes.
+- **Diagramas de secuencia:** mantener. En SDD sirven para **verificar** que el diseño del agente respeta los límites de transacción.
+
+**¿Delegar el diseño a la IA o intentarlo primero?**
+
+*Contexto de los estudiantes.* Están en sexto semestre. Ya vieron dos cursos de ingeniería de software (requisitos, HU, casos de uso, diagramas de clases y de secuencia), Sistemas intensivos en datos (modelo relacional) y el Seminario de ingeniería de software (desarrollo asistido por IA, nube y frontend con SDD). En paralelo cursan Ingesoft 3, que es básicamente arquitectura de software. Ver el perfil de entrada en la sección 1.
+
+*Recomendación.* Ni delegarlo todo ni hacerlo todo a mano: **intentan primero lo que es nuevo y central del curso, y delegan lo que ya dominan.**
+
+- **Por qué no delegarlo todo.**
+  - La Justificación de diseño (10 %, individual, nivel 1 sin IA, semana 9) exige diseñar sin IA. Si el agente hizo el diseño todo el semestre, llegan sin práctica.
+  - **Efecto ancla:** quien ve primero la propuesta de la IA tiende a aceptarla y revisarla por encima.
+  - El diseño transaccional es justo donde el agente más falla.
+- **Por qué no hacerlo todo a mano.** La notación UML y el diseño de partes CRUD ya los dominan. Repetirlos a mano duplica lo que en SDD genera el agente en `plan.md`, sin aprendizaje nuevo.
+
+| Lo intentan ellos primero (boceto ligero, no un diagrama formal) | Se delega a la IA y ellos revisan |
+|---|---|
+| Límites de cada transacción de negocio: qué es atómico, qué se puede compensar | Diagramas de clases y de secuencia completos |
+| Modelo de datos relacional **completo** con reglas de integridad (ya lo dominan por Sistemas intensivos en datos) | Partes CRUD sin lógica transaccional |
+| Invariantes de negocio que cada transacción debe preservar | Traducción de los invariantes a restricciones, validaciones y pruebas |
+| Decisiones de concurrencia: aislamiento, bloqueos, operaciones simultáneas | Estructura de paquetes, DTO y código repetitivo |
+| Qué patrón aplicar y dónde (DAO/repositorio, Object Pool, etc.) | Documentación del diseño a partir de las decisiones ya tomadas |
+
+*Flujo con spec-kit.*
+1. Boceto propio del equipo, de unos 30–45 minutos.
+2. `/speckit.plan` **sin mostrarle el boceto al agente**, para obtener una alternativa independiente.
+3. Comparación decisión por decisión (propuesta del equipo / propuesta de la IA / decisión / por qué), registrada en el `research.md` que spec-kit ya genera con esa estructura.
+4. Ajuste de `plan.md` con lo decidido.
+
+*Retiro gradual del apoyo.*
+- **Sprint 1:** boceto propio obligatorio en todas las funcionalidades con lógica transaccional.
+- **Sprints 2 y 3:** solo en las que traen un problema transaccional nuevo (concurrencia, transacciones distribuidas, asíncrono), al ritmo de los talleres.
+
+*Coordinación con Ingesoft 3.*
+- **Al inicio del semestre** todavía no han visto estilos arquitectónicos. El curso entrega una **arquitectura de referencia** en la constitución base: capas, dónde vive la lógica transaccional y cómo se accede a datos. Los equipos solo justifican si se apartan de ella.
+- **Cuando Ingesoft 3 lo haya cubierto**, documentan sus decisiones de arquitectura como **ADR**, acordados con el profesor de Ingesoft 3 para que sirvan en ambos cursos.
+- Esto atiende parcialmente el vacío de arquitectura señalado arriba.
+
+**¿Cuándo y cómo se diseña la base de datos?**
+
+*Recomendación.* Ni todo al comienzo ni solo por sprint: **tres niveles, cada uno en su momento.**
+
+| Nivel | Qué | Cuándo | Quién | Evidencia |
+|---|---|---|---|---|
+| 1. Modelo conceptual | Entidades, relaciones e **invariantes de negocio** de todo lo que se sabe del dominio | Final del Sprint 0, después de la elicitación con el cliente | Todo el equipo: intento propio, consolidación y comparación con la IA | `docs/modelo-datos.md`, que la constitución declara fuente de verdad del esquema |
+| 2. Esquema del núcleo transaccional | Solo las tablas con transacciones concurrentes o que cargan invariantes: claves, `CHECK`, `FOREIGN KEY`, `UNIQUE`, y qué invariante va en la BD y cuál en la lógica | Antes de la primera funcionalidad (los talleres de definición de esquemas de las semanas 5–6 se aplican aquí) | Equipo, liderado por el arquitecto | Primera migración versionada |
+| 3. Extensión incremental | Lo que necesitan las funcionalidades del sprint | En cada sprint | Dueño de la especificación | `data-model.md` de la funcionalidad y su migración |
+
+*Funcionamiento en cada sprint.*
+1. En la planeación, el equipo identifica qué funcionalidades tocan datos y cuáles modifican tablas compartidas.
+2. En `/speckit.plan`, el `data-model.md` de cada funcionalidad **parte del modelo de referencia**, no define uno propio.
+3. Un cambio a una tabla compartida lo revisa el **arquitecto** antes de implementarse.
+4. Todo cambio entra como **migración versionada**; nunca se edita el esquema a mano.
+5. Al cierre del sprint se actualiza `docs/modelo-datos.md`.
+
+*Por qué no solo por sprint.* spec-kit genera un `data-model.md` por funcionalidad. Si cada estudiante diseña sus tablas desde su especificación, el esquema se fragmenta: entidades duplicadas (`Cliente` y `Usuario` con los mismos datos), invariantes repartidas de forma inconsistente y nadie con la visión de conjunto. En un sistema transaccional el aislamiento, los bloqueos y la integridad dependen justamente de esas tablas centrales.
+
+*Por qué no todo completo al inicio.* Sería cascada: en la semana 4 el conocimiento del negocio es incompleto, y con IA rehacer el diseño cuesta poco. El riesgo no es el cambio, sino la **incoherencia**.
+
+*Regla para los estudiantes.* Lo que tiene invariantes o concurrencia se diseña primero y en equipo; lo demás crece con las funcionalidades; ningún cambio a una tabla compartida entra sin revisión del arquitecto.
+
+*Implicaciones.*
+- El modelo conceptual y el esquema del núcleo deben ser **entregables evaluados** del Sprint 0 o del primer sprint.
+- En la rúbrica del weekly, el criterio de proceso técnico incluye los cambios al esquema y sus migraciones.
+- Coordinar con el profesor técnico para que la sesión de modelado y restricciones del RDBMS coincida con el diseño del núcleo (decisión D16).
+
+#### Unidad 3 — Persistencia y transacciones
+
+- Es el **núcleo del dominio** y lo que más fácil se le escapa al agente: atomicidad, aislamiento, timeouts, conexiones sin cerrar, transacciones distribuidas.
+- **Evitar repetir Sistemas intensivos en datos.** Revisar con quien dicta SID qué se vio de modelado y gestión de RDBMS. Los talleres de "definición de esquemas y creación de la BD" (semanas 5–6 en el Excel) podrían ser repaso o aplicarse directamente al proyecto, y concentrar el tiempo en lo nuevo: usuarios, roles y permisos, transacciones, concurrencia y NoSQL.
+- **Ajuste:** agregar como desempeño explícito "**verificar** el comportamiento transaccional del código generado mediante pruebas de integración y experimentos de concurrencia". Conecta con SIS-06.
+- **Secuencia:** los talleres van de la semana 1 a la 15, pero los sprints empiezan en la semana 6. Con IA, los equipos implementan antes de haber visto los conceptos y el agente decide por ellos. Mitigación: fijar en la constitución reglas mínimas comunes (límites de transacción explícitos, nivel de aislamiento justificado, pool configurado, nada de superusuario) y ordenar las funcionalidades según los talleres.
+- **Despliegue (RAA6):** la unidad tiene asociado RAA6, pero **ningún saber del programa trata despliegue, ambientes ni CI/CD**. Con IA es fácil generar *pipelines* que nadie entiende. Propuesta: agregar saberes de ambientes, integración continua y despliegue, aquí o en la Unidad 5.
+- El Excel incluye Hibernate/ORM (semanas 12–13), que no aparece en el programa. Decidir si se agrega a los saberes.
+
+#### Unidad 4 — Interfaz de usuario
+
+- La IA genera interfaces funcionales con mucha facilidad. Lo que gana valor es la **evaluación de usabilidad** (heurísticas de Nielsen y pruebas con usuarios reales), que ya está en el programa.
+- **Ajuste:** agregar "evaluar críticamente interfaces generadas con IA frente a los requisitos y las heurísticas" y mantener las pruebas con usuarios reales (UX4) como evidencia no delegable.
+- Los patrones de UI (MVVM, BLoC) y el manejo de estado funcionan igual que en el backend: el estudiante debe reconocerlos y validarlos en el código generado.
+
+#### Unidad 5 — Calidad del software
+
+- **El modelo en V encaja con spec-kit:** `spec.md` ↔ pruebas de aceptación, `plan.md` ↔ integración, `tasks.md` ↔ unitarias. Conviene decirlo explícitamente en la unidad.
+- **Riesgo nuevo:** pruebas generadas por la IA que **confirman lo que hace el código en vez de lo que pide la especificación**. Agregar como saber la trazabilidad CA → caso de prueba y técnicas para evaluar la efectividad de las pruebas (p. ej., pruebas de mutación como tema de profundización).
+- **Deuda técnica y análisis estático:** mantener. El código generado tiende a duplicar lógica y crecer rápido, así que el tema gana relevancia.
+
+### 3.8 Medios educativos
+
+**Situación actual.** Bibliografía de 2001–2018 con versiones desactualizadas: Scrum Guide 2017 (vigente: 2020), Spring 5 / Vue 2 / Spring Boot 2.0, Sommerville 8.ª ed. y Pressman con fecha 2006. No incluye PMBOK 8, aunque el Pre-Planeador lo usa desde la sesión 1. No hay referencias sobre IA, SDD ni spec-kit. Las herramientas listadas son solo de bases de datos.
+
+**Ajustes propuestos.**
+- Actualizar: Scrum Guide 2020, PMBOK 8.ª ed., SWEBOK v4 (2024) y ediciones recientes de Sommerville y Pressman.
+- Retirar o reemplazar los libros de frameworks específicos por la documentación oficial del stack que se use.
+- Agregar: documentación de spec-kit, documentación del agente que se use, el lineamiento institucional de IA y una referencia sobre SDD o ingeniería de software asistida por IA.
+- Ampliar las herramientas: GitHub, la herramienta de seguimiento elegida, la herramienta de análisis estático y la de diseño UI.
+
+---
+
+## 4. Inconsistencias encontradas (independientes de la IA)
+
+| # | Inconsistencia | Dónde |
+|---|---|---|
+| 1 | RAA3 tiene dos redacciones distintas. | Programa: tabla de RAA vs tabla de evaluación |
+| 2 | La presentación final se asocia a RAA7 en el programa y a RA5 y RA6 en el Excel. | Programa vs hoja `Evaluaciones` |
+| 3 | Los nombres de las Unidades 2 y 3 difieren entre el programa y el Excel. | Programa vs `DistribucionTiempos` |
+| 4 | El programa dice 128 h (4 sesiones de 2 h), pero la planeación suma 32 h más de seguimiento semanal (160 h). Aclarar si ese seguimiento cuenta dentro de la intensidad horaria. | Programa vs `DistribucionTiempos` |
+| 5 | Los talleres disciplinares se evalúan según la metodología, pero no tienen peso en la tabla de evaluación. | Programa |
+| 6 | Los PI de RAA5 (6-PI1 a 6-PI3) no indican nivel (Teach/Apply). | Programa |
+| 7 | Los campos de docentes y NRC están vacíos. | Programa |
+| 8 | El resumen de horas por tipo de profesor en `DistribucionTiempos` da 74 h al profesor técnico en vez de 80 (la fila de RDBMS no se suma). | Excel |
+
+---
+
+## 5. Decisiones para la reunión
+
+| # | Decisión | Opciones |
+|---|---|---|
+| D1 | ¿Qué agente(s) de IA usarán los estudiantes y cómo se garantiza el acceso equitativo? | Herramienta única del curso / libre elección con requisitos mínimos |
+| D2 | ¿Nivel de IAG para los sprints? | Nivel 3 con registro en el repositorio / nivel 4 con citación |
+| D3 | ¿Herramienta de seguimiento? | Jira (como hoy) / GitHub Issues + Projects (integrado con spec-kit) |
+| D4 | ¿Cómo se calcula el factor individual de los sprints? | Ver la propuesta de 3.3 c) |
+| D5 | ¿Los talleres disciplinares tienen nota? ¿Con qué nivel de IAG? | Componente propio / dentro de los sprints / sin nota |
+| D6 | ¿Cómo se cubren arquitectura y despliegue/CI-CD? | Nuevos saberes en U2 y U3–U5 / talleres del líder técnico / arquitectura de referencia + ADR coordinados con Ingesoft 3 |
+| D7 | ¿El curso entrega una **constitución base** común que cada equipo extiende? | Sí (reglas transaccionales mínimas) / cada equipo la define |
+| D8 | Si el cliente es real, ¿qué información se puede compartir con servicios de IA? | Definir con el cliente y el lineamiento institucional |
+| D9 | ¿Se mantienen ruta crítica, presupuesto base y puntos de historia tal como están en el programa? | Mantener y discutir su distorsión con IA / modificar los saberes |
+| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 |
+| D11 | ¿Qué mínimos de reparto fija el curso? (ver 3.6) | Especificaciones por integrante por sprint, PR revisados, rotación de roles |
+| D12 | ¿Qué parte del diseño intentan los estudiantes antes de usar la IA? (ver 3.7, Unidad 2) | Boceto propio en decisiones transaccionales y comparación / delegar todo y revisar / todo a mano primero |
+| D13 | ¿Qué se vio exactamente en Sistemas intensivos en datos? (ver 1, Perfil de entrada) | Confirmar con su profesor para no repetir modelado ni gestión de RDBMS |
+| D14 | ¿Cuántos equipos habrá por grupo y cómo se organiza el bloque de seguimiento? (ver Anexo C) | Hasta 6 equipos en un bloque de 2 h (20 min cada uno) / dos bloques / agenda reducida |
+| D15 | ¿Cómo entran la rúbrica del weekly y sus registros en la nota? (ver `Rúbrica weekly.md`) | Criterios individuales al factor individual y grupales a la nota de proceso del sprint / solo como evidencia cualitativa |
+| D16 | ¿Cuándo se entregan y evalúan el modelo conceptual y el esquema del núcleo? ¿Se ajusta la secuencia de los talleres de BD? (ver 3.7, Unidad 2) | Entregable del Sprint 0 + talleres de esquema aplicados al núcleo en semanas 5–6 / entregable del Sprint 1 |
+
+---
+
+## Anexo A — Propuesta de redacción: párrafo para la introducción
+
+> El proyecto del curso se desarrolla con un enfoque de **desarrollo guiado por especificaciones** (*Spec-Driven Development*), apoyado en agentes de inteligencia artificial generativa. En este enfoque, el equipo define los principios del proyecto, especifica cada funcionalidad, revisa el plan técnico y verifica la implementación que el agente produce. El foco formativo está en las capacidades que la IA no reemplaza: comprender el problema con el cliente, tomar y justificar decisiones de diseño, verificar la calidad y el comportamiento transaccional del software, y responder por el producto entregado.
+
+## Anexo B — Propuesta de redacción: uso de IAG en este curso
+
+> En este curso la IAG es parte del proceso de desarrollo. Además de los niveles definidos para cada actividad, se establecen los siguientes acuerdos:
+>
+> 1. **Registro.** El repositorio del proyecto es el registro de uso de IAG: constitución, especificaciones, planes, tareas, descripciones de *pull request* y prompts relevantes por funcionalidad.
+> 2. **Responsabilidad.** Todo contenido generado con IAG debe ser revisado y probado antes de integrarse. Quien aprueba un *pull request* responde por su contenido.
+> 3. **Decisiones no delegables.** Las decisiones de alcance y prioridad, la aceptación de criterios, la aprobación de cambios, la justificación de diseño y la comunicación con el cliente son responsabilidad del equipo.
+> 4. **Comprensión.** Cualquier integrante debe poder explicar cualquier parte del producto de su equipo. Esto se verifica en las sustentaciones individuales.
+> 5. **Confidencialidad.** No se comparte con servicios de IAG información del cliente que este no haya autorizado, ni datos personales.
+> 6. **Fundamentos.** En los talleres de fundamentos que el profesor indique, el trabajo se hace sin IAG o con IAG solo para planificación, antes de usarla en el proyecto.
+
+## Anexo C — Seguimiento semanal (weekly)
+
+Detalle de la propuesta resumida en la sección 3.7, Unidad 1.
+
+El programa ya exige una sesión presencial semanal por equipo, con todos los integrantes. En la planeación se alterna entre el profesor del curso y el líder técnico. Con IA cambia **qué se revisa**: no basta con preguntar "qué hicieron"; hay que comprobar con evidencia que entienden lo que entregan.
+
+**Tres ritmos**
+
+| Ritmo | Quién | Formato |
+|---|---|---|
+| **Check-in del equipo** (2–3 veces por semana) | Solo el equipo | Asíncrono y escrito, en el tablero o el canal: qué hice, qué haré, qué me bloquea. Reemplaza a las "dailies" como reunión diaria, que no son realistas con otras materias. El facilitador lo consolida. |
+| **Weekly** (semanal) | Equipo + profesor del curso o líder técnico | Presencial, unos 20 minutos por equipo. |
+| **Cierre de sprint** | Equipo + cliente + profesor | Review con el cliente, retrospectiva y planning (semanas 6, 9, 12 y 16). |
+
+**El weekly**
+
+- **Antes:** el facilitador publica, 24 h antes, un **informe semanal de una página** en el repositorio: compromisos y su estado, enlaces a la evidencia, métricas, riesgos y próximos compromisos. El profesor lo lee y mira el repositorio antes de la reunión.
+- **Durante (~20 min):**
+
+| Min | Bloque | Qué se hace |
+|---|---|---|
+| 3 | Compromisos | ¿Se cumplió lo acordado? Se revisan los enlaces, no las promesas. |
+| 7 | **Defensa corta** | El profesor elige al azar una especificación o un PR de la semana, y **quién la explica** (no necesariamente su dueño). Es el control más importante cuando el código lo genera un agente. |
+| 4 | Métricas y estado | Tablero, burndown, PR abiertos hace muchos días, estado de CI. |
+| 3 | Riesgos y decisiones | Impedimentos, decisiones de diseño (ADR), problemas con el agente. |
+| 3 | Próximos compromisos | Cada integrante nombra su especificación o PR concreto. |
+
+- **Después:** el profesor registra sus observaciones con la rúbrica, que alimenta el factor individual de los sprints.
+
+**Qué mira cada profesor**
+- **Profesor del curso** (semanas 2, 3, 5, 6, 9, 11, 12, 16 y 17): gestión, equipo y cliente. Reparto del trabajo, cumplimiento, rotación de roles, relación con el cliente y métricas.
+- **Líder técnico** (semanas 1, 4, 7, 8, 10, 13, 14 y 15): constitución, `plan.md`, decisiones transaccionales, calidad de los PR, pruebas y CI.
+
+**Señales de alerta propias del trabajo con IA**
+- Una persona concentra la mayoría de especificaciones o PR (el héroe).
+- PR grandes aprobados sin comentarios de revisión.
+- Especificaciones no actualizadas tras implementar.
+- Pruebas que confirman lo que hace el código, no lo que pide la especificación.
+- Violaciones a la constitución.
+- Nadie, salvo el dueño, puede explicar una parte del código.
+
+**Foco según la fase**
+- **Sprint 0** (semanas 1–5): elicitación, backlog, constitución y especificación piloto.
+- **Sprints 1–3:** entrega, calidad y reparto del trabajo.
+- **Cierre** (semanas 15–17): despliegue, validación con el cliente y presentación.
+
+**Rúbrica.** Está propuesta en el archivo `Rúbrica weekly.md`, que responde al pendiente "Revisar la rúbrica de weekly" del Excel. Tiene criterios grupales e individuales, una lista de señales de alerta, una propuesta de cómo se usa en la nota y la plantilla del informe semanal.
+
+**Logística.** Con un bloque de 2 h, 6 equipos dejan 20 minutos para cada uno. Con más equipos hay que acortar la agenda o dividirlos en dos bloques (decisión D14).
