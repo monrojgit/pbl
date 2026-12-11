@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Icesi: cliente real de un proyecto de estudiantes</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="../../dist/main.css">
+  <style>
+    body { margin: 0; background: #1a1a2e; }
+    .reveal .slides { overflow: visible; }
+    .reveal-viewport { background: #1a1a2e; }
+    .row-card { display:flex; align-items:center; gap:16px; background:#fff; border:1px solid #CECFD4; border-radius:10px; padding:12px 16px; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+    .row-card .ri { flex-shrink:0; width:44px; height:44px; display:flex; align-items:center; justify-content:center; }
+    .row-card .rt { flex:1; min-width:0; font-size:18px; line-height:25px; color:#393939; }
+    .row-card .rt b { display:block; font-size:19px; color:#5454E9; margin-bottom:2px; }
+    .stack { display:flex; flex-direction:column; gap:14px; }
+    .bcard { background:#fff; border:1px solid #CECFD4; border-left:5px solid #5454E9; border-radius:10px; padding:16px 18px; box-shadow:0 3px 10px rgba(0,0,0,0.05); }
+    .bcard h3 { display:flex; align-items:center; gap:12px; margin:0 0 8px 0; font-size:21px; color:#5454E9; }
+    .bcard p { margin:0; font-size:18px; line-height:26px; color:#393939; }
+    .bcard.green { border-left-color:#4CB979; } .bcard.green h3 { color:#2f9a5c; }
+    .bcard.orange { border-left-color:#E9683B; } .bcard.orange h3 { color:#E9683B; }
+    .bcard.purple { border-left-color:#865CF0; } .bcard.purple h3 { color:#865CF0; }
+    .when { display:inline-block; background:#E4EB60; color:#393939; font-weight:700; font-size:15px; border-radius:14px; padding:3px 12px; margin-bottom:10px; }
+    .cbody p { font-size:18px !important; line-height:26px !important; color:#393939; margin:0; }
+    .note-bar { display:flex; align-items:center; gap:12px; background:rgba(84,84,233,0.07); border-radius:10px; padding:10px 16px; font-size:18px; line-height:25px; color:#393939; margin-top:10px; }
+    .note-bar svg { flex-shrink:0; }
+    .col-head { margin:0 0 12px 0; font-size:22px; }
+    .big .row-card { min-height:150px; padding:20px 22px; gap:20px; box-sizing:border-box; }
+    .big .row-card .rt { font-size:20px; line-height:29px; }
+    .big .row-card .rt b { font-size:22px; margin-bottom:6px; }
+    .big .row-card .ri { width:56px; height:56px; }
+    .big .row-card .ri svg { width:56px; height:56px; }
+    .big.stack { gap:20px; }
+    .cbody { min-height:200px; }
+    .cbody p { font-size:20px !important; line-height:30px !important; }
+    .when { font-size:16px; margin-bottom:14px; }
+    /* Próximos pasos */
+    .slide.section-e.bg-blue .section-title { top: 250px; }
+    .slide.section-e.bg-blue .section-content { top: 360px; height: 300px; }
+    .steps { display:flex; gap:22px; width:100%; }
+    .step { flex:1; background:rgba(255,255,255,0.14); border:2px solid rgba(255,255,255,0.55); border-radius:14px; padding:22px 22px; display:flex; flex-direction:column; gap:14px; }
+    .step .n { width:46px; height:46px; border-radius:50%; background:#E4EB60; color:#393939; font-weight:700; font-size:22px; display:flex; align-items:center; justify-content:center; }
+    .step .t { font-size:22px; line-height:30px; color:#fff; font-weight:700; }
+  </style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides" id="icesi-slides"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="../../dist/main.js"></script>
+
+<script>
+  // ── Iconos SVG (sin emojis) ─────────────────────────────────────
+  const C = { blue:'#5454E9', purple:'#865CF0', green:'#4CB979', orange:'#E9683B', dark:'#393939', yellow:'#E4EB60' };
+  const S = 'stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  function ic(color, inner, size) {
+    size = size || 36;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" fill="${color}"/>${inner}</svg>`;
+  }
+  const G = {
+    group:  `<circle cx="12" cy="13" r="3" ${S}/><circle cx="24" cy="13" r="3" ${S}/><circle cx="18" cy="11" r="3" ${S}/><path d="M7 26 Q7 19 12 19" ${S}/><path d="M29 26 Q29 19 24 19" ${S}/><path d="M12 27 Q12 18 18 18 Q24 18 24 27" ${S}/>`,
+    store:  `<path d="M8 15 L10 9 H26 L28 15" ${S}/><path d="M8 15 Q11 18 13.5 15 Q16 18 18 15 Q20 18 22.5 15 Q25 18 28 15" ${S}/><path d="M10 17 V27 H26 V17" ${S}/><rect x="15" y="21" width="6" height="6" ${S}/>`,
+    cal:    `<rect x="9" y="11" width="18" height="16" rx="2" ${S}/><line x1="9" y1="16" x2="27" y2="16" ${S}/><line x1="14" y1="8" x2="14" y2="12" ${S}/><line x1="22" y1="8" x2="22" y2="12" ${S}/>`,
+    spark:  `<path d="M16 8 L18 15 L25 17 L18 19 L16 26 L14 19 L7 17 L14 15 Z" ${S}/><path d="M25 8 L26 11 L29 12 L26 13 L25 16 L24 13 L21 12 L24 11 Z" ${S}/>`,
+    ear:    `<path d="M9 10 H27 V22 H17 L12 27 V22 H9 Z" ${S}/><line x1="13" y1="15" x2="23" y2="15" ${S}/><line x1="13" y1="18.5" x2="20" y2="18.5" ${S}/>`,
+    build:  `<rect x="9" y="20" width="8" height="7" rx="1" ${S}/><rect x="19" y="20" width="8" height="7" rx="1" ${S}/><rect x="14" y="11" width="8" height="7" rx="1" ${S}/>`,
+    show:   `<rect x="8" y="10" width="20" height="13" rx="2" ${S}/><line x1="18" y1="23" x2="18" y2="27" ${S}/><line x1="13" y1="27" x2="23" y2="27" ${S}/><polyline points="13,17 16.5,20 23,14" ${S}/>`,
+    checks: `<rect x="9" y="8" width="18" height="20" rx="2" ${S}/><polyline points="12,14 14,16 17,12" ${S}/><line x1="19" y1="14" x2="24" y2="14" ${S}/><polyline points="12,21 14,23 17,19" ${S}/><line x1="19" y1="21" x2="24" y2="21" ${S}/>`,
+    eye:    `<path d="M6 18 Q18 7 30 18 Q18 29 6 18 Z" ${S}/><circle cx="18" cy="18" r="4" ${S}/>`,
+    paths:  `<circle cx="10" cy="18" r="2.5" ${S}/><path d="M12.5 18 Q18 18 20 10 H27" ${S}/><line x1="12.5" y1="18" x2="27" y2="18" ${S}/><path d="M12.5 18 Q18 18 20 26 H27" ${S}/>`,
+    flow:   `<rect x="7" y="9" width="9" height="7" rx="1.5" ${S}/><rect x="20" y="9" width="9" height="7" rx="1.5" ${S}/><rect x="13.5" y="21" width="9" height="7" rx="1.5" ${S}/><line x1="16" y1="12.5" x2="20" y2="12.5" ${S}/><path d="M24.5 16 V18.5 H18 V21" ${S}/>`,
+    cap:    `<path d="M5 15 L18 9 L31 15 L18 21 Z" ${S}/><path d="M11 18 V24 Q18 28 25 24 V18" ${S}/><line x1="29" y1="16" x2="29" y2="23" ${S}/>`,
+    lock:   `<rect x="11" y="17" width="14" height="10" rx="2" ${S}/><path d="M14 17 V13 A4 4 0 0 1 22 13 V17" ${S}/>`,
+    shield: `<path d="M18 8 L26 12 L26 19 Q26 25 18 29 Q10 25 10 19 L10 12 Z" ${S}/><polyline points="14,18 17,21 22,15" ${S}/>`,
+    boxx:   `<rect x="9" y="12" width="18" height="15" rx="2" ${S}/><line x1="9" y1="17" x2="27" y2="17" ${S}/><line x1="15" y1="20" x2="21" y2="25" ${S}/><line x1="21" y1="20" x2="15" y2="25" ${S}/>`,
+    nowrench:`<path d="M22 9 A5 5 0 0 0 18 16 L11 23 L13 25 L20 18 A5 5 0 0 0 26 14 L23 15 L21 13 Z" ${S}/><line x1="8" y1="28" x2="28" y2="8" ${S}/>`,
+    talk:   `<path d="M9 10 H27 V22 H17 L12 27 V22 H9 Z" ${S}/>`
+  };
+  function row(color, glyph, title, text) {
+    return `<div class="row-card"><div class="ri">${ic(color, glyph, 44)}</div><div class="rt"><b>${title}</b>${text}</div></div>`;
+  }
+
+  // ── SVG: línea de tiempo del semestre (17 semanas) ──────────────
+  const F = "font-family=\"'Plus Jakarta Sans', sans-serif\"";
+  const W = 66, X0 = 30;                // ancho por semana y margen
+  const wx = w => X0 + (w - 1) * W;     // x del inicio de la semana w
+  let tl = `<svg width="1180px" height="330px" viewBox="0 0 1180 330" fill="none" xmlns="http://www.w3.org/2000/svg">`;
+  // tramos
+  const seg = [[1, 4, C.blue], [5, 16, C.purple], [17, 17, C.orange]];
+  seg.forEach(([a, b, col]) => {
+    tl += `<rect x="${wx(a)+2}" y="70" width="${(b-a+1)*W-4}" height="34" rx="8" fill="${col}"/>`;
+  });
+  // números de semana
+  for (let w = 1; w <= 17; w++) {
+    tl += `<text x="${wx(w)+W/2}" y="92" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700" ${F}>${w}</text>`;
+  }
+  tl += `<text x="${X0}" y="56" fill="#5f6066" font-size="15" font-weight="700" ${F}>SEMANA</text>`;
+  // revisiones con la tienda
+  [6, 9, 12, 16].forEach(w => {
+    const cx = wx(w) + W/2;
+    tl += `<line x1="${cx}" y1="104" x2="${cx}" y2="128" stroke="${C.dark}" stroke-width="2"/>
+      <circle cx="${cx}" cy="142" r="15" fill="${C.yellow}" stroke="${C.dark}" stroke-width="2"/>
+      <polyline points="${cx-6},142 ${cx-1},147 ${cx+7},137" stroke="${C.dark}" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  tl += `<text x="${(wx(6)+wx(16)+W)/2}" y="185" text-anchor="middle" fill="${C.dark}" font-size="16" font-weight="700" ${F}>Revisiones del avance con la tienda · semanas 6, 9, 12 y 16</text>`;
+  // textos de los tramos
+  function block(x, w, col, title, l1, l2) {
+    return `<rect x="${x}" y="210" width="${w}" height="112" rx="10" fill="#FFFFFF" stroke="#CECFD4"/>
+      <rect x="${x}" y="210" width="6" height="112" rx="3" fill="${col}"/>
+      <text x="${x+20}" y="242" fill="${col}" font-size="19" font-weight="700" ${F}>${title}</text>
+      <text x="${x+20}" y="272" fill="${C.dark}" font-size="16" ${F}>${l1}</text>
+      <text x="${x+20}" y="298" fill="${C.dark}" font-size="16" ${F}>${l2}</text>`;
+  }
+  tl += block(wx(1), 4*W - 10, C.blue,   'Entender el negocio',  'Entrevistas, procesos y', 'lista de necesidades');
+  tl += block(wx(5)+60, 7*W, C.purple,   'Construir por ciclos de unas 3 semanas', 'Cada ciclo termina mostrando a la tienda', 'lo construido y ajustando prioridades');
+  tl += block(wx(14)+10, 4*W - 10, C.orange, 'Semana 17 · Cierre', 'Presentación final', 'de los prototipos');
+  tl += `</svg>`;
+
+  const slides = [
+
+    // 1 ─ Portada
+    icesi.titleSlideA(
+      'Tienda Icesi:<br>cliente real de un proyecto de estudiantes',
+      'Propuesta de participación · semestre 2027-1 <span class="slide-footer-tag">Ingeniería de Sistemas · Universidad Icesi</span>'
+    ),
+
+    // 2 ─ El curso en pocas palabras
+    icesi.slideSidebarLeftBlue(
+      'El curso en pocas palabras',
+      `<div class="stack" style="margin-top:-50px; gap:12px;">
+        ${row(C.blue,   G.group, 'Equipos de 4–5 estudiantes', 'De sexto semestre de Ingeniería de Sistemas.')}
+        ${row(C.green,  G.store, 'Un negocio real, un problema real', 'Construyen un sistema para las operaciones del día a día: ventas, pedidos, inventario.')}
+        ${row(C.orange, G.cal,   '17 semanas de trabajo', 'Acompañados por dos profesores.')}
+        ${row(C.purple, G.spark, 'Con inteligencia artificial', 'La usan para construir más rápido; el equipo decide y responde por lo que entrega.')}
+      </div>`,
+      { type: 'icons', items: [
+        { icon: ic('rgba(255,255,255,0.22)', G.ear, 30),   label: 'Escuchar' },
+        { icon: ic('rgba(255,255,255,0.22)', G.build, 30), label: 'Construir' },
+        { icon: ic('rgba(255,255,255,0.22)', G.show, 30),  label: 'Mostrar' }
+      ]}
+    ),
+
+    // 3 ─ Cómo trabajan durante el semestre
+    icesi.slideStandard(
+      'Cómo trabajan durante el semestre',
+      `<div style="margin-top:-20px;">${tl}</div>
+       <div class="note-bar">${ic(C.blue, G.talk, 32)}<span>La forma de trabajar juntos queda abierta: por ejemplo, reuniones con los equipos, según la disponibilidad de la tienda.</span></div>`
+    ),
+
+    // 4 ─ Qué le pedimos
+    icesi.slideCards('Qué le pedimos a la tienda', [
+      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.ear, 28), title:'Contarnos cómo funciona',
+        body:`<div class="cbody"><span class="when">Semanas 1–4</span>
+          <p>Entrevistas sobre ventas, inventario y pedidos. El número de entrevistas se acuerda con la tienda.</p></div>` },
+      { color:'green', icon: ic('rgba(255,255,255,0.25)', G.checks, 28), title:'Validar las prioridades',
+        body:`<div class="cbody"><span class="when">Semanas 3–4</span>
+          <p>Revisar la lista de necesidades que arman los equipos y decir qué es lo más importante.</p></div>` },
+      { color:'purple', icon: ic('rgba(255,255,255,0.25)', G.eye, 28), title:'Ver el avance',
+        body:`<div class="cbody"><span class="when">Semanas 6, 9, 12 y 16</span>
+          <p>Cuatro revisiones donde los equipos muestran lo construido. Formato y duración a acordar.</p></div>` }
+    ]).replace('</section>', `<div class="note-bar" style="position:absolute; left:32px; top:560px; width:1216px; box-sizing:border-box;">${ic(C.blue, G.cal, 32)}<span>Fechas, número de reuniones y duración se acuerdan según la disponibilidad de la tienda.</span></div></section>`),
+
+    // 5 ─ Qué gana la tienda
+    icesi.slideTwoCols(
+      'Qué gana la tienda',
+      `<div class="stack big">
+        ${row(C.blue,  G.show,  'Prototipos funcionando', 'Al final del semestre hay sistemas que funcionan, no solo documentos.')}
+        ${row(C.green, G.paths, 'Varias alternativas', 'Varios equipos proponen soluciones distintas al mismo reto.')}
+      </div>`,
+      `<div class="stack big">
+        ${row(C.purple, G.flow, 'Una mirada a los procesos', 'Mapas de cómo opera hoy y una lista priorizada de necesidades, útiles aunque la tienda no adopte el software.')}
+        ${row(C.orange, G.cap,  'Formar talento Icesi', 'Aporta a la formación de estudiantes de la universidad con un caso real.')}
+      </div>`
+    ),
+
+    // 6 ─ Reglas claras
+    icesi.slideTwoCols(
+      'Reglas claras desde el inicio',
+      `<h3 class="col-head" style="color:#2f9a5c;">La información de la tienda</h3>
+       <div class="stack big">
+        ${row(C.green, G.lock,   'Solo lo conversado en las entrevistas', 'Los estudiantes no se conectan a los sistemas de la tienda.')}
+        ${row(C.green, G.shield, 'La tienda decide qué se comparte', 'Define qué información se puede usar con herramientas de inteligencia artificial. No se comparten datos personales.')}
+       </div>`,
+      `<h3 class="col-head" style="color:#E9683B;">Lo que no incluye</h3>
+       <div class="stack big">
+        ${row(C.orange, G.boxx,     'Son prototipos académicos', 'No se instalan para el uso diario de la tienda.')}
+        ${row(C.orange, G.nowrench, 'Sin soporte posterior', 'No hay soporte ni mantenimiento después del semestre.')}
+       </div>`
+    ),
+
+    // 7 ─ Próximos pasos
+    icesi.sectionSlideEBlue(
+      'Próximos pasos',
+      `<div class="steps">
+        <div class="step"><div class="n">1</div><div class="t">Confirmar el interés de la tienda</div></div>
+        <div class="step"><div class="n">2</div><div class="t">Acordar las entrevistas y el formato de las revisiones</div></div>
+        <div class="step"><div class="n">3</div><div class="t">Definir juntos el reto para los equipos</div></div>
+      </div>`
+    )
+  ];
+
+  document.getElementById('icesi-slides').innerHTML = slides.join('\n');
+  icesi.init();
+</script>
+</body>
+</html>
