@@ -6,7 +6,7 @@ Material de trabajo para el montaje del curso **Arquitectura e Ingeniería de So
 
 ## Reporte
 
-- [Reporte de ajustes al programa — enfoque IA](Reporte%20ajustes%20programa%20-%20enfoque%20IA.md): análisis del programa, ajustes propuestos por sección, organización de equipos y roles, estrategia de diseño, inconsistencias y decisiones para la reunión.
+- [Reporte de ajustes al programa — enfoque IA](https://monrojgit.github.io/pbl/documento.html?d=reporte) ([archivo .md](Reporte%20ajustes%20programa%20-%20enfoque%20IA.md)): análisis del programa, ajustes propuestos por sección, organización de equipos y roles, estrategia de diseño, inconsistencias y decisiones para la reunión.
 
 ## Decisiones
 

@@ -50,13 +50,13 @@
 </header>
 <nav id="filters" aria-label="Filtrar por tema"></nav>
 <main id="list"></main>
-<main style="padding-top:0"><footer>Fuente: sección 5 del <a href="https://github.com/monrojgit/pbl/blob/main/Reporte%20ajustes%20programa%20-%20enfoque%20IA.md">reporte de ajustes al programa</a>.</footer></main>
+<main style="padding-top:0"><footer>Fuente: sección 5 del <a href="documento.html?d=reporte#5-decisiones-para-la-reunion">reporte de ajustes al programa</a>.</footer></main>
 
 <script>
 {
   // Para registrar una decisión: cambiar estado a "decidida" y escribir el resultado.
-  const REPORTE = "https://github.com/monrojgit/pbl/blob/main/Reporte%20ajustes%20programa%20-%20enfoque%20IA.md";
-  const RUBRICA = "https://github.com/monrojgit/pbl/blob/main/R%C3%BAbrica%20weekly.md";
+  const REPORTE = "documento.html?d=reporte";
+  const RUBRICA = "documento.html?d=rubrica";
   const temas = [
     { id:"ia",   nombre:"Uso de la IA",              color:"#5454E9" },
     { id:"eval", nombre:"Evaluación",                color:"#865CF0" },
@@ -64,24 +64,25 @@
     { id:"prog", nombre:"Programa y saberes",        color:"#E9683B" }
   ];
   const decisiones = [
-    { id:"D1",  tema:"ia",   q:"¿Qué agente(s) de IA usarán los estudiantes y cómo se garantiza el acceso equitativo?", opts:["Herramienta única del curso","Libre elección con requisitos mínimos"], ref:"3.4 Acuerdos sobre el uso de IAG" },
-    { id:"D2",  tema:"ia",   q:"¿Nivel de IAG para los sprints?", opts:["Nivel 3 con registro en el repositorio","Nivel 4 con citación"], ref:"3.3 a) Niveles de IAG" },
-    { id:"D8",  tema:"ia",   q:"Si el cliente es real, ¿qué información se puede compartir con servicios de IA?", opts:["Definir con el cliente y el lineamiento institucional"], ref:"3.4 Acuerdos sobre el uso de IAG" },
-    { id:"D4",  tema:"eval", q:"¿Cómo se calcula el factor individual de los sprints?", opts:["Propuesta de la sección 3.3 c)"], ref:"3.3 c) Factor individual" },
-    { id:"D5",  tema:"eval", q:"¿Los talleres disciplinares tienen nota? ¿Con qué nivel de IAG?", opts:["Componente propio","Dentro de los sprints","Sin nota"], ref:"3.3 b) Talleres disciplinares" },
+    { sec:"3.4 Acuerdos sobre el uso de IAG", id:"D1", tema:"ia",   q:"¿Qué agente(s) de IA usarán los estudiantes y cómo se garantiza el acceso equitativo?", opts:["Herramienta única del curso","Libre elección con requisitos mínimos"], ref:"3.4 Acuerdos sobre el uso de IAG" },
+    { sec:"a) Niveles de IAG por mecanismo", id:"D2", tema:"ia",   q:"¿Nivel de IAG para los sprints?", opts:["Nivel 3 con registro en el repositorio","Nivel 4 con citación"], ref:"3.3 a) Niveles de IAG" },
+    { sec:"3.4 Acuerdos sobre el uso de IAG", id:"D8", tema:"ia",   q:"Si el cliente es real, ¿qué información se puede compartir con servicios de IA?", opts:["Definir con el cliente y el lineamiento institucional"], ref:"3.4 Acuerdos sobre el uso de IAG" },
+    { sec:"c) Factor individual de los sprints (45 %)", id:"D4", tema:"eval", q:"¿Cómo se calcula el factor individual de los sprints?", opts:["Propuesta de la sección 3.3 c)"], ref:"3.3 c) Factor individual" },
+    { sec:"b) Talleres disciplinares sin nivel ni peso", id:"D5", tema:"eval", q:"¿Los talleres disciplinares tienen nota? ¿Con qué nivel de IAG?", opts:["Componente propio","Dentro de los sprints","Sin nota"], ref:"3.3 b) Talleres disciplinares" },
     { id:"D15", tema:"eval", q:"¿Cómo entran la rúbrica del weekly y sus registros en la nota?", opts:["Criterios individuales al factor individual y grupales a la nota de proceso del sprint","Solo como evidencia cualitativa"], ref:"Rúbrica weekly", url:RUBRICA },
-    { id:"D3",  tema:"eq",   q:"¿Herramienta de seguimiento?", opts:["Jira (como hoy)","GitHub Issues + Projects (integrado con spec-kit)"], ref:"3.5 Metodología" },
-    { id:"D10", tema:"eq",   q:"¿El tamaño de los equipos (5–6) sigue siendo adecuado?", opts:["Mantener y ampliar el alcance del proyecto","Reducir a 4–5"], ref:"3.6 Organización de los equipos" },
-    { id:"D11", tema:"eq",   q:"¿Qué mínimos de reparto fija el curso?", opts:["Especificaciones por integrante por sprint","PR revisados","Rotación de roles"], ref:"3.6 Organización de los equipos" },
-    { id:"D14", tema:"eq",   q:"¿Cuántos equipos habrá por grupo y cómo se organiza el bloque de seguimiento?", opts:["Hasta 6 equipos en un bloque de 2 h (20 min cada uno)","Dos bloques","Agenda reducida"], ref:"Anexo C — Seguimiento semanal" },
-    { id:"D6",  tema:"prog", q:"¿Cómo se cubren arquitectura y despliegue / CI-CD?", opts:["Nuevos saberes en U2 y U3–U5","Talleres del líder técnico","Arquitectura de referencia + ADR coordinados con Ingesoft 3"], ref:"3.7 Unidades 2 y 3" },
-    { id:"D7",  tema:"prog", q:"¿El curso entrega una constitución base común que cada equipo extiende?", opts:["Sí, con reglas transaccionales mínimas","Cada equipo la define"], ref:"3.7 Unidad 3" },
-    { id:"D9",  tema:"prog", q:"¿Se mantienen ruta crítica, presupuesto base y puntos de historia tal como están en el programa?", opts:["Mantener y discutir su distorsión con IA","Modificar los saberes"], ref:"3.7 Unidad 1" },
-    { id:"D12", tema:"prog", q:"¿Qué parte del diseño intentan los estudiantes antes de usar la IA?", opts:["Boceto propio en decisiones transaccionales y comparación","Delegar todo y revisar","Todo a mano primero"], ref:"3.7 Unidad 2" },
-    { id:"D13", tema:"prog", q:"¿Qué se vio exactamente en Sistemas intensivos en datos?", opts:["Confirmar con su profesor para no repetir modelado ni gestión de RDBMS"], ref:"1 Perfil de entrada" },
-    { id:"D16", tema:"prog", q:"¿Cuándo se entregan y evalúan el modelo conceptual y el esquema del núcleo? ¿Se ajusta la secuencia de los talleres de BD?", opts:["Entregable del Sprint 0 + talleres de esquema aplicados al núcleo en semanas 5–6","Entregable del Sprint 1"], ref:"3.7 Unidad 2" }
+    { sec:"3.5 Metodología", id:"D3", tema:"eq",   q:"¿Herramienta de seguimiento?", opts:["Jira (como hoy)","GitHub Issues + Projects (integrado con spec-kit)"], ref:"3.5 Metodología" },
+    { sec:"3.6 Organización de los equipos y reparto del trabajo", id:"D10", tema:"eq",   q:"¿El tamaño de los equipos (5–6) sigue siendo adecuado?", opts:["Mantener y ampliar el alcance del proyecto","Reducir a 4–5"], ref:"3.6 Organización de los equipos" },
+    { sec:"3.6 Organización de los equipos y reparto del trabajo", id:"D11", tema:"eq",   q:"¿Qué mínimos de reparto fija el curso?", opts:["Especificaciones por integrante por sprint","PR revisados","Rotación de roles"], ref:"3.6 Organización de los equipos" },
+    { sec:"Anexo C — Seguimiento semanal (weekly)", id:"D14", tema:"eq",   q:"¿Cuántos equipos habrá por grupo y cómo se organiza el bloque de seguimiento?", opts:["Hasta 6 equipos en un bloque de 2 h (20 min cada uno)","Dos bloques","Agenda reducida"], ref:"Anexo C — Seguimiento semanal" },
+    { sec:"Unidad 2 — Diseño detallado", id:"D6", tema:"prog", q:"¿Cómo se cubren arquitectura y despliegue / CI-CD?", opts:["Nuevos saberes en U2 y U3–U5","Talleres del líder técnico","Arquitectura de referencia + ADR coordinados con Ingesoft 3"], ref:"3.7 Unidades 2 y 3" },
+    { sec:"Unidad 3 — Persistencia y transacciones", id:"D7", tema:"prog", q:"¿El curso entrega una constitución base común que cada equipo extiende?", opts:["Sí, con reglas transaccionales mínimas","Cada equipo la define"], ref:"3.7 Unidad 3" },
+    { sec:"Unidad 1 — Conformación de equipo y gestión de proyectos", id:"D9", tema:"prog", q:"¿Se mantienen ruta crítica, presupuesto base y puntos de historia tal como están en el programa?", opts:["Mantener y discutir su distorsión con IA","Modificar los saberes"], ref:"3.7 Unidad 1" },
+    { sec:"Unidad 2 — Diseño detallado", id:"D12", tema:"prog", q:"¿Qué parte del diseño intentan los estudiantes antes de usar la IA?", opts:["Boceto propio en decisiones transaccionales y comparación","Delegar todo y revisar","Todo a mano primero"], ref:"3.7 Unidad 2" },
+    { sec:"Perfil de entrada de los estudiantes", id:"D13", tema:"prog", q:"¿Qué se vio exactamente en Sistemas intensivos en datos?", opts:["Confirmar con su profesor para no repetir modelado ni gestión de RDBMS"], ref:"1 Perfil de entrada" },
+    { sec:"Unidad 2 — Diseño detallado", id:"D16", tema:"prog", q:"¿Cuándo se entregan y evalúan el modelo conceptual y el esquema del núcleo? ¿Se ajusta la secuencia de los talleres de BD?", opts:["Entregable del Sprint 0 + talleres de esquema aplicados al núcleo en semanas 5–6","Entregable del Sprint 1"], ref:"3.7 Unidad 2" }
   ].map(d => ({ estado:"pendiente", resultado:"", ...d }));
 
+  const slug = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const num = id => parseInt(id.slice(1), 10);
   let filtro = "todas";
@@ -95,7 +96,7 @@
       ${ok && d.resultado ? `<div class="result"><b>Decisión:</b> ${esc(d.resultado)}</div>` : ""}
       <div class="meta">
         <span class="status ${ok ? "ok" : "pend"}">${ok ? "Decidida" : "Pendiente"}</span>
-        <span>Ver: <a href="${d.url || REPORTE}">${esc(d.ref)}</a></span>
+        <span>Ver: <a href="${d.url || (REPORTE + (d.sec ? "#" + slug(d.sec) : ""))}">${esc(d.ref)}</a></span>
       </div>
     </article>`;
   }
