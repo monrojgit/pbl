@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBL Transaccional — ajustes para el desarrollo con IA</title>
+<style>
+  @font-face { font-family: "Jakarta"; src: url("output-skills/slides-generator/12-10-2026_01/resources/fonts/PlusJakartaSans-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Jakarta"; src: url("output-skills/slides-generator/12-10-2026_01/resources/fonts/PlusJakartaSans-Bold.ttf") format("truetype"); font-weight: 700; }
+  :root { --blue:#5454E9; --purple:#865CF0; --green:#4CB979; --ink:#26262e; --muted:#5f6066; --line:#e2e2ec; --bg:#f6f6fb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.6 "Jakarta", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--blue); color:#fff; padding: clamp(32px,6vw,64px) max(5vw,20px); }
+  header .tag { font-size:14px; opacity:.85; margin:0 0 10px; }
+  h1 { margin:0; font-size: clamp(28px,4.2vw,44px); line-height:1.1; max-width: 22ch; }
+  header p.lead { margin:16px 0 0; max-width: 62ch; font-size:17px; opacity:.95; }
+  main { max-width: 1040px; margin: 0 auto; padding: 36px max(5vw,20px) 56px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; border-top:5px solid var(--blue); }
+  .card.p { border-top-color: var(--purple); }
+  .card.g { border-top-color: var(--green); }
+  .card.g a.btn { background:#2f9a5c; }
+  .card h2 { margin:0 0 8px; font-size:22px; line-height:1.2; }
+  .card p { margin:0 0 16px; color:var(--muted); }
+  .links { display:flex; flex-wrap:wrap; gap:10px; }
+  a.btn { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:8px; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; }
+  .card.p a.btn { background: var(--purple); }
+  a.btn.sec, .card.p a.btn.sec { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  a.btn:focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+  h3 { margin: 40px 0 10px; font-size:18px; }
+  ul.docs { margin:0; padding:0; list-style:none; border-top:1px solid var(--line); }
+  ul.docs li { padding:12px 0; border-bottom:1px solid var(--line); }
+  ul.docs a { color:var(--blue); font-weight:700; text-decoration:none; }
+  ul.docs a:hover, ul.docs a:focus-visible { text-decoration:underline; }
+  ul.docs span { color:var(--muted); }
+  footer { color:var(--muted); font-size:14px; margin-top:40px; }
+</style>
+</head>
+<body>
+<header>
+  <p class="tag">Arquitectura e Ingeniería de Software para Sistemas Transaccionales (PBL) · 2027-1</p>
+  <h1>Ajustes al curso para el desarrollo con IA</h1>
+  <p class="lead">Material de trabajo para el montaje del curso con desarrollo guiado por especificaciones (spec-kit) y agentes de IA.</p>
+</header>
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>Reporte de ajustes al programa</h2>
+      <p>Análisis del programa con el enfoque de IA: ajustes por sección, organización de equipos y roles, estrategia de diseño, inconsistencias y decisiones para la reunión.</p>
+      <div class="links">
+        <a class="btn" href="https://github.com/monrojgit/pbl/blob/main/Reporte%20ajustes%20programa%20-%20enfoque%20IA.md">Leer el reporte</a>
+      </div>
+    </section>
+    <section class="card p">
+      <h2>Gestión de proyectos con IA</h2>
+      <p>Presentación de la propuesta de roles y seguimiento semanal para discutir con los profesores del bloque de gestión de proyectos. 8 diapositivas.</p>
+      <div class="links">
+        <a class="btn" href="output-skills/slides-generator/12-10-2026_01/slides/gestion-ia-pbl/gestion-ia-pbl.html">Ver la presentación</a>
+        <a class="btn sec" href="output-skills/slides-generator/12-10-2026_01/slides/gestion-ia-pbl/gestion-ia-pbl.pdf">PDF</a>
+      </div>
+    </section>
+    <section class="card g">
+      <h2>Decisiones para la reunión</h2>
+      <p>Las 16 decisiones pendientes del reporte, agrupadas por tema, con sus opciones y la sección donde se explican.</p>
+      <div class="links">
+        <a class="btn" href="decisiones.html">Ver las decisiones</a>
+      </div>
+    </section>
+  </div>
+
+  <h3>Documentos de apoyo</h3>
+  <ul class="docs">
+    <li><a href="https://github.com/monrojgit/pbl/blob/main/R%C3%BAbrica%20weekly.md">Rúbrica del weekly</a> <span>— criterios grupales e individuales del seguimiento semanal</span></li>
+    <li><a href="https://github.com/monrojgit/pbl/blob/main/Propuesta%20semanas%201-4%20%28SDD%20con%20IA%29.md">Propuesta de las semanas 1–4</a> <span>— Sprint 0 sesión por sesión</span></li>
+  </ul>
+
+  <footer>Repositorio: <a href="https://github.com/monrojgit/pbl">github.com/monrojgit/pbl</a></footer>
+</main>
+</body>
+</html>

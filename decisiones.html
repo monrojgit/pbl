@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decisiones — PBL Transaccional</title>
+<style>
+  @font-face { font-family: "Jakarta"; src: url("output-skills/slides-generator/12-10-2026_01/resources/fonts/PlusJakartaSans-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Jakarta"; src: url("output-skills/slides-generator/12-10-2026_01/resources/fonts/PlusJakartaSans-Bold.ttf") format("truetype"); font-weight: 700; }
+  :root { --blue:#5454E9; --purple:#865CF0; --green:#4CB979; --orange:#E9683B; --ink:#26262e; --muted:#5f6066; --line:#e2e2ec; --bg:#f6f6fb; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin:0; font: 16px/1.6 "Jakarta", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--blue); color:#fff; padding: clamp(28px,5vw,52px) max(5vw,20px); }
+  header a.back { color:#fff; opacity:.9; font-size:14px; text-decoration:none; }
+  header a.back:hover, header a.back:focus-visible { text-decoration:underline; }
+  h1 { margin:10px 0 0; font-size: clamp(28px,4vw,42px); line-height:1.1; }
+  header p { margin:12px 0 0; max-width: 64ch; opacity:.95; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+  .stat { background:rgba(255,255,255,.16); border-radius:8px; padding:8px 14px; font-weight:700; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; max-width:1040px; margin: 24px auto 0; padding: 0 max(5vw,20px); }
+  nav button { font: inherit; font-size:15px; min-height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  nav button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  nav button:focus-visible { outline:3px solid var(--green); outline-offset:2px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px max(5vw,20px) 56px; }
+  h2 { margin: 28px 0 12px; font-size:20px; display:flex; align-items:center; gap:10px; }
+  h2 .dot { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+  .list { display:grid; gap:14px; }
+  .dec { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:grid; grid-template-columns: 56px minmax(0,1fr); gap: 4px 16px; }
+  .num { grid-row: span 3; font-weight:700; font-size:20px; color:var(--blue); }
+  .q { margin:0; font-weight:700; font-size:17px; line-height:1.4; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .opt { background:#f1f1f8; border-radius:6px; padding:4px 10px; font-size:15px; line-height:1.4; }
+  .meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-top:10px; font-size:14px; color:var(--muted); }
+  .status { font-weight:700; border-radius:999px; padding:2px 10px; font-size:13px; }
+  .status.pend { background:#fdeee8; color:#b84a22; }
+  .status.ok { background:#e5f6ec; color:#23774a; }
+  .result { margin-top:8px; font-size:15px; }
+  .meta a { color:var(--blue); font-weight:700; text-decoration:none; }
+  .meta a:hover, .meta a:focus-visible { text-decoration:underline; }
+  footer { color:var(--muted); font-size:14px; margin-top:36px; }
+  @media (max-width:600px) { .dec { grid-template-columns: 1fr; } .num { grid-row:auto; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← Volver al inicio</a>
+  <h1>Decisiones para la reunión</h1>
+  <p>Decisiones pendientes sobre el ajuste del curso al desarrollo con IA. Cada una remite a la sección del reporte donde se explica.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<nav id="filters" aria-label="Filtrar por tema"></nav>
+<main id="list"></main>
+<main style="padding-top:0"><footer>Fuente: sección 5 del <a href="https://github.com/monrojgit/pbl/blob/main/Reporte%20ajustes%20programa%20-%20enfoque%20IA.md">reporte de ajustes al programa</a>.</footer></main>
+
+<script>
+{
+  // Para registrar una decisión: cambiar estado a "decidida" y escribir el resultado.
+  const REPORTE = "https://github.com/monrojgit/pbl/blob/main/Reporte%20ajustes%20programa%20-%20enfoque%20IA.md";
+  const RUBRICA = "https://github.com/monrojgit/pbl/blob/main/R%C3%BAbrica%20weekly.md";
+  const temas = [
+    { id:"ia",   nombre:"Uso de la IA",              color:"#5454E9" },
+    { id:"eval", nombre:"Evaluación",                color:"#865CF0" },
+    { id:"eq",   nombre:"Equipos y seguimiento",     color:"#4CB979" },
+    { id:"prog", nombre:"Programa y saberes",        color:"#E9683B" }
+  ];
+  const decisiones = [
+    { id:"D1",  tema:"ia",   q:"¿Qué agente(s) de IA usarán los estudiantes y cómo se garantiza el acceso equitativo?", opts:["Herramienta única del curso","Libre elección con requisitos mínimos"], ref:"3.4 Acuerdos sobre el uso de IAG" },
+    { id:"D2",  tema:"ia",   q:"¿Nivel de IAG para los sprints?", opts:["Nivel 3 con registro en el repositorio","Nivel 4 con citación"], ref:"3.3 a) Niveles de IAG" },
+    { id:"D8",  tema:"ia",   q:"Si el cliente es real, ¿qué información se puede compartir con servicios de IA?", opts:["Definir con el cliente y el lineamiento institucional"], ref:"3.4 Acuerdos sobre el uso de IAG" },
+    { id:"D4",  tema:"eval", q:"¿Cómo se calcula el factor individual de los sprints?", opts:["Propuesta de la sección 3.3 c)"], ref:"3.3 c) Factor individual" },
+    { id:"D5",  tema:"eval", q:"¿Los talleres disciplinares tienen nota? ¿Con qué nivel de IAG?", opts:["Componente propio","Dentro de los sprints","Sin nota"], ref:"3.3 b) Talleres disciplinares" },
+    { id:"D15", tema:"eval", q:"¿Cómo entran la rúbrica del weekly y sus registros en la nota?", opts:["Criterios individuales al factor individual y grupales a la nota de proceso del sprint","Solo como evidencia cualitativa"], ref:"Rúbrica weekly", url:RUBRICA },
+    { id:"D3",  tema:"eq",   q:"¿Herramienta de seguimiento?", opts:["Jira (como hoy)","GitHub Issues + Projects (integrado con spec-kit)"], ref:"3.5 Metodología" },
+    { id:"D10", tema:"eq",   q:"¿El tamaño de los equipos (5–6) sigue siendo adecuado?", opts:["Mantener y ampliar el alcance del proyecto","Reducir a 4–5"], ref:"3.6 Organización de los equipos" },
+    { id:"D11", tema:"eq",   q:"¿Qué mínimos de reparto fija el curso?", opts:["Especificaciones por integrante por sprint","PR revisados","Rotación de roles"], ref:"3.6 Organización de los equipos" },
+    { id:"D14", tema:"eq",   q:"¿Cuántos equipos habrá por grupo y cómo se organiza el bloque de seguimiento?", opts:["Hasta 6 equipos en un bloque de 2 h (20 min cada uno)","Dos bloques","Agenda reducida"], ref:"Anexo C — Seguimiento semanal" },
+    { id:"D6",  tema:"prog", q:"¿Cómo se cubren arquitectura y despliegue / CI-CD?", opts:["Nuevos saberes en U2 y U3–U5","Talleres del líder técnico","Arquitectura de referencia + ADR coordinados con Ingesoft 3"], ref:"3.7 Unidades 2 y 3" },
+    { id:"D7",  tema:"prog", q:"¿El curso entrega una constitución base común que cada equipo extiende?", opts:["Sí, con reglas transaccionales mínimas","Cada equipo la define"], ref:"3.7 Unidad 3" },
+    { id:"D9",  tema:"prog", q:"¿Se mantienen ruta crítica, presupuesto base y puntos de historia tal como están en el programa?", opts:["Mantener y discutir su distorsión con IA","Modificar los saberes"], ref:"3.7 Unidad 1" },
+    { id:"D12", tema:"prog", q:"¿Qué parte del diseño intentan los estudiantes antes de usar la IA?", opts:["Boceto propio en decisiones transaccionales y comparación","Delegar todo y revisar","Todo a mano primero"], ref:"3.7 Unidad 2" },
+    { id:"D13", tema:"prog", q:"¿Qué se vio exactamente en Sistemas intensivos en datos?", opts:["Confirmar con su profesor para no repetir modelado ni gestión de RDBMS"], ref:"1 Perfil de entrada" },
+    { id:"D16", tema:"prog", q:"¿Cuándo se entregan y evalúan el modelo conceptual y el esquema del núcleo? ¿Se ajusta la secuencia de los talleres de BD?", opts:["Entregable del Sprint 0 + talleres de esquema aplicados al núcleo en semanas 5–6","Entregable del Sprint 1"], ref:"3.7 Unidad 2" }
+  ].map(d => ({ estado:"pendiente", resultado:"", ...d }));
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const num = id => parseInt(id.slice(1), 10);
+  let filtro = "todas";
+
+  function card(d) {
+    const ok = d.estado === "decidida";
+    return `<article class="dec">
+      <div class="num">${esc(d.id)}</div>
+      <p class="q">${esc(d.q)}</p>
+      <div class="opts">${d.opts.map(o => `<span class="opt">${esc(o)}</span>`).join("")}</div>
+      ${ok && d.resultado ? `<div class="result"><b>Decisión:</b> ${esc(d.resultado)}</div>` : ""}
+      <div class="meta">
+        <span class="status ${ok ? "ok" : "pend"}">${ok ? "Decidida" : "Pendiente"}</span>
+        <span>Ver: <a href="${d.url || REPORTE}">${esc(d.ref)}</a></span>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const html = temas.filter(t => filtro === "todas" || filtro === t.id).map(t => {
+      const items = decisiones.filter(d => d.tema === t.id).sort((a, b) => num(a.id) - num(b.id));
+      return `<h2><span class="dot" style="background:${t.color}"></span>${esc(t.nombre)} <span style="color:var(--muted);font-weight:400;font-size:16px">(${items.length})</span></h2>
+        <div class="list">${items.map(card).join("")}</div>`;
+    }).join("");
+    document.getElementById("list").innerHTML = html;
+    document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filtro)));
+  }
+
+  const pend = decisiones.filter(d => d.estado !== "decidida").length;
+  document.getElementById("stats").innerHTML =
+    `<span class="stat">${decisiones.length} decisiones</span><span class="stat">${pend} pendientes</span><span class="stat">${decisiones.length - pend} decididas</span>`;
+
+  const filtros = [{ id:"todas", nombre:"Todas" }, ...temas];
+  const nav = document.getElementById("filters");
+  nav.innerHTML = filtros.map(f => `<button type="button" data-f="${f.id}">${esc(f.nombre)}</button>`).join("");
+  nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filtro = b.dataset.f; render(); } });
+
+  render();
+}
+</script>
+</body>
+</html>
