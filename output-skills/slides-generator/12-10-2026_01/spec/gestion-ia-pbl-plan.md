@@ -4,7 +4,7 @@
 - **Target Audience**: profesores del bloque de gestión de proyectos (Universidad Icesi). Dominan Scrum, PMBOK, EDT, valor ganado y trabajo en equipo; probablemente no conocen el desarrollo guiado por especificaciones (SDD) ni spec-kit.
 - **Objetivo**: socializar la propuesta como **borrador** y salir de la reunión con aportes y decisiones concretas sobre roles, seguimiento y Unidad 1.
 - **Duración**: menos de 15 minutos (~1,5 min por diapositiva).
-- **Target Slide Count**: 14
+- **Target Slide Count**: 15
 - **Output Files**:
   - Primary Deliverable: `slides/gestion-ia-pbl/gestion-ia-pbl.pdf`
   - HTML Canvas Medium: `slides/gestion-ia-pbl/gestion-ia-pbl.html`
@@ -15,7 +15,7 @@
 - **Out-of-Scope**: niveles de IAG por evaluación, Unidades 2–5, inconsistencias del programa, detalle sesión por sesión de las semanas 1–4, detalle de comandos de spec-kit.
 - **Nota sobre la extensión**: la skill sugiere decks largos (25–35 diapositivas); se prioriza el límite de tiempo pedido por el usuario.
 
-## Slide-by-Slide Map (1..14)
+## Slide-by-Slide Map (1..15)
 
 ### Slide 1: Portada
 - **Layout Function**: `icesi.titleSlideA(title, subtitle)`
@@ -100,7 +100,11 @@
 - **Layout Function**: `icesi.slideStandard(title, content)`
 - **Content**: Tuckman, Belbin, moderación y seguimiento de acciones: qué se enseña y dónde se practica.
 
-### Slide 14: Necesitamos sus aportes
+### Slide 14: Resumen: qué se mantendría, ajustaría y agregaría
+- **Layout Function**: `icesi.slideCards(title, cards)`
+- **Content**: cierre con los temas de la Unidad 1 en tres tarjetas, en condicional porque es una propuesta.
+
+### Slide 15: Necesitamos sus aportes
 - **Layout Function**: `icesi.slideSidebarLeftPurple(title, content, sidebarVisual)` — título ≤ 32 caracteres.
 - **Content** (5 preguntas numeradas, filas horizontales):
   1. ¿Equipos de 4–5 y los 5 roles transversales son adecuados? ¿Rotar en cada sprint o cada dos?

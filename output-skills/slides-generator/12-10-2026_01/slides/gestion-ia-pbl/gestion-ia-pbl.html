@@ -389,7 +389,34 @@
       </div>`
     ),
 
-    // 14 ─ Preguntas
+    // 14 ─ Resumen
+    icesi.slideCards('Resumen: qué se mantendría, ajustaría y agregaría', [
+      { color:'green', icon: ic('rgba(255,255,255,0.25)', G.lock, 26), title:'Se mantendría',
+        body:`<ul class="card-list" style="color:${C.green}">
+          <li style="color:#393939">Tuckman y Belbin</li>
+          <li style="color:#393939">Enfoques de proyecto y reuniones</li>
+          <li style="color:#393939">Interesados y OKR</li>
+          <li style="color:#393939">Elicitación con el cliente</li>
+          <li style="color:#393939">HU, criterios de aceptación y MoSCoW</li>
+          <li style="color:#393939">Gestión de riesgos</li></ul>` },
+      { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.wrench, 26), title:'Se ajustaría',
+        body:`<ul class="card-list" style="color:${C.orange}">
+          <li style="color:#393939">Seguimiento semanal, con defensa corta y rúbrica</li>
+          <li style="color:#393939">EDT de producto y roadmap por sprint</li>
+          <li style="color:#393939">Ruta crítica, presupuesto y valor ganado, sobre hitos</li>
+          <li style="color:#393939">Puntos de historia, velocidad y burndown: se enseñarían <b>y se discutiría su distorsión con IA</b></li>
+          <li style="color:#393939">Estimación por incertidumbre y esfuerzo de revisión</li>
+          <li style="color:#393939">Saldría TSP</li></ul>` },
+      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.plus, 26), title:'Se agregaría',
+        body:`<ul class="card-list" style="color:${C.blue}">
+          <li style="color:#393939">SDD como enfoque híbrido</li>
+          <li style="color:#393939">Constitución del proyecto y acuerdos de IA</li>
+          <li style="color:#393939">Roles de un equipo con IA</li>
+          <li style="color:#393939">Definition of Ready / Done de una especificación</li>
+          <li style="color:#393939">Invariantes de negocio en las especificaciones</li></ul>` }
+    ]),
+
+    // 15 ─ Preguntas
     icesi.slideSidebarLeftPurple(
       'Necesitamos sus aportes',
       `<div style="margin-top:-40px;">
