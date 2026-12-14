@@ -27,6 +27,12 @@
     .roles-table td { padding:7px 12px; border-bottom:1px solid #e4e4ee; vertical-align:top; }
     .roles-table td:first-child { font-weight:700; color:#393939; width:27%; }
     .roles-table tr:nth-child(even) td { background:#f7f7fe; }
+    .roles-table.cmp td { vertical-align:middle; padding:5px 12px; } .roles-table.cmp td:first-child { width:34px; } .roles-table.cmp td:nth-child(2) { width:30%; font-weight:700; } .roles-table.cmp td:nth-child(4) { width:120px; } .roles-table.cmp td:last-child { width:96px; white-space:nowrap; }
+    .roles-table.adj td:first-child { width:20%; } .roles-table.adj td { width:40%; }
+    .pnum { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; color:#fff; font-size:15px; font-weight:700; line-height:1; }
+    .prop-badge { position:absolute; top:84px; right:32px; display:flex; align-items:center; gap:10px; padding:6px 18px 6px 6px; border:2px solid; border-radius:24px; background:#fff; font-size:17px; line-height:22px; color:#393939; z-index:5; }
+    .prop-badge .pnum { width:32px; height:32px; font-size:18px; }
+    .tag { display:inline-block; color:#fff; font-size:14px; font-weight:700; line-height:20px; padding:2px 10px; border-radius:12px; white-space:nowrap; }
     .chips { display:flex; gap:14px; margin-top:14px; }
     .chip { flex:1; display:flex; align-items:center; gap:10px; background:rgba(84,84,233,0.07); border-radius:8px; padding:8px 12px; font-size:15px; line-height:20px; color:#393939; }
     .chip svg { flex-shrink:0; }
@@ -126,6 +132,19 @@
   });
   aSVG += `<text x="304" y="116" text-anchor="middle" fill="#5f6066" font-size="13" ${F}>~20 minutos por equipo</text></svg>`;
 
+  // ── SVG: dónde está el esfuerzo (ilustrativo) ───────────────────
+  const effort = [['Antes', [['Especificar',110,C.blue],['Construir',250,C.dark],['Revisar',90,C.green]]], ['Con IA', [['Especificar',150,C.blue],['',34,C.dark],['Revisar y decidir',180,C.green]]]];
+  let eSVG = `<svg width="530px" height="128px" viewBox="0 0 530 128" fill="none" xmlns="http://www.w3.org/2000/svg">`;
+  effort.forEach(([l, parts], i) => {
+    const y = 4 + i * 50; let x = 66;
+    eSVG += `<text x="0" y="${y+26}" fill="${C.dark}" font-size="15" font-weight="700" ${F}>${l}</text>`;
+    parts.forEach(([t, w, col]) => {
+      eSVG += `<rect x="${x}" y="${y}" width="${w-4}" height="40" rx="6" fill="${col}"/><text x="${x+(w-4)/2}" y="${y+25}" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700" ${F}>${t}</text>`;
+      x += w;
+    });
+  });
+  eSVG += `<text x="66" y="122" fill="#5f6066" font-size="13" ${F}>Esfuerzo por funcionalidad. Esquema ilustrativo, no son datos medidos.</text></svg>`;
+
   const slides = [
 
     // 1 ─ Portada
@@ -134,7 +153,37 @@
       'Propuesta de roles y seguimiento · borrador para discusión'
     ),
 
-    // 2 ─ Qué cambia con SDD e IA
+    // 2 ─ Programa inicial
+    icesi.slideCards('Qué incluye el programa inicial', [
+      { color:'purple', icon: ic('rgba(255,255,255,0.25)', G.group, 26), title:'Trabajo en equipo',
+        body:`<ul class="card-list" style="color:${C.purple}">
+          <li style="color:#393939">Formación de equipos: Tuckman y Belbin</li>
+          <li style="color:#393939">Moderación y liderazgo en reuniones</li>
+          <li style="color:#393939">Seguimiento de acciones acordadas</li>
+          <li style="color:#393939">Equipos estables de 5 a 6</li>
+          <li style="color:#393939">Seguimiento semanal con el profesor</li>
+          <li style="color:#393939">Coevaluación</li>
+          <li class="note" style="color:${C.purple}">Competencia SIS-05</li></ul>` },
+      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.cal, 26), title:'Gestión de proyectos',
+        body:`<ul class="card-list" style="color:${C.blue}">
+          <li style="color:#393939">Enfoques prescriptivo, ágil e híbrido</li>
+          <li style="color:#393939">Modelo de ciclo de vida</li>
+          <li style="color:#393939">Gestión de interesados</li>
+          <li style="color:#393939">EDT, cronograma y ruta crítica</li>
+          <li style="color:#393939">Presupuesto base</li>
+          <li style="color:#393939">Valor ganado</li>
+          <li class="note" style="color:${C.blue}">Plan de gestión: 5 % de la nota</li></ul>` },
+      { color:'green', icon: ic('rgba(255,255,255,0.25)', G.cycles, 26), title:'Prácticas ágiles',
+        body:`<ul class="card-list" style="color:${C.green}">
+          <li style="color:#393939">Épicas, HU y criterios de aceptación</li>
+          <li style="color:#393939">Tareas asociadas al alcance</li>
+          <li style="color:#393939">Priorización</li>
+          <li style="color:#393939">Puntos de historia y velocidad</li>
+          <li style="color:#393939">Burndown chart</li>
+          <li class="note" style="color:${C.green}">Tres sprints: 45 % de la nota</li></ul>` }
+    ]),
+
+    // 3 ─ Qué cambia con SDD e IA
     icesi.slideSidebarLeftBlue(
       'Qué cambia con SDD e IA',
       `<div class="stack" style="margin-top:-30px;">
@@ -146,7 +195,27 @@
       { type: 'graphic', html: flowSVG }
     ),
 
-    // 3 ─ Roles por funcionalidad
+    // 4 ─ Del programa inicial a la propuesta
+    icesi.slideStandard(
+      'Del programa inicial a la propuesta',
+      `<table class="roles-table cmp">
+        <tr><th>N.º</th><th>Programa inicial</th><th>Propuesta</th><th>Cambio</th><th>Detalle</th></tr>
+        <tr><td><span class="pnum" style="background:${C.purple}">1</span></td><td>Equipo sin roles concretos</td><td>Dueño y revisor por funcionalidad, más roles transversales que rotan</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. 5 y 6</td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con defensa corta al azar y rúbrica</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 7 y 8</td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">3</span></td><td>EDT, ruta crítica, presupuesto y valor ganado</td><td>Una sola aplicación corta sobre el proyecto, a nivel de hitos y releases</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 9</td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">4</span></td><td>Puntos de historia, velocidad y burndown</td><td>Se enseñan y se discute cómo los distorsiona la IA; métricas de flujo</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 10</td></tr>
+        <tr><td><span class="pnum" style="background:${C.blue}">5</span></td><td>Enfoques prescriptivo, ágil e híbrido</td><td>Se agrega SDD como enfoque híbrido</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td>Diap. 3</td></tr>
+        <tr><td><span class="pnum" style="background:${C.blue}">6</span></td><td>Épicas, HU y criterios de aceptación</td><td>Especificaciones verificables, con invariantes de negocio</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td>Diap. 11</td></tr>
+        <tr><td><span class="pnum" style="background:${C.purple}">7</span></td><td>No estaba</td><td>Constitución del proyecto, acuerdos de IA, Definition of Ready / Done</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. 12</td></tr>
+        <tr><td><span class="pnum" style="background:${C.green}">8</span></td><td>Tuckman, Belbin y reuniones</td><td>Se mantienen; las reuniones se practican con un facilitador que rota</td><td><span class="tag" style="background:${C.green}">Se mantiene</span></td><td>Diap. 13</td></tr>
+      </table>
+      <div class="chips">
+        <div class="chip">${ic(C.green, G.lock, 30)}<span><b>No se quita ningún tema</b> del programa en gestión ni en equipo</span></div>
+        <div class="chip">${ic(C.orange, G.wrench, 30)}<span><b>De la planeación detallada:</b> siguen OKR, MoSCoW y riesgos; sale TSP</span></div>
+      </div>`
+    ),
+
+    // 5 ─ Roles por funcionalidad
     icesi.slideTwoCols(
       'Roles — capa 1: por funcionalidad',
       `<div class="stack">
@@ -162,7 +231,7 @@
        <div class="caption">Cada integrante es dueño de funcionalidades completas, de la BD a la interfaz.</div>`
     ),
 
-    // 4 ─ Roles transversales
+    // 6 ─ Roles transversales
     icesi.slideStandard(
       'Roles — capa 2: transversales',
       `<table class="roles-table">
@@ -180,7 +249,7 @@
       </div>`
     ),
 
-    // 5 ─ Seguimiento semanal
+    // 7 ─ Seguimiento semanal
     icesi.slideTwoCols(
       'Seguimiento semanal (weekly)',
       `<h3 style="margin:0 0 10px 0;">Tres ritmos</h3>
@@ -197,7 +266,7 @@
        </div>`
     ),
 
-    // 6 ─ Rúbrica del weekly
+    // 8 ─ Rúbrica del weekly
     icesi.slideCards('Rúbrica del weekly', [
       { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.group, 26), title:'Grupales (por equipo)',
         body:`<ul class="card-list" style="color:${C.blue}">
@@ -223,33 +292,104 @@
           <li class="note" style="color:${C.orange}">No califican: se registran y se tratan</li></ul>` }
     ]),
 
-    // 7 ─ Unidad 1
-    icesi.slideCards('Unidad 1: qué se mantiene, ajusta y agrega', [
-      { color:'green', icon: ic('rgba(255,255,255,0.25)', G.lock, 26), title:'Se mantiene',
-        body:`<ul class="card-list" style="color:${C.green}">
-          <li style="color:#393939">Tuckman y Belbin</li>
-          <li style="color:#393939">Enfoques de proyecto y reuniones</li>
-          <li style="color:#393939">Interesados y OKR</li>
-          <li style="color:#393939">Elicitación con el cliente</li>
-          <li style="color:#393939">HU, criterios de aceptación y MoSCoW</li>
-          <li style="color:#393939">Gestión de riesgos</li></ul>` },
-      { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.wrench, 26), title:'Se ajusta',
-        body:`<ul class="card-list" style="color:${C.orange}">
-          <li style="color:#393939">EDT de producto y roadmap por sprint</li>
-          <li style="color:#393939">Ruta crítica y presupuesto sobre hitos</li>
-          <li style="color:#393939">Puntos de historia y velocidad: se enseñan <b>y se discute su distorsión con IA</b></li>
-          <li style="color:#393939">Estimación por incertidumbre y esfuerzo de revisión</li>
-          <li style="color:#393939">Sale TSP</li></ul>` },
-      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.plus, 26), title:'Se agrega',
+    // 9 ─ Detalle de "Se ajusta": planeación y control
+    icesi.slideStandard(
+      'Se ajusta: planeación y control de costos',
+      `<table class="roles-table adj">
+        <tr><th>Tema del programa</th><th>Qué cambia con IA</th><th>Cómo se aplicaría en el proyecto</th></tr>
+        <tr><td>EDT</td><td>El agente descompone cada funcionalidad en tareas</td><td>EDT de producto: épicas y entregables, sin bajar a tareas de código</td></tr>
+        <tr><td>Cronograma y ruta crítica</td><td>Construir toma menos; pesan más el cliente, las decisiones, la revisión y la integración</td><td>Red de hitos y releases, con las dependencias entre funcionalidades</td></tr>
+        <tr><td>Presupuesto base</td><td>Aparece un costo nuevo: licencias y consumo de IA</td><td>Horas del equipo más costo de las herramientas, por release</td></tr>
+        <tr><td>Valor ganado</td><td>El valor planeado es menos confiable, y código generado no es avance</td><td>El valor se gana cuando la funcionalidad está <b>revisada y aceptada</b></td></tr>
+      </table>
+      <div class="chips">
+        <div class="chip" style="flex:1.25;">${ic(C.orange, G.balance, 30)}<span><b>Ejemplo:</b> 4 funcionalidades de 25 h para hoy (VP = 100 h). El agente generó las 4, pero solo 2 están aceptadas: VG = 50 h y SPI = 0,5.</span></div>
+        <div class="chip">${ic(C.blue, G.puzzle, 30)}<span><b>Una sola aplicación corta:</b> los cuatro temas sobre el mismo proyecto, no un ejercicio por tema.</span></div>
+      </div>`
+    ),
+
+    // 10 ─ Detalle de "Se ajusta": estimación y seguimiento
+    icesi.slideTwoCols(
+      'Se ajusta: estimación y seguimiento ágil',
+      `<h3 style="margin:0 0 8px 0;">Por qué se distorsionan</h3>
+       ${eSVG}
+       <div class="stack" style="margin-top:12px;">
+        <div class="bcard orange"><p><b>Puntos y velocidad se inflan:</b> lo que antes valía 8 puntos se construye en una tarde, pero revisarlo no se acelera igual.</p></div>
+        <div class="bcard orange"><p><b>El burndown engaña:</b> las tareas bajan de golpe al generar el código y el trabajo real queda en los PR sin revisar.</p></div>
+       </div>`,
+      `<h3 style="margin:0 0 8px 0;">Cómo se enseñarían</h3>
+       <div class="stack">
+        ${row(C.blue,   G.balance, 'Puntos de historia', 'Se estima por incertidumbre y esfuerzo de revisión, no por horas de programación.')}
+        ${row(C.purple, G.cycles,  'Velocidad', 'Se calcula con lo aceptado. Sirve para planear el siguiente sprint, no para comparar equipos.')}
+        ${row(C.green,  G.flag,    'Burndown', 'Baja cuando una funcionalidad cumple la Definition of Done.')}
+        ${row(C.orange, G.lens,    'Se suman métricas de flujo', 'Tiempo de especificación a merge y retrabajo.')}
+       </div>`
+    ),
+
+    // 11 ─ Propuesta 6: especificaciones
+    icesi.slideTwoCols(
+      'De la historia de usuario a la especificación',
+      `<h3 style="margin:0 0 8px 0;">Ejemplo: reservar un producto</h3>
+       <div class="stack" style="gap:9px;">
+        ${row(C.blue,   G.person,  'Historia de usuario', 'Como cliente, quiero reservar un producto para recogerlo después.')}
+        ${row(C.purple, G.flag,    'Criterio de aceptación', 'Si no hay unidades disponibles, la reserva se rechaza.')}
+        ${row(C.orange, G.lock,    'Invariante de negocio', 'Lo reservado nunca supera el inventario.')}
+        ${row(C.green,  G.lens,    'Prueba', 'Dos clientes reservan a la vez la última unidad: solo una reserva queda.')}
+       </div>`,
+      `<h3 style="margin:0 0 8px 0;">Qué se amplía</h3>
+       <div class="stack" style="gap:9px;">
+        <div class="bcard" style="padding:8px 14px;"><p><b>No se reenseñan</b> HU ni criterios de aceptación: ya los vieron en cursos previos.</p></div>
+        <div class="bcard" style="padding:8px 14px;"><p><b>La especificación es verificable:</b> cada criterio se convierte en una prueba.</p></div>
+        <div class="bcard" style="padding:8px 14px;"><p><b>Se declaran invariantes:</b> lo que toda transacción debe preservar. Es la C de ACID.</p></div>
+        <div class="bcard" style="padding:8px 14px;"><p><b>Primero el equipo, luego la IA:</b> escriben su borrador, la IA lo refina y ellos justifican qué aceptan.</p></div>
+       </div>`
+    ),
+
+    // 12 ─ Propuesta 7: constitución, acuerdos, DoR/DoD
+    icesi.slideCards('Reglas del proyecto y del trabajo con IA', [
+      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.doc, 26), title:'Constitución del proyecto',
         body:`<ul class="card-list" style="color:${C.blue}">
-          <li style="color:#393939">SDD como enfoque híbrido</li>
-          <li style="color:#393939">Constitución del proyecto y acuerdos de IA</li>
-          <li style="color:#393939">Roles de un equipo con IA</li>
-          <li style="color:#393939">Definition of Ready / Done de una especificación</li>
-          <li style="color:#393939">Invariantes de negocio en las especificaciones</li></ul>` }
+          <li style="color:#393939">Arquitectura de referencia y stack</li>
+          <li style="color:#393939">Pruebas primero</li>
+          <li style="color:#393939">Límites de transacción explícitos</li>
+          <li style="color:#393939">Nivel de aislamiento justificado</li>
+          <li style="color:#393939">Sin superusuario en la BD</li>
+          <li class="note" style="color:${C.blue}">Por decidir: base común del curso</li></ul>` },
+      { color:'purple', icon: ic('rgba(255,255,255,0.25)', G.chat, 26), title:'Acuerdos de IA',
+        body:`<ul class="card-list" style="color:${C.purple}">
+          <li style="color:#393939">El repositorio es el registro de uso</li>
+          <li style="color:#393939">Quien aprueba un PR responde por él</li>
+          <li style="color:#393939">No se delegan alcance, prioridad, aprobaciones ni el trato con el cliente</li>
+          <li style="color:#393939">Todos pueden explicar el código del equipo</li>
+          <li style="color:#393939">Datos del cliente: solo lo autorizado</li>
+          <li class="note" style="color:${C.purple}">Se redactan en la semana 4</li></ul>` },
+      { color:'green', icon: ic('rgba(255,255,255,0.25)', G.flag, 26), title:'Definition of Ready / Done',
+        body:`<ul class="card-list" style="color:${C.green}">
+          <li style="color:#393939"><b>Ready:</b> criterios e invariantes claros</li>
+          <li style="color:#393939"><b>Ready:</b> sin dudas abiertas con el cliente</li>
+          <li style="color:#393939"><b>Done:</b> pruebas en verde y PR revisado</li>
+          <li style="color:#393939"><b>Done:</b> especificación actualizada</li>
+          <li style="color:#393939"><b>Done:</b> aceptada por el cliente</li>
+          <li class="note" style="color:${C.green}">Contenido de ejemplo: cada equipo define la suya</li></ul>` }
     ]),
 
-    // 8 ─ Preguntas
+    // 13 ─ Propuesta 8: lo que se mantiene
+    icesi.slideStandard(
+      'Equipo y reuniones: se mantiene y se practica',
+      `<table class="roles-table adj">
+        <tr><th>Tema del programa</th><th>Qué se enseña</th><th>Dónde se practica</th></tr>
+        <tr><td>Tuckman</td><td>Etapas de desarrollo del equipo</td><td>Carta del equipo al inicio y retrospectiva de cada sprint</td></tr>
+        <tr><td>Belbin</td><td>Roles de equipo, fortalezas y debilidades</td><td>Primera asignación de los roles transversales</td></tr>
+        <tr><td>Moderación y liderazgo en reuniones</td><td>Introducción corta: tipos de reunión, agenda y moderación</td><td>El facilitador, que rota en cada sprint, prepara y modera</td></tr>
+        <tr><td>Seguimiento de acciones</td><td>Acta, compromisos y responsables</td><td>El weekly empieza revisando los compromisos anteriores</td></tr>
+      </table>
+      <div class="chips">
+        <div class="chip">${ic(C.green, G.lock, 30)}<span><b>No cambia el contenido:</b> siguen siendo los temas del programa.</span></div>
+        <div class="chip">${ic(C.purple, G.rotate, 30)}<span><b>Cambia la práctica:</b> se ejercita todo el semestre, con retroalimentación del profesor.</span></div>
+      </div>`
+    ),
+
+    // 14 ─ Preguntas
     icesi.slideSidebarLeftPurple(
       'Necesitamos sus aportes',
       `<div style="margin-top:-40px;">
@@ -266,6 +406,23 @@
       ]}
     )
   ];
+
+  // ── Etiqueta: a qué propuesta de la diapositiva 4 pertenece cada ampliación ──
+  const props = {
+    5:  [1, 'Roles del equipo', C.purple],
+    6:  [1, 'Roles del equipo', C.purple],
+    7:  [2, 'Seguimiento semanal', C.orange],
+    8:  [2, 'Seguimiento semanal', C.orange],
+    9:  [3, 'Planeación y costos', C.orange],
+    10: [4, 'Estimación y seguimiento ágil', C.orange],
+    11: [6, 'Especificaciones verificables', C.blue],
+    12: [7, 'Constitución y acuerdos', C.purple],
+    13: [8, 'Equipo y reuniones', C.green]
+  };
+  Object.entries(props).forEach(([n, [num, name, col]]) => {
+    const badge = `<div class="prop-badge" style="border-color:${col}"><span class="pnum" style="background:${col}">${num}</span><span><b>Propuesta ${num}:</b> ${name}</span></div>`;
+    slides[n - 1] = slides[n - 1].replace(/<section[^>]*>/, m => m + badge);
+  });
 
   document.getElementById('icesi-slides').innerHTML = slides.join('\n');
   icesi.init();
