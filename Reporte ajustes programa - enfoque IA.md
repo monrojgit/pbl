@@ -241,7 +241,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 **Carga de la unidad.** Los ajustes agregan temas (SDD, constitución, acuerdos de IA, invariantes de negocio, roles) sin quitar ninguno, así que hay que definir de dónde sale el tiempo. Propuesta: mantener **ruta crítica, presupuesto base y valor ganado**, pero con **una sola aplicación corta e integrada sobre el proyecto**, a nivel de hitos y releases, en lugar de ejercicios separados por tema. El tiempo también se recupera al no reenseñar HU ni casos de uso, que ya vieron en cursos previos (decisión D9).
 
-**Seguimiento del proyecto (weekly).** La gestión que se enseña en esta unidad se practica en el seguimiento semanal. Con IA cambia qué se revisa: no basta con preguntar "qué hicieron", hay que comprobar con evidencia que entienden lo que entregan. La propuesta tiene tres ritmos (check-in asíncrono del equipo, weekly presencial de unos 20 minutos y cierre de sprint con el cliente), **dos defensas cortas** al azar en cada weekly y una rúbrica cuyos criterios individuales entran al factor multiplicador individual (`Rúbrica weekly.md`). El detalle está en el **Anexo C**.
+**Seguimiento del proyecto (weekly).** La gestión que se enseña en esta unidad se practica en el seguimiento semanal. Con IA cambia qué se revisa: no basta con preguntar "qué hicieron", hay que comprobar con evidencia que entienden lo que entregan. La propuesta tiene tres ritmos (check-in asíncrono del equipo, weekly presencial de unos 20 minutos y cierre de sprint con el cliente), **dos defensas cortas** al azar en cada weekly, cuyo contenido depende de quién conduce, y una rúbrica cuyos criterios individuales entran al factor multiplicador individual (`Rúbrica weekly.md`). El detalle está en el **Anexo C**.
 
 #### Unidad 2 — Diseño detallado
 
@@ -421,7 +421,7 @@ El programa ya exige una sesión presencial semanal por equipo, con todos los in
 | Min | Bloque | Qué se hace |
 |---|---|---|
 | 3 | Compromisos | ¿Se cumplió lo acordado? Se revisan los enlaces, no las promesas. |
-| 7 | **Defensas cortas** | Dos de unos 3,5 minutos. Para cada una, el profesor elige al azar una especificación o un PR de la semana, y **quién la explica** (no necesariamente su dueño). Con 3 o 4 weeklies por sprint, así alcanza para que cada integrante defienda al menos una vez. Es el control más importante cuando el código lo genera un agente. |
+| 7 | **Defensas cortas** | Dos de unos 3,5 minutos, cada una de un integrante elegido al azar. Con 3 o 4 weeklies por sprint, así alcanza para que cada integrante defienda al menos una vez. Lo que se defiende depende de quién conduce (*acordado el 15/12/2026*): con el **líder técnico**, una especificación o un PR de la semana elegido al azar (no necesariamente propio); con el **profesor del curso**, la funcionalidad del integrante vista por el usuario, sus compromisos y la evidencia de su rol transversal. Es el control más importante cuando el código lo genera un agente. |
 | 4 | Métricas y estado | Tablero, burndown, PR abiertos hace muchos días, estado de CI. |
 | 3 | Riesgos y decisiones | Impedimentos, decisiones de diseño (ADR), problemas con el agente. |
 | 3 | Próximos compromisos | Cada integrante nombra su especificación o PR concreto. |
@@ -429,8 +429,8 @@ El programa ya exige una sesión presencial semanal por equipo, con todos los in
 - **Después:** el profesor registra sus observaciones con la rúbrica, que alimenta el factor individual de los sprints.
 
 **Qué mira cada profesor**
-- **Profesor del curso** (semanas 2, 3, 5, 6, 9, 11, 12, 16 y 17): gestión, equipo y cliente. Reparto del trabajo, cumplimiento, rotación de roles, relación con el cliente y métricas.
-- **Líder técnico** (semanas 1, 4, 7, 8, 10, 13, 14 y 15): constitución, `plan.md`, decisiones transaccionales, calidad de los PR, pruebas y CI.
+- **Profesor del curso** (semanas 2, 3, 5, 6, 9, 11, 12, 16 y 17): gestión del proyecto, trabajo en equipo y funcionalidades del software, sin entrar en la especificación técnica. Reparto del trabajo, cumplimiento, rotación de roles, relación con el cliente y métricas.
+- **Líder técnico** (semanas 1, 4, 7, 8, 10, 13, 14 y 15): el producto, la especificación, los criterios de aceptación y el uso de la IA. También constitución, `plan.md`, decisiones transaccionales, calidad de los PR, pruebas y CI.
 
 **Señales de alerta propias del trabajo con IA**
 - Una persona concentra la mayoría de especificaciones o PR (el héroe).

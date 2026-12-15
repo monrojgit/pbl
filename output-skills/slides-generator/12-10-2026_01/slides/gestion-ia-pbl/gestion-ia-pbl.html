@@ -31,6 +31,9 @@
     .roles-table.adj td:first-child { width:20%; } .roles-table.adj td { width:40%; }
     .pnum { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; color:#fff; font-size:15px; font-weight:700; line-height:1; }
     .prop-badge { position:absolute; top:84px; right:32px; display:flex; align-items:center; gap:10px; padding:6px 18px 6px 6px; border:2px solid; border-radius:24px; background:#fff; font-size:17px; line-height:22px; color:#393939; z-index:5; }
+    .back-link { position:absolute !important; top:670px; left:auto; right:110px; margin:0 !important; display:inline-flex; align-items:center; gap:8px; padding:6px 16px; border:2px solid #5454E9; border-radius:20px; background:#fff; color:#5454E9 !important; font-size:16px; font-weight:700; text-decoration:none; z-index:5; }
+    .back-link:hover { background:#5454E9; color:#fff !important; }
+    .roles-table a.go { color:#5454E9; font-weight:700; text-decoration:underline; }
     .prop-badge .pnum { width:32px; height:32px; font-size:18px; }
     .tag { display:inline-block; color:#fff; font-size:14px; font-weight:700; line-height:20px; padding:2px 10px; border-radius:12px; white-space:nowrap; }
     .chips { display:flex; gap:14px; margin-top:14px; }
@@ -200,14 +203,14 @@
       'Del programa inicial a la propuesta',
       `<table class="roles-table cmp">
         <tr><th>N.º</th><th>Programa inicial</th><th>Propuesta</th><th>Cambio</th><th>Detalle</th></tr>
-        <tr><td><span class="pnum" style="background:${C.purple}">1</span></td><td>Equipo sin roles concretos</td><td>Dueño y revisor por funcionalidad, más roles transversales que rotan</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. 5 y 6</td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con dos defensas cortas al azar</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 7</td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">3</span></td><td>EDT, ruta crítica, presupuesto y valor ganado</td><td>Una sola aplicación corta sobre el proyecto, a nivel de hitos y releases</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 8</td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">4</span></td><td>Puntos de historia, velocidad y burndown</td><td>Se enseñan y se discute cómo los distorsiona la IA; métricas de flujo</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 9</td></tr>
-        <tr><td><span class="pnum" style="background:${C.blue}">5</span></td><td>Enfoques prescriptivo, ágil e híbrido</td><td>Se agrega SDD como enfoque híbrido</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td>Diap. 3</td></tr>
-        <tr><td><span class="pnum" style="background:${C.blue}">6</span></td><td>Épicas, HU y criterios de aceptación</td><td>Especificaciones verificables, con invariantes de negocio</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td>Diap. 10</td></tr>
+        <tr><td><span class="pnum" style="background:${C.purple}">1</span></td><td>Equipo sin roles concretos</td><td>Dueño y revisor por funcionalidad, más roles transversales que rotan</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. <a class="go" href="#/4">5</a> y <a class="go" href="#/5">6</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con dos defensas cortas al azar</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/6">Diap. 7</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">3</span></td><td>EDT, ruta crítica, presupuesto y valor ganado</td><td>Una sola aplicación corta sobre el proyecto, a nivel de hitos y releases</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/7">Diap. 8</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">4</span></td><td>Puntos de historia, velocidad y burndown</td><td>Se enseñan y se discute cómo los distorsiona la IA; métricas de flujo</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/8">Diap. 9</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.blue}">5</span></td><td>Enfoques prescriptivo, ágil e híbrido</td><td>Se agrega SDD como enfoque híbrido</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td><a class="go" href="#/2">Diap. 3</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.blue}">6</span></td><td>Épicas, HU y criterios de aceptación</td><td>Especificaciones verificables, con invariantes de negocio</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td><a class="go" href="#/9">Diap. 10</a></td></tr>
         <tr><td><span class="pnum" style="background:${C.purple}">7</span></td><td>No estaba</td><td>Constitución del proyecto, acuerdos de IA, Definition of Ready / Done</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>—</td></tr>
-        <tr><td><span class="pnum" style="background:${C.green}">8</span></td><td>Tuckman, Belbin y reuniones</td><td>Se mantienen; las reuniones se practican con un facilitador que rota</td><td><span class="tag" style="background:${C.green}">Se mantiene</span></td><td>Diap. 11</td></tr>
+        <tr><td><span class="pnum" style="background:${C.green}">8</span></td><td>Tuckman, Belbin y reuniones</td><td>Se mantienen; las reuniones se practican con un facilitador que rota</td><td><span class="tag" style="background:${C.green}">Se mantiene</span></td><td><a class="go" href="#/10">Diap. 11</a></td></tr>
       </table>
       <div class="chips">
         <div class="chip">${ic(C.green, G.lock, 30)}<span><b>No se quita ningún tema</b> del programa en gestión ni en equipo</span></div>
@@ -262,7 +265,7 @@
       `<h3 style="margin:0 0 10px 0;">Agenda del weekly</h3>
        ${aSVG}
        <div class="stack" style="margin-top:6px; gap:8px;">
-        <div class="bcard orange" style="padding:8px 14px;"><p><b>Dos defensas cortas:</b> una especificación o PR <b>al azar</b>, explicado por un integrante <b>al azar</b>.</p></div>
+        <div class="bcard orange" style="padding:8px 14px;"><p><b>Dos defensas cortas:</b> dos integrantes <b>al azar</b> explican su trabajo, con el enfoque de quien conduce.</p></div>
         <div class="bcard" style="padding:8px 14px;"><p><b>Profesor del curso:</b> gestión del proyecto, trabajo en equipo y funcionalidades del software (no la especificación técnica).</p></div>
         <div class="bcard green" style="padding:8px 14px;"><p><b>Líder técnico:</b> el producto, la especificación, los criterios de aceptación y el uso de la IA.</p></div>
        </div>`
@@ -368,7 +371,7 @@
     icesi.slideSidebarLeftPurple(
       'Necesitamos sus aportes',
       `<div style="margin-top:-40px;">
-        <div class="q-row"><div class="q-num">1</div><div class="q-txt">¿Los roles transversales rotan en cada sprint o cada dos?</div></div>
+        <div class="q-row"><div class="q-num">1</div><div class="q-txt">¿Cómo creen que es mejor, que los roles transversales roten en cada sprint o cada dos?</div></div>
         <div class="q-row"><div class="q-num">2</div><div class="q-txt">¿Cómo enseñar puntos de historia, velocidad y valor ganado cuando la IA distorsiona la estimación?</div></div>
         <div class="q-row"><div class="q-num">3</div><div class="q-txt">¿Qué talleres del bloque pueden apoyar el curso? Por ejemplo, un taller de reuniones efectivas, además de gestión del tiempo y presentaciones efectivas.</div></div>
         <div class="q-row"><div class="q-num">4</div><div class="q-txt">¿Tienen alguna sugerencia de ajuste? ¿Los temas cubiertos se alinean con las pruebas Saber Pro?</div></div>
@@ -394,6 +397,11 @@
   Object.entries(props).forEach(([n, [num, name, col]]) => {
     const badge = `<div class="prop-badge" style="border-color:${col}"><span class="pnum" style="background:${col}">${num}</span><span><b>Propuesta ${num}:</b> ${name}</span></div>`;
     slides[n - 1] = slides[n - 1].replace(/<section[^>]*>/, m => m + badge);
+  });
+
+  // ── Enlace de regreso a la tabla de propuestas (diapositiva 4) ──
+  [3, 5, 6, 7, 8, 9, 10, 11].forEach(n => {
+    slides[n - 1] = slides[n - 1].replace(/<section[^>]*>/, m => m + '<a class="back-link" href="#/3">&larr; Volver a las propuestas</a>');
   });
 
   document.getElementById('icesi-slides').innerHTML = slides.join('\n');

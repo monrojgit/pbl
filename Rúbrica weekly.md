@@ -11,17 +11,19 @@
 - **Duración:** unos 20 minutos por equipo (con un bloque de 2 h alcanza para 6 equipos).
 - **Asistencia:** todos los integrantes deben estar presentes, como exige el programa. Una ausencia no justificada deja en 0 los criterios individuales de esa semana.
 - **Preparación:** el facilitador del equipo publica el **informe semanal** (plantilla en el Anexo) en el repositorio **24 h antes**. El profesor lo lee y revisa el repositorio antes de la sesión.
-- **Defensas cortas:** en cada weekly hay **dos defensas** de unos 3,5 minutos. Para cada una, el profesor elige al azar **una especificación o un PR** de la semana y **quién lo explica** (no necesariamente su dueño). Así hay 6 a 8 defensas por sprint, y cada integrante defiende al menos una vez por sprint: primero se sortea entre quienes todavía no han defendido en ese sprint.
+- **Defensas cortas:** en cada weekly hay **dos defensas** de unos 3,5 minutos. El profesor sortea **quién defiende**: primero entre quienes todavía no han defendido en ese sprint. Así hay 6 a 8 defensas por sprint y cada integrante defiende al menos una vez. **Lo que se defiende depende de quién conduce** (*acordado el 15/12/2026*):
+  - **Líder técnico:** una especificación o un PR de la semana, elegido al azar (no necesariamente del integrante que defiende): criterios de aceptación, decisiones técnicas y uso de la IA.
+  - **Profesor del curso:** la funcionalidad del integrante vista por el usuario (qué hace, si ya fue aceptada y qué falta), sus compromisos y la evidencia de su rol transversal (tablero, riesgos, actas). No se pregunta por la especificación técnica.
 - **Foco según quién conduce:**
-  - Profesor del curso: gestión, equipo y cliente (criterio G).
-  - Líder técnico: decisiones técnicas, calidad e integración (criterio T).
+  - Profesor del curso: gestión del proyecto, trabajo en equipo y funcionalidades del software, sin entrar en la especificación técnica (criterios 5G y 6C).
+  - Líder técnico: el producto, la especificación, los criterios de aceptación y el uso de la IA (criterios 5T y 6T).
 
 ### Agenda
 
 | Min | Bloque | Qué se revisa |
 |---|---|---|
 | 3 | Compromisos | Lo acordado la semana anterior, con enlaces como evidencia |
-| 7 | Defensas cortas | Dos especificaciones o PR elegidos al azar, cada uno explicado por un integrante elegido al azar (~3,5 min cada una) |
+| 7 | Defensas cortas | Dos integrantes elegidos al azar (~3,5 min cada uno); el contenido depende de quién conduce (ver arriba) |
 | 4 | Métricas y estado | Tablero y burndown de Jira, PR abiertos, estado de CI |
 | 3 | Riesgos y decisiones | Impedimentos, ADR, problemas con el agente |
 | 3 | Próximos compromisos | Cada integrante nombra su especificación o PR concreto |
@@ -56,7 +58,8 @@
 
 | Criterio | Excelente (3) | Bueno (2) | Básico (1) | Insuficiente (0) |
 |---|---|---|---|---|
-| **6. Defensa corta** *(los dos integrantes elegidos)* | Explica qué hace y por qué, justifica las decisiones (incluidas las transaccionales), distingue qué generó la IA y cómo lo verificó | Explica qué hace y justifica lo principal; dudas en detalles | Describe el código sin poder justificar decisiones | No puede explicar la especificación o el PR |
+| **6C. Defensa corta** *(profesor del curso; los dos integrantes elegidos)* | Explica qué hace su funcionalidad para el usuario y en qué estado de aceptación está, con evidencia; da cuenta de sus compromisos y de su rol transversal con evidencia (tablero, riesgos, actas) | Explica la funcionalidad y su estado; evidencia parcial de su rol | Describe la funcionalidad en general, sin estado claro ni evidencia | No puede explicar su funcionalidad ni su rol |
+| **6T. Defensa corta** *(líder técnico; los dos integrantes elegidos)* | Explica qué hace y por qué, justifica las decisiones (incluidas las transaccionales), distingue qué generó la IA y cómo lo verificó | Explica qué hace y justifica lo principal; dudas en detalles | Describe el código sin poder justificar decisiones | No puede explicar la especificación o el PR |
 | **7. Compromisos propios** *(cada integrante)* | Cumplió su especificación, PR o revisión comprometida, con evidencia | Cumplió en parte, con avance verificable | Avance mínimo o sin evidencia | Sin avance o sin compromiso declarado |
 | **8. Participación** *(cada integrante)* | Presente; aporta al estado, los riesgos y las decisiones | Presente; responde cuando se le pregunta | Presente sin aportar | Ausente sin justificación |
 
@@ -94,7 +97,7 @@ Marcar si se observa. Dos semanas seguidas con la misma alerta se escalan a una 
 
 ## 7. Registro del profesor (una fila por equipo y semana)
 
-| Semana | Equipo | Conduce (C/T) | 1 | 2 | 3 | 4 | 5G/5T | Defensas: integrantes y puntajes | 7 por integrante | 8 por integrante | Alertas | Observaciones |
+| Semana | Equipo | Conduce (C/T) | 1 | 2 | 3 | 4 | 5G/5T | Defensas 6C/6T: integrantes y puntajes | 7 por integrante | 8 por integrante | Alertas | Observaciones |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | | | | | | | | | | | | | |
 

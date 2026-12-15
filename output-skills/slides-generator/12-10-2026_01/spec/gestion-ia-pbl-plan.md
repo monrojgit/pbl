@@ -39,7 +39,7 @@
 
 ### Slide 4: Del programa inicial a la propuesta
 - **Layout Function**: `icesi.slideStandard(title, content)`
-- **Content**: tabla de 8 propuestas numeradas (N.º / Programa inicial / Propuesta / Cambio / Detalle). Las diapositivas 5 a 11 llevan arriba a la derecha una etiqueta con el número y el nombre de la propuesta que amplían: 1 Roles (5 y 6), 2 Seguimiento semanal (7), 3 Planeación y costos (8), 4 Estimación y seguimiento ágil (9), 6 Especificaciones (10), 8 Equipo y reuniones (11). La propuesta 7 (constitución, acuerdos de IA, DoR/DoD) no tiene diapositiva de detalle. Tabla con etiqueta de color: se mantiene, se amplía, se ajusta, nuevo. Reemplaza la antigua diapositiva "Unidad 1: qué se mantiene, ajusta y agrega". Dos notas al pie: no se quita ningún tema del programa; de la planeación detallada siguen OKR, MoSCoW y riesgos, y sale TSP.
+- **Content**: tabla de 8 propuestas numeradas (N.º / Programa inicial / Propuesta / Cambio / Detalle). Las diapositivas 5 a 11 llevan arriba a la derecha una etiqueta con el número y el nombre de la propuesta que amplían: 1 Roles (5 y 6), 2 Seguimiento semanal (7), 3 Planeación y costos (8), 4 Estimación y seguimiento ágil (9), 6 Especificaciones (10), 8 Equipo y reuniones (11). La propuesta 7 (constitución, acuerdos de IA, DoR/DoD) no tiene diapositiva de detalle. Navegación: cada número de diapositiva en la columna Detalle es un enlace a esa diapositiva, y las diapositivas de detalle (3 y 5 a 11) llevan abajo a la derecha el botón "Volver a las propuestas", que regresa a la 4. Tabla con etiqueta de color: se mantiene, se amplía, se ajusta, nuevo. Reemplaza la antigua diapositiva "Unidad 1: qué se mantiene, ajusta y agrega". Dos notas al pie: no se quita ningún tema del programa; de la planeación detallada siguen OKR, MoSCoW y riesgos, y sale TSP.
 
 ### Slide 5: Roles — capa 1, por funcionalidad
 - **Layout Function**: `icesi.slideTwoCols(title, left, right)`
@@ -69,7 +69,7 @@
     - **Weekly** presencial, ~20 min por equipo, profesor del curso o líder técnico, alternando
     - Cierre de sprint con el cliente (semanas 6, 9, 12 y 16)
     - Informe previo: una página en el repositorio, 24 h antes
-  - Derecha, "Agenda del weekly": barra horizontal SVG de 20 min en 5 segmentos proporcionales: Compromisos 3 · **Defensas cortas 7** (resaltada) · Métricas 4 · Riesgos 3 · Próximos 3. Debajo, tres tarjetas: dos defensas cortas (especificación o PR al azar, integrante al azar); el profesor del curso pregunta por gestión del proyecto, trabajo en equipo y funcionalidades del software (no la especificación técnica); el líder técnico pregunta por el producto, la especificación, los criterios de aceptación y el uso de la IA.
+  - Derecha, "Agenda del weekly": barra horizontal SVG de 20 min en 5 segmentos proporcionales: Compromisos 3 · **Defensas cortas 7** (resaltada) · Métricas 4 · Riesgos 3 · Próximos 3. Debajo, tres tarjetas: dos defensas cortas (dos integrantes al azar explican su trabajo, con el enfoque de quien conduce); el profesor del curso pregunta por gestión del proyecto, trabajo en equipo y funcionalidades del software (no la especificación técnica); el líder técnico pregunta por el producto, la especificación, los criterios de aceptación y el uso de la IA.
 - **Visual Assets**: inline SVG de la barra de agenda; iconos inline SVG — chat (check-in), calendario (weekly), bandera (cierre).
 
 ### Slide 8: Se ajusta — planeación y control de costos
@@ -95,7 +95,7 @@
 ### Slide 13: Necesitamos sus aportes
 - **Layout Function**: `icesi.slideSidebarLeftPurple(title, content, sidebarVisual)` — título ≤ 32 caracteres.
 - **Content** (4 preguntas numeradas, filas horizontales):
-  1. ¿Los roles transversales rotan en cada sprint o cada dos?
+  1. ¿Cómo creen que es mejor, que los roles transversales roten en cada sprint o cada dos?
   2. ¿Cómo enseñar puntos de historia, velocidad y valor ganado cuando la IA distorsiona la estimación?
   3. ¿Qué talleres del bloque pueden apoyar el curso? Por ejemplo, un taller de reuniones efectivas, además de gestión del tiempo y presentaciones efectivas.
   4. ¿Tienen alguna sugerencia de ajuste? ¿Los temas cubiertos se alinean con las pruebas Saber Pro?

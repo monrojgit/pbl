@@ -6,6 +6,27 @@
 
 El ejemplo muestra cómo queda una misma funcionalidad en cada archivo que genera spec-kit. Los encabezados van en inglés porque así vienen en las plantillas de spec-kit.
 
+## Punto de partida: la historia de usuario
+
+La historia está en el backlog de Jira. La clave PBL-23 es ilustrativa. El equipo la escribe primero, antes de usar la IA.
+
+> **PBL-23 · Reservar un producto**
+> Como cliente, quiero reservar un producto para recogerlo después, para asegurarme de que habrá unidades cuando llegue.
+
+**Criterios de aceptación (borrador del equipo):**
+- Si hay unidades disponibles, la reserva queda confirmada y el disponible disminuye.
+- Si no hay unidades disponibles, la reserva se rechaza.
+
+**Invariante de negocio:** lo reservado nunca supera el inventario.
+
+Con este borrador, el dueño de la especificación le pide al agente la especificación:
+
+```text
+/speckit.specify Reservar un producto (PBL-23): como cliente, quiero reservar
+un producto para recogerlo después. Si no hay unidades, la reserva se rechaza.
+Lo reservado nunca supera el inventario, ni siquiera con reservas simultáneas.
+```
+
 ## 1. Especificación: `specs/003-reservar-producto/spec.md`
 
 Se genera con `/speckit.specify` y se afina con `/speckit.clarify`. Aquí está el **qué**, sin tecnología: la historia, los criterios, el invariante y los casos de prueba.
@@ -103,11 +124,64 @@ La persona verifica que la prueba de concurrencia de verdad lanza reservas simul
 - **La especificación** se puede discutir con cualquiera: es lenguaje de negocio. Ahí el profesor del curso pregunta por la funcionalidad.
 - **El plan y las tareas** son el terreno del líder técnico: aislamiento, bloqueo y diseño de las pruebas.
 
+## Granularidad: historia de usuario frente a especificación
+
+**Lo que cambia es la unidad de trabajo.** En spec-kit, una especificación es una funcionalidad, no una HU. Cada especificación tiene su carpeta (`specs/00N-nombre/`), su rama, su plan y sus tareas. Por dentro agrupa varias HU con prioridad (P1, P2, P3), y cada una debe poder probarse sola.
+
+| Nivel | Dónde vive | Para qué sirve |
+|---|---|---|
+| Épica | Jira | Agrupar el alcance (EDT de producto) |
+| **Especificación** | Repositorio (`spec.md`) | La unidad que se planea, se implementa, se revisa y se defiende. Tiene un dueño |
+| HU | Jira y dentro de la especificación | La unidad de valor y de priorización. En la especificación lleva escenarios Given/When/Then, casos límite e invariantes |
+
+**El nivel de detalle de la HU sí cambia.** En el backlog la HU puede quedar corta. Dentro de la especificación se vuelve verificable: cada criterio pasa a ser un escenario y luego una prueba.
+
+### Segundo ejemplo: un CRUD
+
+La recomendación es **una especificación con 3 o 4 HU**, no 4 especificaciones ni una sola HU.
+
+```text
+specs/002-gestionar-productos/spec.md
+  US1 (P1) Registrar un producto
+  US2 (P1) Consultar el catálogo
+  US3 (P2) Actualizar precio e inventario
+  US4 (P3) Retirar un producto
+```
+
+- **No 4 especificaciones:** cada una repetiría el plan, el modelo de datos y las tareas de la misma entidad. Además saldrían especificaciones triviales para repartir, y eso choca con la regla de que cada integrante sea dueño de algo con núcleo transaccional.
+- **No una sola HU "gestionar productos":** queda demasiado grande y sin criterios verificables.
+- **En un sistema transaccional, el CRUD casi nunca es puro.** "Eliminar" suele volverse "retirar, si no tiene reservas activas", y "actualizar inventario" no puede dejar el disponible por debajo de lo ya reservado. Esas reglas son las que justifican cada HU.
+
+Así se vería una de esas reglas dentro de la especificación:
+
+```markdown
+### User Story 4 - Retirar un producto (Priority: P3)
+**Acceptance Scenarios**:
+1. **Given** un producto sin reservas activas, **When** el administrador
+   lo retira, **Then** deja de aparecer en el catálogo.
+2. **Given** un producto con reservas activas, **When** el administrador
+   intenta retirarlo, **Then** el sistema lo impide e indica cuántas hay.
+```
+
+### Criterio para el tamaño de una especificación
+
+Es un criterio de trabajo para discutir entre los profesores, no una regla de spec-kit. Una especificación tiene buen tamaño si:
+
+1. Un integrante, como dueño, puede implementarla con el agente y defenderla dentro de un sprint.
+2. Tiene un modelo de datos coherente: una entidad principal y sus reglas.
+3. Se puede aceptar sola: el cliente la ve funcionar.
+4. Resultan entre 2 y 5 HU. Si salen más, se parte; si sale 1, probablemente se une a otra.
+
+**Efecto en el reparto:** con 5 integrantes y la regla de "mínimo 1 especificación por integrante por sprint", el backlog de cada sprint necesita al menos 5 especificaciones de este tamaño. Los CRUD de catálogo se agrupan o van como parte de la especificación que los usa. Las especificaciones con núcleo transaccional (reservar, pagar, cancelar) se reparten para que todos toquen una.
+
+**En Jira:** una opción es que cada especificación corresponda a una épica (o a una HU con subtareas) y que sus HU sean las historias. La clave de Jira va en el nombre de la rama y en la especificación, como se decidió para la trazabilidad.
+
 ## Relación con el planeador
 
 | Sesión | Qué aporta el ejemplo |
 |---|---|
 | 2.2 Modelo en V y verificación en SDD | Aceptación en `spec.md`, integración en `plan.md`, unitarias en `tasks.md` |
+| 3.3 Backlog: HU, priorización, roadmap y riesgos | La HU de partida y cómo se agrupan las HU en especificaciones (granularidad) |
 | 3.4 Criterios de aceptación como pruebas | Escenarios Given/When/Then y casos límite |
 | 4.1 Constitución | Pruebas primero, límites de transacción, aislamiento justificado |
 | 4.2 `/speckit.specify` y `/speckit.clarify` | La especificación y la marca `[NEEDS CLARIFICATION]` |
