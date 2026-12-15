@@ -14,7 +14,7 @@ Material de trabajo para el montaje del curso **Arquitectura e Ingeniería de So
 
 ## Presentación
 
-**Gestión de proyectos con IA en el PBL Transaccional** — propuesta de roles y seguimiento, para discutir con los profesores del bloque de gestión de proyectos (15 diapositivas).
+**Gestión de proyectos con IA en el PBL Transaccional** — propuesta de roles y seguimiento, para discutir con los profesores del bloque de gestión de proyectos (13 diapositivas).
 
 - [Ver la presentación (PDF)](output-skills/slides-generator/12-10-2026_01/slides/gestion-ia-pbl/gestion-ia-pbl.pdf)
 - [Ver la presentación en línea](https://monrojgit.github.io/pbl/output-skills/slides-generator/12-10-2026_01/slides/gestion-ia-pbl/gestion-ia-pbl.html)

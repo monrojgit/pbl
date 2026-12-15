@@ -102,9 +102,9 @@
   const flowSVG = `<svg width="380px" height="470px" viewBox="0 0 380 470" fill="none" xmlns="http://www.w3.org/2000/svg">
     ${node(0,   'Constitución',    'principios del proyecto',   'decide', C.yellow)}${arrow(66)}
     ${node(92,  'Especificación',  'qué y por qué',             'decide', C.yellow)}${arrow(158)}
-    ${node(184, 'Plan',            'cómo: diseño técnico',      'decide', C.yellow)}${arrow(250)}
+    ${node(184, 'Plan de la especificación', 'diseño técnico y de pruebas',      'decide', C.yellow)}${arrow(250)}
     ${node(276, 'Tareas',          'descomposición',            'revisa', '#FFFFFF')}${arrow(342)}
-    ${node(368, 'Implementación',  'la hace el agente',         'verifica', '#BFEBD0')}
+    ${node(368, 'Implementación',  'código y pruebas: agente',         'verifica', '#BFEBD0')}
     <text x="190" y="462" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700" ${F}>Etiqueta = lo que hace una persona</text>
   </svg>`;
 
@@ -201,13 +201,13 @@
       `<table class="roles-table cmp">
         <tr><th>N.º</th><th>Programa inicial</th><th>Propuesta</th><th>Cambio</th><th>Detalle</th></tr>
         <tr><td><span class="pnum" style="background:${C.purple}">1</span></td><td>Equipo sin roles concretos</td><td>Dueño y revisor por funcionalidad, más roles transversales que rotan</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. 5 y 6</td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con dos defensas cortas al azar y rúbrica</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 7 y 8</td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">3</span></td><td>EDT, ruta crítica, presupuesto y valor ganado</td><td>Una sola aplicación corta sobre el proyecto, a nivel de hitos y releases</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 9</td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">4</span></td><td>Puntos de historia, velocidad y burndown</td><td>Se enseñan y se discute cómo los distorsiona la IA; métricas de flujo</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 10</td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con dos defensas cortas al azar</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 7</td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">3</span></td><td>EDT, ruta crítica, presupuesto y valor ganado</td><td>Una sola aplicación corta sobre el proyecto, a nivel de hitos y releases</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 8</td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">4</span></td><td>Puntos de historia, velocidad y burndown</td><td>Se enseñan y se discute cómo los distorsiona la IA; métricas de flujo</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 9</td></tr>
         <tr><td><span class="pnum" style="background:${C.blue}">5</span></td><td>Enfoques prescriptivo, ágil e híbrido</td><td>Se agrega SDD como enfoque híbrido</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td>Diap. 3</td></tr>
-        <tr><td><span class="pnum" style="background:${C.blue}">6</span></td><td>Épicas, HU y criterios de aceptación</td><td>Especificaciones verificables, con invariantes de negocio</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td>Diap. 11</td></tr>
-        <tr><td><span class="pnum" style="background:${C.purple}">7</span></td><td>No estaba</td><td>Constitución del proyecto, acuerdos de IA, Definition of Ready / Done</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. 12</td></tr>
-        <tr><td><span class="pnum" style="background:${C.green}">8</span></td><td>Tuckman, Belbin y reuniones</td><td>Se mantienen; las reuniones se practican con un facilitador que rota</td><td><span class="tag" style="background:${C.green}">Se mantiene</span></td><td>Diap. 13</td></tr>
+        <tr><td><span class="pnum" style="background:${C.blue}">6</span></td><td>Épicas, HU y criterios de aceptación</td><td>Especificaciones verificables, con invariantes de negocio</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td>Diap. 10</td></tr>
+        <tr><td><span class="pnum" style="background:${C.purple}">7</span></td><td>No estaba</td><td>Constitución del proyecto, acuerdos de IA, Definition of Ready / Done</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>—</td></tr>
+        <tr><td><span class="pnum" style="background:${C.green}">8</span></td><td>Tuckman, Belbin y reuniones</td><td>Se mantienen; las reuniones se practican con un facilitador que rota</td><td><span class="tag" style="background:${C.green}">Se mantiene</span></td><td>Diap. 11</td></tr>
       </table>
       <div class="chips">
         <div class="chip">${ic(C.green, G.lock, 30)}<span><b>No se quita ningún tema</b> del programa en gestión ni en equipo</span></div>
@@ -239,11 +239,11 @@
         <tr><td>Dueño de producto / enlace con el cliente</td><td>Relación con el cliente, backlog, priorización (MoSCoW), aceptación</td><td>Backlog priorizado, actas con el cliente</td></tr>
         <tr><td>Facilitador</td><td>Reuniones e impedimentos, tablero, burndown y valor ganado</td><td>Actas, tablero al día, métricas</td></tr>
         <tr><td>Arquitecto / guardián de la constitución</td><td>Constitución, arquitectura de referencia, esquema de BD, configuración del agente</td><td><code>constitution.md</code>, ADR</td></tr>
-        <tr><td>Calidad</td><td>Plan de pruebas, trazabilidad de criterios a pruebas, análisis estático</td><td>Reporte de calidad por sprint</td></tr>
+        <tr><td>Aseguramiento de la calidad</td><td>Plan de pruebas, trazabilidad de criterios a pruebas, análisis estático</td><td>Reporte de calidad por sprint</td></tr>
         <tr><td>Integrador / DevOps</td><td>Ramas, CI/CD, ambientes y despliegue</td><td><i>Pipeline</i> y ambiente desplegado</td></tr>
       </table>
       <div class="chips">
-        <div class="chip">${ic(C.blue, G.puzzle, 30)}<span><b>Equipos de 4:</b> Calidad + Integración = "Calidad y entrega"</span></div>
+        <div class="chip">${ic(C.blue, G.puzzle, 30)}<span><b>Equipos de 4:</b> Aseguramiento de la calidad + Integración = un solo rol</span></div>
         <div class="chip">${ic(C.purple, G.person, 30)}<span><b>Primera asignación</b> según Belbin (fortalezas)</span></div>
         <div class="chip">${ic(C.green, G.rotate, 30)}<span><b>Rotación</b> en cada sprint: 4 periodos, 3–4 roles por persona</span></div>
       </div>`
@@ -251,48 +251,24 @@
 
     // 7 ─ Seguimiento semanal
     icesi.slideTwoCols(
-      'Seguimiento semanal (weekly)',
+      'Seguimiento',
       `<h3 style="margin:0 0 10px 0;">Tres ritmos</h3>
        <div class="stack">
         ${row(C.purple, G.chat, 'Check-in asíncrono', 'Del equipo, 2–3 veces por semana. Reemplaza las dailies presenciales.')}
         ${row(C.blue,   G.cal,  'Weekly presencial', '~20 min por equipo. Alternan profesor del curso y líder técnico.')}
         ${row(C.green,  G.flag, 'Cierre de sprint', 'Review con el cliente y retro: semanas 6, 9, 12 y 16.')}
+        ${row(C.orange, G.doc,  'Informe previo', 'Una página en el repositorio, 24 h antes del weekly.')}
        </div>`,
       `<h3 style="margin:0 0 10px 0;">Agenda del weekly</h3>
        ${aSVG}
-       <div class="stack" style="margin-top:14px;">
-        <div class="bcard orange"><p><b>Dos defensas cortas:</b> cada una, una especificación o PR <b>al azar</b>, explicado por un integrante <b>al azar</b>.</p></div>
-        <div class="bcard"><p><b>Antes:</b> informe semanal de una página en el repositorio, 24 h antes.</p></div>
+       <div class="stack" style="margin-top:6px; gap:8px;">
+        <div class="bcard orange" style="padding:8px 14px;"><p><b>Dos defensas cortas:</b> una especificación o PR <b>al azar</b>, explicado por un integrante <b>al azar</b>.</p></div>
+        <div class="bcard" style="padding:8px 14px;"><p><b>Profesor del curso:</b> gestión del proyecto, trabajo en equipo y funcionalidades del software (no la especificación técnica).</p></div>
+        <div class="bcard green" style="padding:8px 14px;"><p><b>Líder técnico:</b> el producto, la especificación, los criterios de aceptación y el uso de la IA.</p></div>
        </div>`
     ),
 
-    // 8 ─ Rúbrica del weekly
-    icesi.slideCards('Rúbrica del weekly', [
-      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.group, 26), title:'Grupales (por equipo)',
-        body:`<ul class="card-list" style="color:${C.blue}">
-          <li style="color:#393939">Preparación del informe</li>
-          <li style="color:#393939">Cumplimiento de compromisos</li>
-          <li style="color:#393939">Estado y métricas</li>
-          <li style="color:#393939">Riesgos e impedimentos</li>
-          <li style="color:#393939">Gestión y equipo <i>o</i> proceso técnico, según quién conduce</li>
-          <li class="note" style="color:${C.blue}">Retroalimentación y evidencia del sprint</li></ul>` },
-      { color:'purple', icon: ic('rgba(255,255,255,0.25)', G.person, 26), title:'Individuales · escala 0–3',
-        body:`<ul class="card-list" style="color:${C.purple}">
-          <li style="color:#393939">Defensas cortas (2 integrantes al azar)</li>
-          <li style="color:#393939">Compromisos propios cumplidos</li>
-          <li style="color:#393939">Participación</li>
-          <li class="note" style="color:${C.purple}">Van al factor multiplicador individual</li></ul>` },
-      { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.alert, 26), title:'Señales de alerta',
-        body:`<ul class="card-list" style="color:${C.orange}">
-          <li style="color:#393939">El héroe concentra el trabajo</li>
-          <li style="color:#393939">PR aprobados sin revisión</li>
-          <li style="color:#393939">Especificación desactualizada</li>
-          <li style="color:#393939">Pruebas que confirman el código y no la especificación</li>
-          <li style="color:#393939">Nadie más puede explicar el código</li>
-          <li class="note" style="color:${C.orange}">No califican: se registran y se tratan</li></ul>` }
-    ]),
-
-    // 9 ─ Detalle de "Se ajusta": planeación y control
+    // 8 ─ Detalle de "Se ajusta": planeación y control
     icesi.slideStandard(
       'Se ajusta: planeación y control de costos',
       `<table class="roles-table adj">
@@ -308,7 +284,7 @@
       </div>`
     ),
 
-    // 10 ─ Detalle de "Se ajusta": estimación y seguimiento
+    // 9 ─ Detalle de "Se ajusta": estimación y seguimiento
     icesi.slideTwoCols(
       'Se ajusta: estimación y seguimiento ágil',
       `<h3 style="margin:0 0 8px 0;">Por qué se distorsionan</h3>
@@ -326,7 +302,7 @@
        </div>`
     ),
 
-    // 11 ─ Propuesta 6: especificaciones
+    // 10 ─ Propuesta 6: especificaciones
     icesi.slideTwoCols(
       'De la historia de usuario a la especificación',
       `<h3 style="margin:0 0 8px 0;">Ejemplo: reservar un producto</h3>
@@ -345,35 +321,7 @@
        </div>`
     ),
 
-    // 12 ─ Propuesta 7: constitución, acuerdos, DoR/DoD
-    icesi.slideCards('Reglas del proyecto y del trabajo con IA', [
-      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.doc, 26), title:'Constitución del proyecto',
-        body:`<ul class="card-list" style="color:${C.blue}">
-          <li style="color:#393939">Arquitectura de referencia y stack</li>
-          <li style="color:#393939">Pruebas primero</li>
-          <li style="color:#393939">Límites de transacción explícitos</li>
-          <li style="color:#393939">Nivel de aislamiento justificado</li>
-          <li style="color:#393939">Sin superusuario en la BD</li>
-          <li class="note" style="color:${C.blue}">Por decidir: base común del curso</li></ul>` },
-      { color:'purple', icon: ic('rgba(255,255,255,0.25)', G.chat, 26), title:'Acuerdos de IA',
-        body:`<ul class="card-list" style="color:${C.purple}">
-          <li style="color:#393939">El repositorio es el registro de uso</li>
-          <li style="color:#393939">Quien aprueba un PR responde por él</li>
-          <li style="color:#393939">No se delegan alcance, prioridad, aprobaciones ni el trato con el cliente</li>
-          <li style="color:#393939">Todos pueden explicar el código del equipo</li>
-          <li style="color:#393939">Con la IA no se usan datos reales: son inventados</li>
-          <li class="note" style="color:${C.purple}">Se redactan en la semana 4</li></ul>` },
-      { color:'green', icon: ic('rgba(255,255,255,0.25)', G.flag, 26), title:'Definition of Ready / Done',
-        body:`<ul class="card-list" style="color:${C.green}">
-          <li style="color:#393939"><b>Ready:</b> criterios e invariantes claros</li>
-          <li style="color:#393939"><b>Ready:</b> sin dudas abiertas con el cliente</li>
-          <li style="color:#393939"><b>Done:</b> pruebas en verde y PR revisado</li>
-          <li style="color:#393939"><b>Done:</b> especificación actualizada</li>
-          <li style="color:#393939"><b>Done:</b> aceptada por el cliente</li>
-          <li class="note" style="color:${C.green}">Contenido de ejemplo: cada equipo define la suya</li></ul>` }
-    ]),
-
-    // 13 ─ Propuesta 8: lo que se mantiene
+    // 11 ─ Propuesta 8: lo que se mantiene
     icesi.slideStandard(
       'Equipo y reuniones: se mantiene y se practica',
       `<table class="roles-table adj">
@@ -389,7 +337,7 @@
       </div>`
     ),
 
-    // 14 ─ Resumen
+    // 12 ─ Resumen
     icesi.slideCards('Resumen: qué se mantendría, ajustaría y agregaría', [
       { color:'green', icon: ic('rgba(255,255,255,0.25)', G.lock, 26), title:'Se mantendría',
         body:`<ul class="card-list" style="color:${C.green}">
@@ -401,7 +349,7 @@
           <li style="color:#393939">Gestión de riesgos</li></ul>` },
       { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.wrench, 26), title:'Se ajustaría',
         body:`<ul class="card-list" style="color:${C.orange}">
-          <li style="color:#393939">Seguimiento semanal, con defensas cortas y rúbrica</li>
+          <li style="color:#393939">Seguimiento semanal, con defensas cortas</li>
           <li style="color:#393939">EDT de producto y roadmap por sprint</li>
           <li style="color:#393939">Ruta crítica, presupuesto y valor ganado, sobre hitos</li>
           <li style="color:#393939">Puntos de historia, velocidad y burndown: se enseñarían <b>y se discutiría su distorsión con IA</b></li>
@@ -416,20 +364,18 @@
           <li style="color:#393939">Invariantes de negocio en las especificaciones</li></ul>` }
     ]),
 
-    // 15 ─ Preguntas
+    // 13 ─ Preguntas
     icesi.slideSidebarLeftPurple(
       'Necesitamos sus aportes',
       `<div style="margin-top:-40px;">
         <div class="q-row"><div class="q-num">1</div><div class="q-txt">¿Los roles transversales rotan en cada sprint o cada dos?</div></div>
         <div class="q-row"><div class="q-num">2</div><div class="q-txt">¿Cómo enseñar puntos de historia, velocidad y valor ganado cuando la IA distorsiona la estimación?</div></div>
-        <div class="q-row"><div class="q-num">3</div><div class="q-txt">¿Qué mínimos de reparto exigimos? Por ejemplo, que cada estudiante sea dueño de una funcionalidad por sprint y revise el trabajo de otro.</div></div>
-        <div class="q-row"><div class="q-num">4</div><div class="q-txt">¿Cómo se integra Jira con el repositorio para mantener la trazabilidad?</div></div>
-        <div class="q-row"><div class="q-num">5</div><div class="q-txt">¿Qué talleres del bloque (gestión del tiempo, presentaciones efectivas) pueden apoyar el curso?</div></div>
+        <div class="q-row"><div class="q-num">3</div><div class="q-txt">¿Qué talleres del bloque pueden apoyar el curso? Por ejemplo, un taller de reuniones efectivas, además de gestión del tiempo y presentaciones efectivas.</div></div>
       </div>`,
       { type: 'icons', items: [
         { icon: ic('rgba(255,255,255,0.22)', G.group, 28), label: 'Roles' },
-        { icon: ic('rgba(255,255,255,0.22)', G.cal, 28),   label: 'Seguimiento' },
-        { icon: ic('rgba(255,255,255,0.22)', G.doc, 28),   label: 'Unidad 1' }
+        { icon: ic('rgba(255,255,255,0.22)', G.doc, 28),   label: 'Unidad 1' },
+        { icon: ic('rgba(255,255,255,0.22)', G.chat, 28),  label: 'Talleres' }
       ]}
     )
   ];
@@ -439,12 +385,10 @@
     5:  [1, 'Roles del equipo', C.purple],
     6:  [1, 'Roles del equipo', C.purple],
     7:  [2, 'Seguimiento semanal', C.orange],
-    8:  [2, 'Seguimiento semanal', C.orange],
-    9:  [3, 'Planeación y costos', C.orange],
-    10: [4, 'Estimación y seguimiento ágil', C.orange],
-    11: [6, 'Especificaciones verificables', C.blue],
-    12: [7, 'Constitución y acuerdos', C.purple],
-    13: [8, 'Equipo y reuniones', C.green]
+    8:  [3, 'Planeación y costos', C.orange],
+    9:  [4, 'Estimación y seguimiento ágil', C.orange],
+    10: [6, 'Especificaciones verificables', C.blue],
+    11: [8, 'Equipo y reuniones', C.green]
   };
   Object.entries(props).forEach(([n, [num, name, col]]) => {
     const badge = `<div class="prop-badge" style="border-color:${col}"><span class="pnum" style="background:${col}">${num}</span><span><b>Propuesta ${num}:</b> ${name}</span></div>`;
