@@ -68,14 +68,14 @@
     - Check-in asíncrono del equipo (2–3 por semana) — reemplaza las dailies
     - **Weekly** presencial, ~20 min por equipo, profesor del curso o líder técnico, alternando
     - Cierre de sprint con el cliente (semanas 6, 9, 12 y 16)
-  - Derecha, "Agenda del weekly": barra horizontal SVG de 20 min en 5 segmentos proporcionales: Compromisos 3 · **Defensa corta 7** (resaltada) · Métricas 4 · Riesgos 3 · Próximos 3. Debajo: "Defensa corta: especificación o PR **al azar**, explicada por un integrante **al azar**." "Antes: informe semanal de una página en el repositorio, 24 h antes."
+  - Derecha, "Agenda del weekly": barra horizontal SVG de 20 min en 5 segmentos proporcionales: Compromisos 3 · **Defensas cortas 7** (resaltada) · Métricas 4 · Riesgos 3 · Próximos 3. Debajo: "Defensa corta: especificación o PR **al azar**, explicada por un integrante **al azar**." "Antes: informe semanal de una página en el repositorio, 24 h antes."
 - **Visual Assets**: inline SVG de la barra de agenda; iconos inline SVG — chat (check-in), calendario (weekly), bandera (cierre).
 
 ### Slide 8: Rúbrica del weekly
 - **Layout Function**: `icesi.slideThreeCards(title, c1title, c1body, c2title, c2body, c3title, c3body)` (verificar firma en la fase 2)
 - **Content**:
   - **Grupales (por equipo)**: preparación; cumplimiento de compromisos; estado y métricas; riesgos; un quinto criterio según quién conduce: gestión y equipo, o proceso técnico.
-  - **Individuales**: defensa corta (quien fue elegido); compromisos propios; participación. Escala 0–3.
+  - **Individuales**: dos defensas cortas (integrantes al azar); compromisos propios; participación. Escala 0–3.
   - **Señales de alerta (no califican)**: el héroe; PR sin revisión; especificación desactualizada; pruebas que confirman el código y no la especificación; nadie más puede explicar el código.
   - Pie: "Propuesta: individuales → factor individual del sprint · grupales → nota de proceso del sprint".
 - **Visual Assets**: Icons: inline SVG en el encabezado de cada tarjeta — grupo de personas, persona, triángulo de alerta.

@@ -94,7 +94,7 @@ Los niveles definen el **máximo** uso permitido. Según su descripción en el p
 | Diseño (clases y secuencia) | 5 | 3 | 3 | Adecuado. En SDD es parte de `plan.md`. Evaluar también el **boceto propio y la comparación con la propuesta de la IA** (`research.md`), no solo los diagramas (ver 3.7, Unidad 2). |
 | Justificación de diseño (individual, en clase) | 10 | 1 | **1 (mantener)** | Es la principal garantía de autoría y comprensión individual. No cambiar. |
 | Configuración y pruebas del ambiente | 5 | 2 | **3 o 4** | Los archivos de configuración, CI y estructura base los genera el agente. Con nivel 2 la entrega queda fuera de las reglas por definición. |
-| Sprints 1, 2 y 3 | 45 | 3 | **3 o 4 (decidir)** | Implementar con agentes encaja más con el nivel 4 ("uso estratégico… en cualquier etapa", con citación). El nivel 3 exige registrar los prompts, lo cual es viable si el registro es el propio repositorio. Ver la decisión D2. |
+| Sprints 1, 2 y 3 | 45 | 3 | **3 (decidido el 14/12/2026)** | Nivel 3 con registro en el repositorio (D2). El nivel 3 exige registrar los prompts, lo cual es viable porque el registro es el propio repositorio. |
 | Presentación final | 10 | 2 | 2 | Adecuado: se puede usar IA para preparar, pero la presentación y la defensa son propias. |
 | **Talleres disciplinares** | — | **no definido** | Definir por taller | Ver b). |
 
@@ -105,6 +105,8 @@ La metodología dice que los profesores expertos "evalúan el logro en su área 
 - **Si los talleres tienen nota** y dentro de qué componente.
 - **Qué nivel de IAG tienen.** Propuesta: los talleres de fundamentos (JDBC, DAO, transacciones manuales, aislamiento, SQL) en **nivel 1–2**, con el patrón "primero a mano, luego con el agente y se compara". Sin esos fundamentos, el estudiante no puede revisar lo que genera el agente.
 
+**Decidido el 14/12/2026 (D5):** por ahora los talleres no tienen nota, y el nivel de IA lo define cada taller. La propuesta de nivel 1–2 para los talleres de fundamentos queda como recomendación.
+
 #### c) Factor individual de los sprints (45 %)
 
 El Excel lista como fuentes del factor: coevaluación, aporte en GitHub y Jira, presentación y dailies. Con agentes, **contar commits o líneas de código pierde validez**. Propuesta de fuentes:
@@ -114,6 +116,8 @@ El Excel lista como fuentes del factor: coevaluación, aporte en GitHub y Jira, 
 3. **Defensa oral por sprint:** preguntas a un integrante elegido al azar sobre cualquier parte del producto, no solo la suya.
 4. **Coevaluación** (CATME u otra), como ya está.
 5. **Registro de uso de IA:** coherencia entre lo declarado y lo entregado.
+
+**Decidido el 14/12/2026 (D4 y D15):** el factor es un **multiplicador individual** que incluye la **sustentación** y la **coevaluación**. La rúbrica del weekly entra como parte de ese factor. Las demás fuentes (1, 2 y 5) siguen pendientes.
 
 #### d) Cortes
 
@@ -127,12 +131,12 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 
 | Tema | Qué definir |
 |---|---|
-| Herramientas | Qué agente(s) se usan y con qué licencias. Todos los equipos deben tener acceso equivalente (**equidad**). |
+| Herramientas | **Decidido el 14/12/2026 (D1):** cada estudiante usa el agente que pueda pagar; el curso no garantiza acceso equitativo. Opciones gratuitas: Gemini CLI y OpenCode. Conviene que todo lo que se pida se pueda hacer con una opción gratuita. |
 | Registro | El registro de uso es el **repositorio**: especificaciones, planes, constitución, descripciones de PR y un archivo de prompts por funcionalidad. Así se evita un documento paralelo. |
 | Qué no se delega | Decisiones de alcance y prioridad, aceptación de criterios, aprobación de PR, justificación de diseño y comunicación con el cliente. |
 | Verificación | Todo código generado debe pasar pruebas y revisión humana antes de integrarse. Quien aprueba un PR responde por él. |
 | Comprensión | Cualquier integrante debe poder explicar cualquier parte del código de su equipo. Se verifica en las defensas orales. |
-| Privacidad | Si el cliente es real, **qué información suya se puede enviar a servicios de IA**: datos personales, información confidencial, código propietario. Conviene alinearlo con el lineamiento institucional. |
+| Privacidad | **Decidido el 14/12/2026 (D8):** no se envían datos reales del cliente a servicios de IA; los datos del proyecto son inventados. Los procesos del negocio sí se pueden describir y usar. |
 | Citación | Cómo se indica en el código y los documentos qué fue generado (p. ej., en la descripción del PR o con la etiqueta de coautoría del commit). |
 
 *Propuesta de redacción: Anexo B.*
@@ -144,9 +148,9 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 **Ajustes propuestos.**
 - **Describir el ciclo SDD**: cómo se relacionan sprints, backlog y especificaciones por funcionalidad. También que **la trazabilidad entre requerimientos, decisiones y entregables**, que la metodología ya pide, la da el propio repositorio (HU ↔ especificación ↔ rama ↔ PR).
 - **Rol del líder técnico:** agregar la revisión de la constitución, de los planes técnicos (`plan.md`) y de una muestra de PR.
-- **Sesiones semanales de seguimiento:** agregar que se revisa el estado de las especificaciones y los PR, no solo los compromisos, y que incluyen una defensa corta (ver 3.7, Unidad 1, y Anexo C).
-- **Tamaño de los equipos (5–6):** con agentes, un equipo grande puede paralelizar demasiado y generar conflictos de integración. Proponer **funcionalidades con dueño** y discutir si 5–6 sigue siendo el tamaño adecuado (ver 3.6).
-- **Herramienta de gestión:** Jira aparece en los nombres de las evaluaciones de los sprints, pero spec-kit se integra con GitHub Issues/Projects. Decidir una (ver D3).
+- **Sesiones semanales de seguimiento:** agregar que se revisa el estado de las especificaciones y los PR, no solo los compromisos, y que incluyen dos defensas cortas (ver 3.7, Unidad 1, y Anexo C).
+- **Tamaño de los equipos:** **decidido el 14/12/2026 (D10):** mínimo 4 y máximo 5, con 5 como tamaño preferido. Con 29 estudiantes quedan 5 equipos de 5 y 1 de 4. El programa debe cambiar "5 a 6" por "4 a 5" (ver 3.6).
+- **Herramienta de gestión:** **decidido el 14/12/2026 (D3):** Jira (Pi2tools). Como spec-kit se integra con GitHub y no con Jira, la trazabilidad se mantiene con la clave de la historia de Jira en el nombre de la rama, los commits y el PR.
 
 ### 3.6 Organización de los equipos y reparto del trabajo
 
@@ -215,7 +219,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 **Conexión con la evaluación.** Estos mínimos alimentan el factor individual de los sprints (3.3 c): autoría de especificaciones, revisiones de PR y defensa oral. Así, reparto y evaluación quedan conectados.
 
-**Tamaño de los equipos.** Con IA, un equipo de 5–6 personas produce mucho. Hay dos salidas: que el alcance del proyecto crezca en proporción, para que haya especificaciones con sustancia para todos, o bajar a 4–5 integrantes (decisión D10).
+**Tamaño de los equipos.** **Decidido el 14/12/2026 (D10):** mínimo 4 y máximo 5, con 5 como tamaño preferido. Con 29 estudiantes quedan 5 equipos de 5 y 1 de 4; en ese equipo, Calidad e Integración se juntan en "Calidad y entrega".
 
 **Ajuste al programa.** Incluir en la metodología un párrafo con el reparto por funcionalidad, las dos capas de roles (por funcionalidad y transversales, con rotación) y los mínimos del curso.
 
@@ -237,7 +241,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 **Carga de la unidad.** Los ajustes agregan temas (SDD, constitución, acuerdos de IA, invariantes de negocio, roles) sin quitar ninguno, así que hay que definir de dónde sale el tiempo. Propuesta: mantener **ruta crítica, presupuesto base y valor ganado**, pero con **una sola aplicación corta e integrada sobre el proyecto**, a nivel de hitos y releases, en lugar de ejercicios separados por tema. El tiempo también se recupera al no reenseñar HU ni casos de uso, que ya vieron en cursos previos (decisión D9).
 
-**Seguimiento del proyecto (weekly).** La gestión que se enseña en esta unidad se practica en el seguimiento semanal. Con IA cambia qué se revisa: no basta con preguntar "qué hicieron", hay que comprobar con evidencia que entienden lo que entregan. La propuesta tiene tres ritmos (check-in asíncrono del equipo, weekly presencial de unos 20 minutos y cierre de sprint con el cliente), una **defensa corta** al azar en cada weekly y una rúbrica con criterios grupales e individuales (`Rúbrica weekly.md`). El detalle está en el **Anexo C**.
+**Seguimiento del proyecto (weekly).** La gestión que se enseña en esta unidad se practica en el seguimiento semanal. Con IA cambia qué se revisa: no basta con preguntar "qué hicieron", hay que comprobar con evidencia que entienden lo que entregan. La propuesta tiene tres ritmos (check-in asíncrono del equipo, weekly presencial de unos 20 minutos y cierre de sprint con el cliente), **dos defensas cortas** al azar en cada weekly y una rúbrica cuyos criterios individuales entran al factor multiplicador individual (`Rúbrica weekly.md`). El detalle está en el **Anexo C**.
 
 #### Unidad 2 — Diseño detallado
 
@@ -350,7 +354,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 | 2 | La presentación final se asocia a RAA7 en el programa y a RA5 y RA6 en el Excel. | Programa vs hoja `Evaluaciones` |
 | 3 | Los nombres de las Unidades 2 y 3 difieren entre el programa y el Excel. | Programa vs `DistribucionTiempos` |
 | 4 | El programa dice 128 h (4 sesiones de 2 h), pero la planeación suma 32 h más de seguimiento semanal (160 h). Aclarar si ese seguimiento cuenta dentro de la intensidad horaria. | Programa vs `DistribucionTiempos` |
-| 5 | Los talleres disciplinares se evalúan según la metodología, pero no tienen peso en la tabla de evaluación. | Programa |
+| 5 | Los talleres disciplinares se evalúan según la metodología, pero no tienen peso en la tabla de evaluación. Se decidió que por ahora no tienen nota (D5, 14/12/2026), así que hay que ajustar el texto de la metodología. | Programa |
 | 6 | Los PI de RAA5 (6-PI1 a 6-PI3) no indican nivel (Teach/Apply). | Programa |
 | 7 | Los campos de docentes y NRC están vacíos. | Programa |
 | 8 | El resumen de horas por tipo de profesor en `DistribucionTiempos` da 74 h al profesor técnico en vez de 80 (la fila de RDBMS no se suma). | Excel |
@@ -359,24 +363,24 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 ## 5. Decisiones para la reunión
 
-| # | Decisión | Opciones |
-|---|---|---|
-| D1 | ¿Qué agente(s) de IA usarán los estudiantes y cómo se garantiza el acceso equitativo? | Herramienta única del curso / libre elección con requisitos mínimos |
-| D2 | ¿Nivel de IAG para los sprints? | Nivel 3 con registro en el repositorio / nivel 4 con citación |
-| D3 | ¿Herramienta de seguimiento? | Jira (como hoy) / GitHub Issues + Projects (integrado con spec-kit) |
-| D4 | ¿Cómo se calcula el factor individual de los sprints? | Ver la propuesta de 3.3 c) |
-| D5 | ¿Los talleres disciplinares tienen nota? ¿Con qué nivel de IAG? | Componente propio / dentro de los sprints / sin nota |
-| D6 | ¿Cómo se cubren arquitectura y despliegue/CI-CD? | Nuevos saberes en U2 y U3–U5 / talleres del líder técnico / arquitectura de referencia + ADR coordinados con Ingesoft 3 |
-| D7 | ¿El curso entrega una **constitución base** común que cada equipo extiende? | Sí (reglas transaccionales mínimas) / cada equipo la define |
-| D8 | Si el cliente es real, ¿qué información se puede compartir con servicios de IA? | Definir con el cliente y el lineamiento institucional |
-| D9 | ¿Se mantienen ruta crítica, presupuesto base, valor ganado y puntos de historia tal como están en el programa? ¿Con qué profundidad? (ver 3.7, Unidad 1) | Mantener con una sola aplicación corta sobre el proyecto y discutir su distorsión con IA / mantener con la profundidad actual / modificar los saberes |
-| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 |
-| D11 | ¿Qué mínimos de reparto fija el curso? (ver 3.6) | Especificaciones por integrante por sprint, PR revisados, rotación de roles |
-| D12 | ¿Qué parte del diseño intentan los estudiantes antes de usar la IA? (ver 3.7, Unidad 2) | Boceto propio en decisiones transaccionales y comparación / delegar todo y revisar / todo a mano primero |
-| D13 | ¿Qué se vio exactamente en Sistemas intensivos en datos? (ver 1, Perfil de entrada) | Confirmar con su profesor para no repetir modelado ni gestión de RDBMS |
-| D14 | ¿Cuántos equipos habrá por grupo y cómo se organiza el bloque de seguimiento? (ver Anexo C) | Hasta 6 equipos en un bloque de 2 h (20 min cada uno) / dos bloques / agenda reducida |
-| D15 | ¿Cómo entran la rúbrica del weekly y sus registros en la nota? (ver `Rúbrica weekly.md`) | Criterios individuales al factor individual y grupales a la nota de proceso del sprint / solo como evidencia cualitativa |
-| D16 | ¿Cuándo se entregan y evalúan el modelo conceptual y el esquema del núcleo? ¿Se ajusta la secuencia de los talleres de BD? (ver 3.7, Unidad 2) | Entregable del Sprint 0 + talleres de esquema aplicados al núcleo en semanas 5–6 / entregable del Sprint 1 |
+| # | Decisión | Opciones | Estado |
+|---|---|---|---|
+| D1 | ¿Qué agente(s) de IA usarán los estudiantes y cómo se garantiza el acceso equitativo? | Herramienta única del curso / libre elección con requisitos mínimos | **Decidida (14/12/2026)**: agente que cada estudiante pueda pagar, sin garantía de equidad; gratuitas: Gemini CLI y OpenCode |
+| D2 | ¿Nivel de IAG para los sprints? | Nivel 3 con registro en el repositorio / nivel 4 con citación | **Decidida (14/12/2026)**: nivel 3 con registro en el repositorio. Por precisar: "identificando nosotros las preguntas que le vamos a hacer" |
+| D3 | ¿Herramienta de seguimiento? | Jira (como hoy) / GitHub Issues + Projects (integrado con spec-kit) | **Decidida (14/12/2026)**: Jira (Pi2tools) |
+| D4 | ¿Cómo se calcula el factor individual de los sprints? | Ver la propuesta de 3.3 c) | **Parcial (14/12/2026)**: sustentación, coevaluación y rúbrica del weekly. Pendiente el resto |
+| D5 | ¿Los talleres disciplinares tienen nota? ¿Con qué nivel de IAG? | Componente propio / dentro de los sprints / sin nota | **Decidida (14/12/2026)**: por ahora sin nota; el nivel de IA depende de cada taller |
+| D6 | ¿Cómo se cubren arquitectura y despliegue/CI-CD? | Nuevos saberes en U2 y U3–U5 / talleres del líder técnico / arquitectura de referencia + ADR coordinados con Ingesoft 3 | Pendiente |
+| D7 | ¿El curso entrega una **constitución base** común que cada equipo extiende? | Sí (reglas transaccionales mínimas) / cada equipo la define | **Pendiente**: se revisará en reunión |
+| D8 | Si el cliente es real, ¿qué información se puede compartir con servicios de IA? | Definir con el cliente y el lineamiento institucional | **Decidida (14/12/2026)**: no se comparten datos reales; los datos son inventados. Los procesos sí se pueden usar |
+| D9 | ¿Se mantienen ruta crítica, presupuesto base, valor ganado y puntos de historia tal como están en el programa? ¿Con qué profundidad? (ver 3.7, Unidad 1) | Mantener con una sola aplicación corta sobre el proyecto y discutir su distorsión con IA / mantener con la profundidad actual / modificar los saberes | **Pendiente**: se define en la reunión con los profesores de gestión de proyectos |
+| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 | **Decidida (14/12/2026)**: mínimo 4, máximo 5, preferido 5. Con 29 estudiantes: 5 equipos de 5 y 1 de 4 |
+| D11 | ¿Qué mínimos de reparto fija el curso? (ver 3.6) | Especificaciones por integrante por sprint, PR revisados, rotación de roles | Pendiente |
+| D12 | ¿Qué parte del diseño intentan los estudiantes antes de usar la IA? (ver 3.7, Unidad 2) | Boceto propio en decisiones transaccionales y comparación / delegar todo y revisar / todo a mano primero | **Pendiente**: se revisará en reunión |
+| D13 | ¿Qué se vio exactamente en Sistemas intensivos en datos? (ver 1, Perfil de entrada) | Confirmar con su profesor para no repetir modelado ni gestión de RDBMS | Pendiente |
+| D14 | ¿Cuántos equipos habrá por grupo y cómo se organiza el bloque de seguimiento? (ver Anexo C) | Hasta 6 equipos en un bloque de 2 h (20 min cada uno) / dos bloques / agenda reducida | **Pendiente**: revisar los cruces de horario de los estudiantes |
+| D15 | ¿Cómo entran la rúbrica del weekly y sus registros en la nota? (ver `Rúbrica weekly.md`) | Criterios individuales al factor individual y grupales a la nota de proceso del sprint / solo como evidencia cualitativa | **Decidida (14/12/2026)**: como parte del factor multiplicador individual |
+| D16 | ¿Cuándo se entregan y evalúan el modelo conceptual y el esquema del núcleo? ¿Se ajusta la secuencia de los talleres de BD? (ver 3.7, Unidad 2) | Entregable del Sprint 0 + talleres de esquema aplicados al núcleo en semanas 5–6 / entregable del Sprint 1 | Pendiente |
 
 ---
 
@@ -392,7 +396,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 > 2. **Responsabilidad.** Todo contenido generado con IAG debe ser revisado y probado antes de integrarse. Quien aprueba un *pull request* responde por su contenido.
 > 3. **Decisiones no delegables.** Las decisiones de alcance y prioridad, la aceptación de criterios, la aprobación de cambios, la justificación de diseño y la comunicación con el cliente son responsabilidad del equipo.
 > 4. **Comprensión.** Cualquier integrante debe poder explicar cualquier parte del producto de su equipo. Esto se verifica en las sustentaciones individuales.
-> 5. **Confidencialidad.** No se comparte con servicios de IAG información del cliente que este no haya autorizado, ni datos personales.
+> 5. **Datos ficticios.** No se comparten datos reales del cliente con servicios de IAG. Los datos del proyecto son inventados; los procesos del negocio sí se pueden describir.
 > 6. **Fundamentos.** En los talleres de fundamentos que el profesor indique, el trabajo se hace sin IAG o con IAG solo para planificación, antes de usarla en el proyecto.
 
 ## Anexo C — Seguimiento semanal (weekly)
@@ -417,7 +421,7 @@ El programa ya exige una sesión presencial semanal por equipo, con todos los in
 | Min | Bloque | Qué se hace |
 |---|---|---|
 | 3 | Compromisos | ¿Se cumplió lo acordado? Se revisan los enlaces, no las promesas. |
-| 7 | **Defensa corta** | El profesor elige al azar una especificación o un PR de la semana, y **quién la explica** (no necesariamente su dueño). Es el control más importante cuando el código lo genera un agente. |
+| 7 | **Defensas cortas** | Dos de unos 3,5 minutos. Para cada una, el profesor elige al azar una especificación o un PR de la semana, y **quién la explica** (no necesariamente su dueño). Con 3 o 4 weeklies por sprint, así alcanza para que cada integrante defienda al menos una vez. Es el control más importante cuando el código lo genera un agente. |
 | 4 | Métricas y estado | Tablero, burndown, PR abiertos hace muchos días, estado de CI. |
 | 3 | Riesgos y decisiones | Impedimentos, decisiones de diseño (ADR), problemas con el agente. |
 | 3 | Próximos compromisos | Cada integrante nombra su especificación o PR concreto. |
@@ -443,4 +447,4 @@ El programa ya exige una sesión presencial semanal por equipo, con todos los in
 
 **Rúbrica.** Está propuesta en el archivo `Rúbrica weekly.md`, que responde al pendiente "Revisar la rúbrica de weekly" del Excel. Tiene criterios grupales e individuales, una lista de señales de alerta, una propuesta de cómo se usa en la nota y la plantilla del informe semanal.
 
-**Logística.** Con un bloque de 2 h, 6 equipos dejan 20 minutos para cada uno. Con más equipos hay que acortar la agenda o dividirlos en dos bloques (decisión D14).
+**Logística.** Con un bloque de 2 h, 6 equipos dejan 20 minutos para cada uno. Con 29 estudiantes y equipos de 5 quedan justo 6 equipos (D10). Falta revisar los cruces de horario de los estudiantes (D14).

@@ -66,7 +66,7 @@ C = profesor del curso · T = profesor técnico. El nivel de IAG sigue la escala
 | Sesión | Prof. | Unidad | Tema / taller | Descripción | IAG |
 |---|---|---|---|---|---|
 | 4.1 | C | U1 | **Constitución del proyecto y acuerdos de IA** | Instalación de spec-kit y `/speckit.constitution`. Principios técnicos: stack, pruebas primero, límites de transacción explícitos y nada de superusuario en la BD. Acuerdos de equipo: revisión obligatoria de PR, qué no se delega al agente y cómo se registra el uso de IA. | 3 |
-| 4.2 | C | U1 | **Primera especificación y estimación** | `/speckit.specify` y `/speckit.clarify` sobre la funcionalidad piloto. Revisión crítica de la especificación generada. Estimación por incertidumbre y esfuerzo de revisión (tallas o puntos relativos), no por horas de programación. Decisión sobre la herramienta de seguimiento (Jira o GitHub Issues/Projects) y su trazabilidad HU ↔ especificación ↔ rama ↔ PR. | 3 |
+| 4.2 | C | U1 | **Primera especificación y estimación** | `/speckit.specify` y `/speckit.clarify` sobre la funcionalidad piloto. Revisión crítica de la especificación generada. Estimación por incertidumbre y esfuerzo de revisión (tallas o puntos relativos), no por horas de programación. Configuración de Jira (Pi2tools) y de la trazabilidad HU ↔ especificación ↔ rama ↔ PR, con la clave de Jira en la rama y los commits. | 3 |
 | 4.3 | T | U3 | RDBMS: usuarios, roles y permisos | *Sin cambios.* Conecta con el principio de la constitución "nada de superusuario". | — |
 | 4.4 | C | U5 | **Plan de pruebas derivado de las especificaciones** | *(Se mueve desde 2.1.)* Plan de pruebas: alcance, niveles según el modelo en V, criterios de entrada y salida, y trazabilidad CA → caso de prueba. Base para la entrega "Plan y escenarios de pruebas". | 3 |
 
@@ -108,8 +108,8 @@ En JDBC, DAO y RDBMS: **primero a mano, luego se lo piden al agente y comparan.*
 
 ## Decisiones que hay que tomar antes del semestre
 
-1. **Agente de IA y licencias:** cuál usarán los estudiantes y cómo se garantiza el acceso desde la semana 1.
-2. **Herramienta de seguimiento:** Jira (hoy en la rúbrica de los sprints) o GitHub Issues/Projects (integrado con spec-kit).
+1. **Agente de IA y licencias:** *decidido el 14/12/2026*: cada estudiante usa el que pueda pagar; opciones gratuitas: Gemini CLI y OpenCode. Hay que verificar en la semana 1 que todos tengan al menos una funcionando.
+2. **Herramienta de seguimiento:** *decidido el 14/12/2026*: Jira (Pi2tools).
 3. **Disponibilidad del cliente** para la reunión de la semana 2 (2.4).
-4. **Constitución base del curso:** si el curso entrega principios mínimos comunes que cada equipo extiende.
+4. **Constitución base del curso:** si el curso entrega principios mínimos comunes que cada equipo extiende. *Pendiente: se revisará en reunión.*
 5. **Alcance de la funcionalidad piloto:** si la define cada equipo o el curso propone una común.

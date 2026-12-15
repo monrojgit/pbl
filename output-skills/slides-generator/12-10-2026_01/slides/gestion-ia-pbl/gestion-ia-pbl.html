@@ -121,11 +121,11 @@
   vSVG += `</svg>`;
 
   // ── SVG: agenda del weekly (20 min) ─────────────────────────────
-  const agenda = [['Compromisos',3,C.blue],['Defensa corta',7,C.orange],['Métricas',4,C.purple],['Riesgos',3,C.green],['Próximos',3,C.dark]];
+  const agenda = [['Compromisos',3,C.blue],['Defensas cortas',7,C.orange],['Métricas',4,C.purple],['Riesgos',3,C.green],['Próximos',3,C.dark]];
   let ax = 14, aSVG = `<svg width="600px" height="120px" viewBox="0 0 608 120" fill="none" xmlns="http://www.w3.org/2000/svg">`;
   agenda.forEach(([l, m, col]) => {
     const w = m * 29;
-    aSVG += `<rect x="${ax}" y="${l==='Defensa corta'?4:14}" width="${w-4}" height="${l==='Defensa corta'?62:52}" rx="8" fill="${col}"/>
+    aSVG += `<rect x="${ax}" y="${l==='Defensas cortas'?4:14}" width="${w-4}" height="${l==='Defensas cortas'?62:52}" rx="8" fill="${col}"/>
       <text x="${ax+(w-4)/2}" y="47" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700" ${F}>${m}'</text>
       <text x="${ax+(w-4)/2}" y="92" text-anchor="middle" fill="${col}" font-size="14" font-weight="700" ${F}>${l}</text>`;
     ax += w;
@@ -201,7 +201,7 @@
       `<table class="roles-table cmp">
         <tr><th>N.º</th><th>Programa inicial</th><th>Propuesta</th><th>Cambio</th><th>Detalle</th></tr>
         <tr><td><span class="pnum" style="background:${C.purple}">1</span></td><td>Equipo sin roles concretos</td><td>Dueño y revisor por funcionalidad, más roles transversales que rotan</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. 5 y 6</td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con defensa corta al azar y rúbrica</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 7 y 8</td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con dos defensas cortas al azar y rúbrica</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 7 y 8</td></tr>
         <tr><td><span class="pnum" style="background:${C.orange}">3</span></td><td>EDT, ruta crítica, presupuesto y valor ganado</td><td>Una sola aplicación corta sobre el proyecto, a nivel de hitos y releases</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 9</td></tr>
         <tr><td><span class="pnum" style="background:${C.orange}">4</span></td><td>Puntos de historia, velocidad y burndown</td><td>Se enseñan y se discute cómo los distorsiona la IA; métricas de flujo</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td>Diap. 10</td></tr>
         <tr><td><span class="pnum" style="background:${C.blue}">5</span></td><td>Enfoques prescriptivo, ágil e híbrido</td><td>Se agrega SDD como enfoque híbrido</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td>Diap. 3</td></tr>
@@ -261,7 +261,7 @@
       `<h3 style="margin:0 0 10px 0;">Agenda del weekly</h3>
        ${aSVG}
        <div class="stack" style="margin-top:14px;">
-        <div class="bcard orange"><p><b>Defensa corta:</b> una especificación o PR elegido <b>al azar</b>, explicado por un integrante elegido <b>al azar</b>.</p></div>
+        <div class="bcard orange"><p><b>Dos defensas cortas:</b> cada una, una especificación o PR <b>al azar</b>, explicado por un integrante <b>al azar</b>.</p></div>
         <div class="bcard"><p><b>Antes:</b> informe semanal de una página en el repositorio, 24 h antes.</p></div>
        </div>`
     ),
@@ -275,13 +275,13 @@
           <li style="color:#393939">Estado y métricas</li>
           <li style="color:#393939">Riesgos e impedimentos</li>
           <li style="color:#393939">Gestión y equipo <i>o</i> proceso técnico, según quién conduce</li>
-          <li class="note" style="color:${C.blue}">Van a la nota de proceso del sprint</li></ul>` },
+          <li class="note" style="color:${C.blue}">Retroalimentación y evidencia del sprint</li></ul>` },
       { color:'purple', icon: ic('rgba(255,255,255,0.25)', G.person, 26), title:'Individuales · escala 0–3',
         body:`<ul class="card-list" style="color:${C.purple}">
-          <li style="color:#393939">Defensa corta (quien fue elegido)</li>
+          <li style="color:#393939">Defensas cortas (2 integrantes al azar)</li>
           <li style="color:#393939">Compromisos propios cumplidos</li>
           <li style="color:#393939">Participación</li>
-          <li class="note" style="color:${C.purple}">Van al factor individual del sprint</li></ul>` },
+          <li class="note" style="color:${C.purple}">Van al factor multiplicador individual</li></ul>` },
       { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.alert, 26), title:'Señales de alerta',
         body:`<ul class="card-list" style="color:${C.orange}">
           <li style="color:#393939">El héroe concentra el trabajo</li>
@@ -361,7 +361,7 @@
           <li style="color:#393939">Quien aprueba un PR responde por él</li>
           <li style="color:#393939">No se delegan alcance, prioridad, aprobaciones ni el trato con el cliente</li>
           <li style="color:#393939">Todos pueden explicar el código del equipo</li>
-          <li style="color:#393939">Datos del cliente: solo lo autorizado</li>
+          <li style="color:#393939">Con la IA no se usan datos reales: son inventados</li>
           <li class="note" style="color:${C.purple}">Se redactan en la semana 4</li></ul>` },
       { color:'green', icon: ic('rgba(255,255,255,0.25)', G.flag, 26), title:'Definition of Ready / Done',
         body:`<ul class="card-list" style="color:${C.green}">
@@ -401,7 +401,7 @@
           <li style="color:#393939">Gestión de riesgos</li></ul>` },
       { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.wrench, 26), title:'Se ajustaría',
         body:`<ul class="card-list" style="color:${C.orange}">
-          <li style="color:#393939">Seguimiento semanal, con defensa corta y rúbrica</li>
+          <li style="color:#393939">Seguimiento semanal, con defensas cortas y rúbrica</li>
           <li style="color:#393939">EDT de producto y roadmap por sprint</li>
           <li style="color:#393939">Ruta crítica, presupuesto y valor ganado, sobre hitos</li>
           <li style="color:#393939">Puntos de historia, velocidad y burndown: se enseñarían <b>y se discutiría su distorsión con IA</b></li>
@@ -420,10 +420,10 @@
     icesi.slideSidebarLeftPurple(
       'Necesitamos sus aportes',
       `<div style="margin-top:-40px;">
-        <div class="q-row"><div class="q-num">1</div><div class="q-txt">¿Equipos de 4–5 con 5 roles transversales son adecuados? ¿Rotar en cada sprint o cada dos?</div></div>
+        <div class="q-row"><div class="q-num">1</div><div class="q-txt">¿Los roles transversales rotan en cada sprint o cada dos?</div></div>
         <div class="q-row"><div class="q-num">2</div><div class="q-txt">¿Cómo enseñar puntos de historia, velocidad y valor ganado cuando la IA distorsiona la estimación?</div></div>
-        <div class="q-row"><div class="q-num">3</div><div class="q-txt">¿La rúbrica del weekly debe tener peso en la nota o ser solo evidencia?</div></div>
-        <div class="q-row"><div class="q-num">4</div><div class="q-txt">¿Jira o GitHub Projects como herramienta de seguimiento?</div></div>
+        <div class="q-row"><div class="q-num">3</div><div class="q-txt">¿Qué mínimos de reparto exigimos? Por ejemplo, que cada estudiante sea dueño de una funcionalidad por sprint y revise el trabajo de otro.</div></div>
+        <div class="q-row"><div class="q-num">4</div><div class="q-txt">¿Cómo se integra Jira con el repositorio para mantener la trazabilidad?</div></div>
         <div class="q-row"><div class="q-num">5</div><div class="q-txt">¿Qué talleres del bloque (gestión del tiempo, presentaciones efectivas) pueden apoyar el curso?</div></div>
       </div>`,
       { type: 'icons', items: [

@@ -33,6 +33,10 @@
     .big .row-card .ri svg { width:56px; height:56px; }
     .big.stack { gap:20px; }
     .cbody { min-height:200px; }
+    .ilist { list-style:none; padding-left:0 !important; margin:0; min-height:156px; }
+    .ilist li { position:relative; padding-left:20px; margin-bottom:9px !important; font-size:18px !important; line-height:25px !important; color:#393939; }
+    .ilist li::before { content:''; position:absolute; left:2px; top:9px; width:9px; height:9px; border-radius:2px; background:var(--dot, #5454E9); }
+    .flowbar { position:absolute; left:32px; top:520px; width:1216px; box-sizing:border-box; background:rgba(84,84,233,0.07); border-radius:12px; padding:12px 16px 8px 16px; }
     .cbody p { font-size:20px !important; line-height:30px !important; }
     .when { font-size:16px; margin-bottom:14px; }
     /* Próximos pasos */
@@ -62,6 +66,9 @@
     return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="17" fill="${color}"/>${inner}</svg>`;
   }
   const G = {
+    phone:  `<rect x="12" y="7" width="12" height="22" rx="2.5" ${S}/><line x1="16" y1="25" x2="20" y2="25" ${S}/><path d="M15 13 H21 L20 18 H16 Z" ${S}/>`,
+    boxes:  `<rect x="8" y="18" width="9" height="9" rx="1" ${S}/><rect x="19" y="18" width="9" height="9" rx="1" ${S}/><rect x="13.5" y="8" width="9" height="9" rx="1" ${S}/>`,
+    truck:  `<rect x="6" y="11" width="14" height="11" rx="1" ${S}/><path d="M20 14 H25 L29 18 V22 H20" ${S}/><circle cx="11" cy="25" r="2.5" ${S}/><circle cx="24" cy="25" r="2.5" ${S}/>`,
     group:  `<circle cx="12" cy="13" r="3" ${S}/><circle cx="24" cy="13" r="3" ${S}/><circle cx="18" cy="11" r="3" ${S}/><path d="M7 26 Q7 19 12 19" ${S}/><path d="M29 26 Q29 19 24 19" ${S}/><path d="M12 27 Q12 18 18 18 Q24 18 24 27" ${S}/>`,
     store:  `<path d="M8 15 L10 9 H26 L28 15" ${S}/><path d="M8 15 Q11 18 13.5 15 Q16 18 18 15 Q20 18 22.5 15 Q25 18 28 15" ${S}/><path d="M10 17 V27 H26 V17" ${S}/><rect x="15" y="21" width="6" height="6" ${S}/>`,
     cal:    `<rect x="9" y="11" width="18" height="16" rx="2" ${S}/><line x1="9" y1="16" x2="27" y2="16" ${S}/><line x1="14" y1="8" x2="14" y2="12" ${S}/><line x1="22" y1="8" x2="22" y2="12" ${S}/>`,
@@ -120,6 +127,23 @@
   tl += block(wx(14)+10, 4*W - 10, C.orange, 'Semana 17 · Cierre', 'Presentación final', 'de los prototipos');
   tl += `</svg>`;
 
+
+  // ── SVG: cómo se conectan las tres ideas ────────────────────────
+  function pill(x, col, label) {
+    return `<rect x="${x}" y="30" width="250" height="46" rx="23" fill="${col}"/>
+      <text x="${x+125}" y="59" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700" ${F}>${label}</text>`;
+  }
+  function arr(x1, x2, label) {
+    return `<line x1="${x1}" y1="53" x2="${x2-4}" y2="53" stroke="${C.dark}" stroke-width="2.5"/>
+      <polyline points="${x2-12},46 ${x2-3},53 ${x2-12},60" stroke="${C.dark}" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="${(x1+x2)/2}" y="20" text-anchor="middle" fill="${C.dark}" font-size="15" font-weight="700" ${F}>${label}</text>`;
+  }
+  const linkSVG = `<svg width="1184px" height="84px" viewBox="0 0 1184 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+    ${pill(10, C.blue, 'Venta en línea o móvil')}${arr(270, 466, 'descuenta del inventario')}
+    ${pill(468, C.green, 'Inventario')}${arr(728, 924, 'lo que se agota se pide')}
+    ${pill(926, C.orange, 'Pedidos a proveedores')}
+  </svg>`;
+
   const slides = [
 
     // 1 ─ Portada
@@ -144,14 +168,33 @@
       ]}
     ),
 
-    // 3 ─ Cómo trabajan durante el semestre
+    // 3 ─ Ideas de reto
+    icesi.slideCards('Ideas de reto para los equipos', [
+      { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.phone, 28), title:'Venta en línea o móvil',
+        body:`<ul class="ilist" style="--dot:#5454E9">
+          <li>Catálogo de productos desde el celular o la web</li>
+          <li>Pedido en línea para recoger en la tienda</li>
+          <li>Registro de cada venta</li></ul>` },
+      { color:'green', icon: ic('rgba(255,255,255,0.25)', G.boxes, 28), title:'Registro de inventario',
+        body:`<ul class="ilist" style="--dot:#4CB979">
+          <li>Entradas y salidas de productos</li>
+          <li>Existencias al día en cada momento</li>
+          <li>Aviso de productos por agotarse</li></ul>` },
+      { color:'orange', icon: ic('rgba(255,255,255,0.25)', G.truck, 28), title:'Pedidos a proveedores',
+        body:`<ul class="ilist" style="--dot:#E9683B">
+          <li>Armar pedidos según las existencias</li>
+          <li>Seguir el estado de cada pedido</li>
+          <li>Registrar lo recibido y actualizar el inventario</li></ul>` }
+    ]).replace('</section>', `<div class="flowbar">${linkSVG}<div style="font-size:16px; color:#5f6066; text-align:center; margin-top:2px;">Las ideas se conectan entre sí. El reto final se define con la tienda.</div></div></section>`),
+
+    // 4 ─ Cómo trabajan durante el semestre
     icesi.slideStandard(
       'Cómo trabajan durante el semestre',
       `<div style="margin-top:-20px;">${tl}</div>
        <div class="note-bar">${ic(C.blue, G.talk, 32)}<span>La forma de trabajar juntos queda abierta: por ejemplo, reuniones con los equipos, según la disponibilidad de la tienda.</span></div>`
     ),
 
-    // 4 ─ Qué le pedimos
+    // 5 ─ Qué le pedimos
     icesi.slideCards('Qué le pedimos a la tienda', [
       { color:'blue', icon: ic('rgba(255,255,255,0.25)', G.ear, 28), title:'Contarnos cómo funciona',
         body:`<div class="cbody"><span class="when">Semanas 1–4</span>
@@ -164,7 +207,7 @@
           <p>Cuatro revisiones donde los equipos muestran lo construido. Formato y duración a acordar.</p></div>` }
     ]).replace('</section>', `<div class="note-bar" style="position:absolute; left:32px; top:560px; width:1216px; box-sizing:border-box;">${ic(C.blue, G.cal, 32)}<span>Fechas, número de reuniones y duración se acuerdan según la disponibilidad de la tienda.</span></div></section>`),
 
-    // 5 ─ Qué gana la tienda
+    // 6 ─ Qué gana la tienda
     icesi.slideTwoCols(
       'Qué gana la tienda',
       `<div class="stack big">
@@ -177,13 +220,13 @@
       </div>`
     ),
 
-    // 6 ─ Reglas claras
+    // 7 ─ Reglas claras
     icesi.slideTwoCols(
       'Reglas claras desde el inicio',
       `<h3 class="col-head" style="color:#2f9a5c;">La información de la tienda</h3>
        <div class="stack big">
         ${row(C.green, G.lock,   'Solo lo conversado en las entrevistas', 'Los estudiantes no se conectan a los sistemas de la tienda.')}
-        ${row(C.green, G.shield, 'La tienda decide qué se comparte', 'Define qué información se puede usar con herramientas de inteligencia artificial. No se comparten datos personales.')}
+        ${row(C.green, G.shield, 'Datos inventados', 'Con herramientas de inteligencia artificial no se usan datos reales de la tienda: los estudiantes trabajan con datos inventados.')}
        </div>`,
       `<h3 class="col-head" style="color:#E9683B;">Lo que no incluye</h3>
        <div class="stack big">
@@ -192,7 +235,7 @@
        </div>`
     ),
 
-    // 7 ─ Próximos pasos
+    // 8 ─ Próximos pasos
     icesi.sectionSlideEBlue(
       'Próximos pasos',
       `<div class="steps">
