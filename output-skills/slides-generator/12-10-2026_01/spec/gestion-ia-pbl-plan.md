@@ -94,10 +94,11 @@
 
 ### Slide 13: Necesitamos sus aportes
 - **Layout Function**: `icesi.slideSidebarLeftPurple(title, content, sidebarVisual)` — título ≤ 32 caracteres.
-- **Content** (3 preguntas numeradas, filas horizontales):
+- **Content** (4 preguntas numeradas, filas horizontales):
   1. ¿Los roles transversales rotan en cada sprint o cada dos?
   2. ¿Cómo enseñar puntos de historia, velocidad y valor ganado cuando la IA distorsiona la estimación?
   3. ¿Qué talleres del bloque pueden apoyar el curso? Por ejemplo, un taller de reuniones efectivas, además de gestión del tiempo y presentaciones efectivas.
+  4. ¿Tienen alguna sugerencia de ajuste? ¿Los temas cubiertos se alinean con las pruebas Saber Pro?
 - **Visual Assets**: `sidebarVisual: {type:'icons'}` — 3 iconos inline SVG blancos: "Roles", "Unidad 1", "Talleres".
 
 ## Internal Critique
