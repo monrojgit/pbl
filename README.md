@@ -24,4 +24,4 @@ Material de trabajo para el montaje del curso **Arquitectura e Ingeniería de So
 
 - [Rúbrica del weekly](R%C3%BAbrica%20weekly.md)
 - [Propuesta de las semanas 1–4 (SDD con IA)](Propuesta%20semanas%201-4%20%28SDD%20con%20IA%29.md)
-- [Ejemplo en spec-kit: reservar un producto](https://monrojgit.github.io/pbl/documento.html?d=ejemplo) ([archivo .md](Ejemplo%20spec-kit%20-%20reservar%20producto.md)): de la historia de usuario a la especificación, el plan, las tareas y las pruebas; tamaño de una especificación (caso CRUD).
+- [Ejemplos con spec-kit](https://monrojgit.github.io/pbl/documento.html?d=ejemplo) ([archivo .md](Ejemplo%20spec-kit%20-%20reservar%20producto.md)): ejemplo 1, reservar un producto, de la historia de usuario a las pruebas; ejemplo 2, un CRUD y el tamaño de una especificación.
