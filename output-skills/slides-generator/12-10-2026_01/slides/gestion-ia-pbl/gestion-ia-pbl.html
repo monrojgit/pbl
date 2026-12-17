@@ -238,17 +238,16 @@
     icesi.slideStandard(
       'Roles — capa 2: transversales',
       `<table class="roles-table">
-        <tr><th>Rol (uno por persona)</th><th>Responsabilidad</th><th>Evidencia</th></tr>
+        <tr><th>Rol (equipos de 4: uno por persona)</th><th>Responsabilidad</th><th>Evidencia</th></tr>
         <tr><td>Dueño de producto / enlace con el cliente</td><td>Relación con el cliente, backlog, priorización (MoSCoW), aceptación</td><td>Backlog priorizado, actas con el cliente</td></tr>
         <tr><td>Facilitador</td><td>Reuniones e impedimentos, tablero, burndown y valor ganado</td><td>Actas, tablero al día, métricas</td></tr>
         <tr><td>Arquitecto / guardián de la constitución</td><td>Constitución, arquitectura de referencia, esquema de BD, configuración del agente</td><td><code>constitution.md</code>, ADR</td></tr>
         <tr><td>Aseguramiento de la calidad</td><td>Plan de pruebas, trazabilidad de criterios a pruebas, análisis estático</td><td>Reporte de calidad por sprint</td></tr>
-        <tr><td>Integrador / DevOps</td><td>Ramas, CI/CD, ambientes y despliegue</td><td><i>Pipeline</i> y ambiente desplegado</td></tr>
       </table>
       <div class="chips">
-        <div class="chip">${ic(C.blue, G.puzzle, 30)}<span><b>Equipos de 4:</b> Aseguramiento de la calidad + Integración = un solo rol</span></div>
+        <div class="chip">${ic(C.blue, G.puzzle, 30)}<span><b>Sin integrador:</b> integrar es parte de la DoD y el despliegue manual de cada cierre rota</span></div>
         <div class="chip">${ic(C.purple, G.person, 30)}<span><b>Primera asignación</b> según Belbin (fortalezas)</span></div>
-        <div class="chip">${ic(C.green, G.rotate, 30)}<span><b>Rotación</b> en cada sprint: 4 periodos, 3–4 roles por persona</span></div>
+        <div class="chip">${ic(C.green, G.rotate, 30)}<span><b>Rotación</b> en cada sprint: 4 periodos y 4 roles, cada persona pasa por todos</span></div>
       </div>`
     ),
 

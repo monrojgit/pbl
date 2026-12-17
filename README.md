@@ -22,6 +22,8 @@ Material de trabajo para el montaje del curso **Arquitectura e Ingeniería de So
 
 ## Documentos de apoyo
 
+- [Constitución del PBL](https://monrojgit.github.io/pbl/documento.html?d=constitucion) ([archivo .md](Constituci%C3%B3n%20del%20PBL.md)): principios que guían las recomendaciones sobre el programa, como que el programa sea agnóstico de herramienta y de método.
+- [Plantilla del plan de gestión](https://monrojgit.github.io/pbl/documento.html?d=plangestion) ([archivo .md](Plantilla%20plan%20de%20gesti%C3%B3n%20del%20proyecto.md)): qué debe contener el plan de gestión del proyecto según el RAA1, con una lista de chequeo.
 - [Rúbrica del weekly](R%C3%BAbrica%20weekly.md)
 - [Propuesta de las semanas 1–4 (SDD con IA)](Propuesta%20semanas%201-4%20%28SDD%20con%20IA%29.md)
 - [Ejemplos con spec-kit](https://monrojgit.github.io/pbl/documento.html?d=ejemplo) ([archivo .md](Ejemplo%20spec-kit%20-%20reservar%20producto.md)): ejemplo 1, reservar un producto, de la historia de usuario a las pruebas; ejemplo 2, un CRUD y el tamaño de una especificación.

@@ -52,13 +52,13 @@
 
 ### Slide 6: Roles — capa 2, transversales
 - **Layout Function**: `icesi.slideStandard(title, content)`
-- **Content**: tabla compacta (5 filas × 3 columnas: Rol / Responsabilidad / Evidencia):
+- **Content**: tabla compacta (4 filas × 3 columnas: Rol / Responsabilidad / Evidencia), para equipos de 4 integrantes:
   - Dueño de producto / enlace con el cliente — backlog, MoSCoW, aceptación — backlog priorizado, actas
   - Facilitador — reuniones, impedimentos, tablero, burndown y valor ganado — actas, métricas
   - Arquitecto / guardián de la constitución — constitución, arquitectura de referencia, esquema de BD, configuración del agente — `constitution.md`, ADR
   - Aseguramiento de la calidad — plan de pruebas, trazabilidad CA → pruebas, análisis estático — reporte de calidad
-  - Integrador / DevOps — ramas, CI/CD, despliegue — *pipeline*, ambiente desplegado
-  - Franja inferior de 3 chips: "Equipos de 4: Aseguramiento de la calidad + Integración = un solo rol" · "Primera asignación según Belbin" · "Rotación en cada sprint (4 periodos)"
+  - Sin rol de integrador (acordado el 16/12/2026): en este PBL las pruebas y el despliegue son manuales, sin CI/CD; la integración es de todo el equipo.
+  - Franja inferior de 3 chips: "Sin integrador: integrar es parte de la DoD y el despliegue manual de cada cierre rota" · "Primera asignación según Belbin" · "Rotación en cada sprint: 4 periodos y 4 roles, cada persona pasa por todos"
 - **Visual Assets**: chips con inline SVG — dos piezas uniéndose, perfil de persona, flechas circulares.
 
 ### Slide 7: Seguimiento

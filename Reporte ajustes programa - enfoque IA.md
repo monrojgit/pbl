@@ -149,7 +149,7 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 - **Describir el ciclo SDD**: cómo se relacionan sprints, backlog y especificaciones por funcionalidad. También que **la trazabilidad entre requerimientos, decisiones y entregables**, que la metodología ya pide, la da el propio repositorio (HU ↔ especificación ↔ rama ↔ PR).
 - **Rol del líder técnico:** agregar la revisión de la constitución, de los planes técnicos (`plan.md`) y de una muestra de PR.
 - **Sesiones semanales de seguimiento:** agregar que se revisa el estado de las especificaciones y los PR, no solo los compromisos, y que incluyen dos defensas cortas (ver 3.7, Unidad 1, y Anexo C).
-- **Tamaño de los equipos:** **decidido el 14/12/2026 (D10):** mínimo 4 y máximo 5, con 5 como tamaño preferido. Con 29 estudiantes quedan 5 equipos de 5 y 1 de 4. El programa debe cambiar "5 a 6" por "4 a 5" (ver 3.6).
+- **Tamaño de los equipos:** **decidido el 17/12/2026 (D10):** equipos de 4 integrantes. Con 29 estudiantes quedan 7 equipos: 6 de 4 y 1 de 5. El programa debe cambiar "5 a 6" por "4" (ver 3.6).
 - **Herramienta de gestión:** **decidido el 14/12/2026 (D3):** Jira (Pi2tools). Como spec-kit se integra con GitHub y no con Jira, la trazabilidad se mantiene con la clave de la historia de Jira en el nombre de la rama, los commits y el PR.
 
 ### 3.6 Organización de los equipos y reparto del trabajo
@@ -159,7 +159,7 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 **Por qué siguen los equipos**
 - **Es un resultado de aprendizaje.** SIS-05 (Trabajo en equipo) y RAA1 están en el programa. Sin equipo no hay cómo evidenciarlos.
 - **La revisión necesita a otra persona.** En SDD el control de calidad está en que alguien distinto al autor revise la especificación y el PR.
-- **Hay partes compartidas que coordinar:** la constitución, el modelo de datos y las reglas transaccionales. Varias funcionalidades tocan las mismas tablas y alguien tiene que integrarlas.
+- **Hay partes compartidas que coordinar:** la constitución, el modelo de datos y las reglas transaccionales. Varias funcionalidades tocan las mismas tablas y el equipo tiene que integrarlas.
 
 **Riesgo nuevo: el "héroe" con IA.** Con un agente, una sola persona puede construir casi todo el producto. Si el equipo se autogestiona sin reglas, uno hace todo y los demás miran. El producto queda bien, pero el aprendizaje no se distribuye y la nota individual pierde sentido.
 
@@ -176,10 +176,10 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 | Qué especificaciones toma cada uno | Cada integrante es dueño de al menos 1 especificación por sprint |
 | Orden y prioridad (con el cliente) | Al menos una de ellas, en el semestre, con lógica transaccional real |
 | Quién revisa qué | Cada integrante revisa PR de otros, con un mínimo por sprint |
-| Roles de Belbin y de equipo | Los roles transversales (facilitador, guardián de la constitución, QA, integrador) rotan |
+| Roles de Belbin y de equipo | Los roles transversales (dueño de producto, facilitador, guardián de la constitución, calidad) rotan |
 | Cómo se coordinan | El reparto es visible en el tablero y se revisa en el seguimiento semanal |
 
-**Roles del equipo (para equipos de 4–5 personas).** Se proponen dos capas.
+**Roles del equipo (para equipos de 4 personas).** Se proponen dos capas.
 
 *Capa 1: roles por funcionalidad (todos los integrantes).*
 
@@ -198,14 +198,15 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 | **Facilitador** (tipo Scrum Master) | Agenda y actas de reuniones, impedimentos, tablero, métricas (burndown, valor ganado), preparación del seguimiento semanal | Actas, tablero al día, métricas por sprint | Todo el semestre |
 | **Arquitecto / guardián de la constitución** | Constitución y arquitectura de referencia, esquema de BD compartido, reglas transaccionales, ADR, coherencia entre los `plan.md`; también la configuración del agente (archivo de contexto, *skills*) | `constitution.md`, ADR, revisión de los planes técnicos | Semanas 3–8 |
 | **Responsable de calidad** | Plan de pruebas, trazabilidad de criterios de aceptación a pruebas, análisis estático, indicadores de calidad | Plan de pruebas, reporte de calidad por sprint | Semanas 4–5 y del sprint 1 en adelante |
-| **Integrador / DevOps** | Repositorio y ramas, CI/CD, ambientes, despliegue, resolución de conflictos de integración | *Pipeline* funcionando, ambiente desplegado, reglas de protección de ramas | Semanas 5–7 y al final de cada sprint |
 
-- **Equipos de 4:** Calidad e Integración se juntan en un solo rol, "Calidad y entrega". Encajan bien porque el *pipeline* de CI es donde corren las pruebas y el análisis estático.
+- **Sin rol de integrador (acordado el 16/12/2026).** En este PBL no hay pruebas automatizadas ni despliegue continuo: las pruebas y el despliegue se hacen de forma manual, y la integración es responsabilidad de todo el equipo. Para que "lo hace todo el equipo" no termine en "no lo hace nadie", se proponen dos reglas:
+  - **La integración entra en la Definition of Done.** Una funcionalidad está terminada cuando está fusionada en `main`, sin romper lo anterior, y probada de forma manual en el ambiente. Las reglas de ramas quedan en la constitución y las vigila el arquitecto, que ya cuida el esquema compartido.
+  - **El despliegue de cada cierre de sprint lo hace un integrante distinto**, con una lista de chequeo en el repositorio. Es una tarea por sprint, no un rol, y asegura que todos practiquen el despliegue (RAA6).
 - **Sin "responsable de IA" aparte.** Todos usan el agente. Si se le asigna a una sola persona, se recrea el problema del héroe. La configuración del agente queda con el arquitecto, porque la constitución es, en la práctica, el contexto del agente.
 
 *Asignación y rotación.*
 - **Primera asignación según Belbin.** Cada persona arranca en un rol que aprovecha sus fortalezas, como pide 5-PI1 ("considerando las debilidades y fortalezas de los integrantes").
-- **Rotación en cada cambio de sprint.** Hay 4 periodos (sprint 0, 1, 2 y 3), así que cada persona pasa por 3 o 4 roles. Quien entrega un rol deja una nota corta de traspaso.
+- **Rotación en cada cambio de sprint.** Hay 4 periodos (sprint 0, 1, 2 y 3) y 4 roles, así que cada persona puede pasar por todos. Quien entrega un rol deja una nota corta de traspaso.
 - **Excepción posible:** el enlace con el cliente puede durar dos periodos para no romper la relación con el cliente.
 
 *Roles fuera del equipo (referencia).*
@@ -219,7 +220,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 **Conexión con la evaluación.** Estos mínimos alimentan el factor individual de los sprints (3.3 c): autoría de especificaciones, revisiones de PR y defensa oral. Así, reparto y evaluación quedan conectados.
 
-**Tamaño de los equipos.** **Decidido el 14/12/2026 (D10):** mínimo 4 y máximo 5, con 5 como tamaño preferido. Con 29 estudiantes quedan 5 equipos de 5 y 1 de 4; en ese equipo, Calidad e Integración se juntan en "Calidad y entrega".
+**Tamaño de los equipos.** **Decidido el 17/12/2026 (D10):** equipos de 4 integrantes, uno por rol transversal. Con 29 estudiantes quedan 7 equipos: 6 de 4 y 1 de 5. Propuesta para el equipo de 5: dividir el rol de calidad en dos (plan y diseño de pruebas; ejecución manual y reporte), porque con pruebas manuales ese rol tiene trabajo de sobra.
 
 **Ajuste al programa.** Incluir en la metodología un párrafo con el reparto por funcionalidad, las dos capas de roles (por funcionalidad y transversales, con rotación) y los mínimos del curso.
 
@@ -229,7 +230,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 | Saber actual | Con IA | Ajuste |
 |---|---|---|
-| Tuckman, Belbin, reuniones | No cambia | Mantener. Agregar los **roles de un equipo con IA** (dueño de especificación, revisor, integrador, guardián de la constitución). |
+| Tuckman, Belbin, reuniones | No cambia | Mantener. Agregar los **roles de un equipo con IA** (dueño de especificación, revisor, dueño de producto, facilitador, guardián de la constitución, calidad). |
 | Enfoques prescriptivo, ágil e híbrido | Se amplía | Agregar **SDD como enfoque híbrido actual**: sprints por fuera, especificación → plan → tareas por dentro. |
 | Interesados, EDT, cronograma, **ruta crítica**, **presupuesto base** | Cambia su aplicación | **Mantener (están en el programa)**, aplicados a hitos y releases y no a tareas de código. El presupuesto puede incluir el costo de las herramientas de IA (licencias y consumo), un ángulo nuevo y realista. |
 | Valor ganado | Se distorsiona | Mantener el método. Discutir cómo cambia el valor planeado cuando las estimaciones de construcción son poco confiables. |
@@ -319,7 +320,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 - **Evitar repetir Sistemas intensivos en datos.** Revisar con quien dicta SID qué se vio de modelado y gestión de RDBMS. Los talleres de "definición de esquemas y creación de la BD" (semanas 5–6 en el Excel) podrían ser repaso o aplicarse directamente al proyecto, y concentrar el tiempo en lo nuevo: usuarios, roles y permisos, transacciones, concurrencia y NoSQL.
 - **Ajuste:** agregar como desempeño explícito "**verificar** el comportamiento transaccional del código generado mediante pruebas de integración y experimentos de concurrencia". Conecta con SIS-06.
 - **Secuencia:** los talleres van de la semana 1 a la 15, pero los sprints empiezan en la semana 6. Con IA, los equipos implementan antes de haber visto los conceptos y el agente decide por ellos. Mitigación: fijar en la constitución reglas mínimas comunes (límites de transacción explícitos, nivel de aislamiento justificado, pool configurado, nada de superusuario) y ordenar las funcionalidades según los talleres.
-- **Despliegue (RAA6):** la unidad tiene asociado RAA6, pero **ningún saber del programa trata despliegue, ambientes ni CI/CD**. Con IA es fácil generar *pipelines* que nadie entiende. Propuesta: agregar saberes de ambientes, integración continua y despliegue, aquí o en la Unidad 5.
+- **Despliegue (RAA6):** la unidad tiene asociado RAA6, pero **ningún saber del programa trata despliegue ni ambientes**. En este PBL el despliegue es manual, sin integración ni despliegue continuos. Propuesta: agregar saberes de ambientes, integración de ramas y despliegue manual con lista de chequeo, aquí o en la Unidad 5.
 - El Excel incluye Hibernate/ORM (semanas 12–13), que no aparece en el programa. Decidir si se agrega a los saberes.
 
 #### Unidad 4 — Interfaz de usuario
@@ -374,7 +375,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 | D7 | ¿El curso entrega una **constitución base** común que cada equipo extiende? | Sí (reglas transaccionales mínimas) / cada equipo la define | **Pendiente**: se revisará en reunión |
 | D8 | Si el cliente es real, ¿qué información se puede compartir con servicios de IA? | Definir con el cliente y el lineamiento institucional | **Decidida (14/12/2026)**: no se comparten datos reales; los datos son inventados. Los procesos sí se pueden usar |
 | D9 | ¿Se mantienen ruta crítica, presupuesto base, valor ganado y puntos de historia tal como están en el programa? ¿Con qué profundidad? (ver 3.7, Unidad 1) | Mantener con una sola aplicación corta sobre el proyecto y discutir su distorsión con IA / mantener con la profundidad actual / modificar los saberes | **Pendiente**: se define en la reunión con los profesores de gestión de proyectos |
-| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 | **Decidida (14/12/2026)**: mínimo 4, máximo 5, preferido 5. Con 29 estudiantes: 5 equipos de 5 y 1 de 4 |
+| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 | **Decidida (17/12/2026)**: equipos de 4. Con 29 estudiantes: 6 equipos de 4 y 1 de 5 |
 | D11 | ¿Qué mínimos de reparto fija el curso? (ver 3.6) | Especificaciones por integrante por sprint, PR revisados, rotación de roles | Pendiente |
 | D12 | ¿Qué parte del diseño intentan los estudiantes antes de usar la IA? (ver 3.7, Unidad 2) | Boceto propio en decisiones transaccionales y comparación / delegar todo y revisar / todo a mano primero | **Pendiente**: se revisará en reunión |
 | D13 | ¿Qué se vio exactamente en Sistemas intensivos en datos? (ver 1, Perfil de entrada) | Confirmar con su profesor para no repetir modelado ni gestión de RDBMS | Pendiente |
@@ -447,4 +448,4 @@ El programa ya exige una sesión presencial semanal por equipo, con todos los in
 
 **Rúbrica.** Está propuesta en el archivo `Rúbrica weekly.md`, que responde al pendiente "Revisar la rúbrica de weekly" del Excel. Tiene criterios grupales e individuales, una lista de señales de alerta, una propuesta de cómo se usa en la nota y la plantilla del informe semanal.
 
-**Logística.** Con un bloque de 2 h, 6 equipos dejan 20 minutos para cada uno. Con 29 estudiantes y equipos de 5 quedan justo 6 equipos (D10). Falta revisar los cruces de horario de los estudiantes (D14).
+**Logística.** Con equipos de 4 quedan 7 equipos (D10). En un bloque de 2 h eso deja unos 17 minutos por equipo, así que el weekly de 20 minutos no cabe en un solo bloque: hay que acortarlo o repartir los equipos en dos bloques. Falta revisar los cruces de horario de los estudiantes (D14).

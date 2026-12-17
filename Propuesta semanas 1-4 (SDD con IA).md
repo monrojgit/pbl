@@ -31,7 +31,7 @@ C = profesor del curso · T = profesor técnico. El nivel de IAG sigue la escala
 |---|---|---|---|---|---|
 | 1.1 | C | U1 | **Presentación del curso, del proyecto y de cómo se trabaja con IA** | PBL, cliente y proyecto. Valor, OKR y triple restricción (PMBOK 8). Panorama de SDD: sprints por fuera, una especificación por funcionalidad por dentro, y qué decide siempre una persona. Niveles de IAG del curso. Se lanza la encuesta CATME. | 1 |
 | 1.2 | T | U3 | Introducción a los sistemas transaccionales | *Sin cambios.* | — |
-| 1.3 | C | U1 | **Conformación de equipos y roles en un equipo con IA** | Tuckman y Belbin. Equipos según CATME. Roles: dueño de producto/especificación, facilitador, arquitecto y guardián de la constitución, responsable de calidad, integrador/DevOps. **Taller:** carta del equipo (acuerdos, reuniones, toma de decisiones). | 2 |
+| 1.3 | C | U1 | **Conformación de equipos y roles en un equipo con IA** | Tuckman y Belbin. Equipos según CATME. Roles: dueño de producto/especificación, facilitador, arquitecto y guardián de la constitución, responsable de calidad. La integración y el despliegue (manuales) son de todo el equipo. **Taller:** carta del equipo (acuerdos, reuniones, toma de decisiones). | 2 |
 | 1.4 | T | U3 | Conexión a bases de datos con JDBC | *Sin cambios.* | — |
 
 **Seguimiento (líder técnico):** puesta en marcha técnica. Accesos a la organización de GitHub, el agente de IA instalado y licencias verificadas.
