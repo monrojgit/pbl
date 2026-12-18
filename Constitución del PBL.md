@@ -24,7 +24,19 @@ El programa no depende de una herramienta ni de un método de trabajo con IA en 
 - **Los términos de gestión que son estándar sí pueden ir en el programa**, porque no dependen de la herramienta de IA. Por ejemplo: Definition of Ready / Done, backlog, sprint, *pull request* y EDT.
 - **El "acta de constitución del proyecto" del PMBOK es otra cosa.** Es el documento que autoriza el proyecto. Si el programa usa "constitución", debe quedar claro a cuál de las dos se refiere.
 
-## 2. Pruebas y despliegue manuales
+## 2. El programa dice qué se hace; las sesiones explican cómo
+
+*Acordado el 17/12/2026.*
+
+La metodología del programa se queda en un nivel general: trabajo en equipo con roles que rotan, responsabilidad individual sobre partes del producto, seguimiento semanal y sustentación del trabajo. Lo que sigue va en las guías y sesiones del curso:
+- qué roles hay y cómo se asignan y rotan;
+- la agenda y los tiempos del seguimiento semanal;
+- los mecanismos concretos, como las defensas cortas o la rúbrica del weekly;
+- los pasos del flujo de trabajo con IA.
+
+Así el curso puede ajustar esos detalles cada semestre sin cambiar el programa.
+
+## 3. Pruebas y despliegue manuales
 
 *Acordado el 16/12/2026.*
 
@@ -32,7 +44,7 @@ En este PBL no hay pruebas automatizadas ni despliegue continuo (CI/CD): las pru
 - Los criterios de aceptación se convierten en **casos de prueba manuales**.
 - **No hay rol de integrador.** La integración es responsabilidad de todo el equipo, a través de la Definition of Done.
 
-## 3. Cobertura de Saber Pro compartida con el PBL Web
+## 4. Cobertura de Saber Pro compartida con el PBL Web
 
 *Acordado el 16/12/2026.*
 
@@ -40,7 +52,7 @@ El curso no tiene que cubrir todos los temas de formulación, evaluación y gest
 - **Aquí:** EDT, cronograma, ruta crítica y las fases del proyecto.
 - **En el PBL Web:** viabilidad, costo de oportunidad, DOFA, estudio de mercado y evaluación financiera.
 
-## 4. Los cambios al programa son propuestas hasta que se decidan
+## 5. Los cambios al programa son propuestas hasta que se decidan
 
 *Acordado el 17/12/2026.*
 

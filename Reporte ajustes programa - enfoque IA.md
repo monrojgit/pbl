@@ -149,7 +149,7 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 - **Describir el ciclo SDD**: cómo se relacionan sprints, backlog y especificaciones por funcionalidad. También que **la trazabilidad entre requerimientos, decisiones y entregables**, que la metodología ya pide, la da el propio repositorio (HU ↔ especificación ↔ rama ↔ PR).
 - **Rol del líder técnico:** agregar la revisión de la constitución, de los planes técnicos (`plan.md`) y de una muestra de PR.
 - **Sesiones semanales de seguimiento:** agregar que se revisa el estado de las especificaciones y los PR, no solo los compromisos, y que incluyen dos defensas cortas (ver 3.7, Unidad 1, y Anexo C).
-- **Tamaño de los equipos:** **decidido el 17/12/2026 (D10):** equipos de 4 integrantes. Con 29 estudiantes quedan 7 equipos: 6 de 4 y 1 de 5. El programa debe cambiar "5 a 6" por "4" (ver 3.6).
+- **Tamaño de los equipos:** **decidido el 17/12/2026 (D10):** equipos de 5 integrantes. Con 29 estudiantes quedan 6 equipos: 5 de 5 y 1 de 4. El programa debe cambiar "5 a 6" por "5" (ver 3.6).
 - **Herramienta de gestión:** **decidido el 14/12/2026 (D3):** Jira (Pi2tools). Como spec-kit se integra con GitHub y no con Jira, la trazabilidad se mantiene con la clave de la historia de Jira en el nombre de la rama, los commits y el PR.
 
 ### 3.6 Organización de los equipos y reparto del trabajo
@@ -173,31 +173,31 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 
 | Lo decide el equipo | Lo fija el curso (mínimos) |
 |---|---|
-| Qué especificaciones toma cada uno | Cada integrante es dueño de al menos 1 especificación por sprint |
+| Cómo divide su épica en HU y especificaciones | Cada integrante tiene al menos una épica por sprint, según su tamaño. Si termina, en la weekly el equipo con el profesor aprueba una HU nueva: de su épica o, si no quedan, del backlog general |
 | Orden y prioridad (con el cliente) | Al menos una de ellas, en el semestre, con lógica transaccional real |
 | Quién revisa qué | Cada integrante revisa PR de otros, con un mínimo por sprint |
-| Roles de Belbin y de equipo | Los roles transversales (dueño de producto, facilitador, guardián de la constitución, calidad) rotan |
-| Cómo se coordinan | El reparto es visible en el tablero y se revisa en el seguimiento semanal |
+| Primera asignación de roles (según Belbin) | Los cuatro roles (facilitador, dueño del producto, arquitecto, asegurador de calidad) rotan durante los sprints |
+| Cómo se coordinan | El reparto es visible en la herramienta de seguimiento (épicas e HU) y se revisa en la weekly |
 
-**Roles del equipo (para equipos de 4 personas).** Se proponen dos capas.
+**Roles del equipo (para equipos de 5 personas).** Se proponen dos capas.
 
 *Capa 1: roles por funcionalidad (todos los integrantes).*
 
 | Rol | Qué hace |
 |---|---|
-| **Dueño de especificación** | Especifica la funcionalidad, revisa el plan del agente, dirige la implementación y la defiende. Mínimo 1 por integrante por sprint. |
+| **Dueño de épica** | Tiene al menos una épica por sprint, especifica sus HU, revisa el plan del agente, dirige la implementación y la defiende (acordado el 17/12/2026). |
 | **Revisor** | Revisa la especificación y el PR de otro integrante, lo aprueba y responde por él. |
 
-Esta capa evita que una persona construya todo con la IA y es la base del factor individual. Tener un rol transversal **no exime** de ser dueño de especificaciones.
+Esta capa evita que una persona construya todo con la IA y es la base del factor individual. Tener un rol transversal **no exime** de tener una épica.
 
-*Capa 2: roles transversales (uno por persona).*
+*Capa 2: roles transversales (acordados el 17/12/2026: cuatro roles; calidad la llevan dos personas, una en el equipo de 4).*
 
 | Rol | Responsabilidades | Evidencia | Momento de más carga |
 |---|---|---|---|
 | **Dueño de producto / enlace con el cliente** | Relación con el cliente, backlog, priorización (MoSCoW), aceptación de lo entregado | Backlog priorizado, actas con el cliente, aceptación en las reviews | Semanas 1–5 y cada review |
 | **Facilitador** (tipo Scrum Master) | Agenda y actas de reuniones, impedimentos, tablero, métricas (burndown, valor ganado), preparación del seguimiento semanal | Actas, tablero al día, métricas por sprint | Todo el semestre |
 | **Arquitecto / guardián de la constitución** | Constitución y arquitectura de referencia, esquema de BD compartido, reglas transaccionales, ADR, coherencia entre los `plan.md`; también la configuración del agente (archivo de contexto, *skills*) | `constitution.md`, ADR, revisión de los planes técnicos | Semanas 3–8 |
-| **Responsable de calidad** | Plan de pruebas, trazabilidad de criterios de aceptación a pruebas, análisis estático, indicadores de calidad | Plan de pruebas, reporte de calidad por sprint | Semanas 4–5 y del sprint 1 en adelante |
+| **Asegurador de calidad** (2 personas) | Plan de pruebas, trazabilidad de criterios de aceptación a pruebas, análisis estático, indicadores de calidad | Plan de pruebas, reporte de calidad por sprint | Semanas 4–5 y del sprint 1 en adelante |
 
 - **Sin rol de integrador (acordado el 16/12/2026).** En este PBL no hay pruebas automatizadas ni despliegue continuo: las pruebas y el despliegue se hacen de forma manual, y la integración es responsabilidad de todo el equipo. Para que "lo hace todo el equipo" no termine en "no lo hace nadie", se proponen dos reglas:
   - **La integración entra en la Definition of Done.** Una funcionalidad está terminada cuando está fusionada en `main`, sin romper lo anterior, y probada de forma manual en el ambiente. Las reglas de ramas quedan en la constitución y las vigila el arquitecto, que ya cuida el esquema compartido.
@@ -206,7 +206,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 *Asignación y rotación.*
 - **Primera asignación según Belbin.** Cada persona arranca en un rol que aprovecha sus fortalezas, como pide 5-PI1 ("considerando las debilidades y fortalezas de los integrantes").
-- **Rotación en cada cambio de sprint.** Hay 4 periodos (sprint 0, 1, 2 y 3) y 4 roles, así que cada persona puede pasar por todos. Quien entrega un rol deja una nota corta de traspaso.
+- **Los roles rotan durante los sprints (acordado el 17/12/2026).** Es lo único que queda en el programa. El momento de cada rotación (por ejemplo, si en el último sprint se rota en la semana 14) lo definen los profesores en la planeación. Quien entrega un rol deja una nota corta de traspaso.
 - **Excepción posible:** el enlace con el cliente puede durar dos periodos para no romper la relación con el cliente.
 
 *Roles fuera del equipo (referencia).*
@@ -220,7 +220,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 **Conexión con la evaluación.** Estos mínimos alimentan el factor individual de los sprints (3.3 c): autoría de especificaciones, revisiones de PR y defensa oral. Así, reparto y evaluación quedan conectados.
 
-**Tamaño de los equipos.** **Decidido el 17/12/2026 (D10):** equipos de 4 integrantes, uno por rol transversal. Con 29 estudiantes quedan 7 equipos: 6 de 4 y 1 de 5. Propuesta para el equipo de 5: dividir el rol de calidad en dos (plan y diseño de pruebas; ejecución manual y reporte), porque con pruebas manuales ese rol tiene trabajo de sobra.
+**Tamaño de los equipos.** **Decidido el 17/12/2026 (D10):** equipos de 5 integrantes. Con 29 estudiantes quedan 6 equipos: 5 de 5 y 1 de 4. Hay cuatro roles y el de calidad lo llevan dos personas (con pruebas manuales tiene trabajo de sobra); en el equipo de 4 hay un solo asegurador de calidad.
 
 **Ajuste al programa.** Incluir en la metodología un párrafo con el reparto por funcionalidad, las dos capas de roles (por funcionalidad y transversales, con rotación) y los mínimos del curso.
 
@@ -230,7 +230,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 | Saber actual | Con IA | Ajuste |
 |---|---|---|
-| Tuckman, Belbin, reuniones | No cambia | Mantener. Agregar los **roles de un equipo con IA** (dueño de especificación, revisor, dueño de producto, facilitador, guardián de la constitución, calidad). |
+| Tuckman, Belbin, reuniones | No cambia | Mantener. Agregar los **roles de un equipo con IA** (dueño de épica, revisor, dueño del producto, facilitador, arquitecto, asegurador de calidad). |
 | Enfoques prescriptivo, ágil e híbrido | Se amplía | Agregar **SDD como enfoque híbrido actual**: sprints por fuera, especificación → plan → tareas por dentro. |
 | Interesados, EDT, cronograma, **ruta crítica**, **presupuesto base** | Cambia su aplicación | **Mantener (están en el programa)**, aplicados a hitos y releases y no a tareas de código. El presupuesto puede incluir el costo de las herramientas de IA (licencias y consumo), un ángulo nuevo y realista. |
 | Valor ganado | Se distorsiona | Mantener el método. Discutir cómo cambia el valor planeado cuando las estimaciones de construcción son poco confiables. |
@@ -375,11 +375,11 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 | D7 | ¿El curso entrega una **constitución base** común que cada equipo extiende? | Sí (reglas transaccionales mínimas) / cada equipo la define | **Pendiente**: se revisará en reunión |
 | D8 | Si el cliente es real, ¿qué información se puede compartir con servicios de IA? | Definir con el cliente y el lineamiento institucional | **Decidida (14/12/2026)**: no se comparten datos reales; los datos son inventados. Los procesos sí se pueden usar |
 | D9 | ¿Se mantienen ruta crítica, presupuesto base, valor ganado y puntos de historia tal como están en el programa? ¿Con qué profundidad? (ver 3.7, Unidad 1) | Mantener con una sola aplicación corta sobre el proyecto y discutir su distorsión con IA / mantener con la profundidad actual / modificar los saberes | **Pendiente**: se define en la reunión con los profesores de gestión de proyectos |
-| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 | **Decidida (17/12/2026)**: equipos de 4. Con 29 estudiantes: 6 equipos de 4 y 1 de 5 |
-| D11 | ¿Qué mínimos de reparto fija el curso? (ver 3.6) | Especificaciones por integrante por sprint, PR revisados, rotación de roles | Pendiente |
+| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 | **Decidida (17/12/2026)**: equipos de 5. Con 29 estudiantes: 5 equipos de 5 y 1 de 4. Cuatro roles (calidad con dos personas) que rotan durante los sprints |
+| D11 | ¿Qué mínimos de reparto fija el curso? (ver 3.6) | Especificaciones por integrante por sprint, PR revisados, rotación de roles | **Decidida (17/12/2026)**: al menos una épica por estudiante por sprint; HU nuevas aprobadas en la weekly (de su épica o del backlog general); revisor distinto del autor |
 | D12 | ¿Qué parte del diseño intentan los estudiantes antes de usar la IA? (ver 3.7, Unidad 2) | Boceto propio en decisiones transaccionales y comparación / delegar todo y revisar / todo a mano primero | **Pendiente**: se revisará en reunión |
 | D13 | ¿Qué se vio exactamente en Sistemas intensivos en datos? (ver 1, Perfil de entrada) | Confirmar con su profesor para no repetir modelado ni gestión de RDBMS | Pendiente |
-| D14 | ¿Cuántos equipos habrá por grupo y cómo se organiza el bloque de seguimiento? (ver Anexo C) | Hasta 6 equipos en un bloque de 2 h (20 min cada uno) / dos bloques / agenda reducida | **Pendiente**: revisar los cruces de horario de los estudiantes |
+| D14 | ¿Cuántos equipos habrá por grupo y cómo se organiza el bloque de seguimiento? (ver Anexo C) | Hasta 6 equipos en un bloque de 2 h (20 min cada uno) / dos bloques / agenda reducida | **Decidida (17/12/2026)**: 6 equipos, 20 minutos por equipo. Pendiente: revisar los cruces de horario de los estudiantes |
 | D15 | ¿Cómo entran la rúbrica del weekly y sus registros en la nota? (ver `Rúbrica weekly.md`) | Criterios individuales al factor individual y grupales a la nota de proceso del sprint / solo como evidencia cualitativa | **Decidida (14/12/2026)**: como parte del factor multiplicador individual |
 | D16 | ¿Cuándo se entregan y evalúan el modelo conceptual y el esquema del núcleo? ¿Se ajusta la secuencia de los talleres de BD? (ver 3.7, Unidad 2) | Entregable del Sprint 0 + talleres de esquema aplicados al núcleo en semanas 5–6 / entregable del Sprint 1 | Pendiente |
 
@@ -448,4 +448,4 @@ El programa ya exige una sesión presencial semanal por equipo, con todos los in
 
 **Rúbrica.** Está propuesta en el archivo `Rúbrica weekly.md`, que responde al pendiente "Revisar la rúbrica de weekly" del Excel. Tiene criterios grupales e individuales, una lista de señales de alerta, una propuesta de cómo se usa en la nota y la plantilla del informe semanal.
 
-**Logística.** Con equipos de 4 quedan 7 equipos (D10). En un bloque de 2 h eso deja unos 17 minutos por equipo, así que el weekly de 20 minutos no cabe en un solo bloque: hay que acortarlo o repartir los equipos en dos bloques. Falta revisar los cruces de horario de los estudiantes (D14).
+**Logística.** Con equipos de 5 quedan 6 equipos (D10), con 20 minutos de seguimiento por equipo en un bloque de 2 h (decidido el 17/12/2026, D14). Falta revisar los cruces de horario de los estudiantes.
