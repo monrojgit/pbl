@@ -47,9 +47,9 @@ El plan muestra cómo el equipo va a **organizar, planear y controlar** el proye
 
 ## 2. El equipo
 
-Los roles transversales y la regla de rotación los define el curso: dueño de producto, facilitador, arquitecto y responsable de calidad, que rotan en cada sprint. El equipo decide **quién empieza en cada rol y en qué orden rota**, de modo que cada integrante pase por los cuatro.
+Los roles y la regla de rotación los define el curso: dueño del producto, facilitador, arquitecto y asegurador de calidad (dos personas; una en el equipo de 4). Los roles rotan durante los sprints. El equipo decide **quién empieza en cada rol y en qué orden rota**.
 
-**Integrantes y fortalezas.** Una fila por integrante (equipos de 4). Usen las fortalezas para decidir la primera asignación.
+**Integrantes y fortalezas.** Una fila por integrante (equipos de 5). Usen las fortalezas para decidir la primera asignación.
 
 | Integrante | Fortalezas (Belbin) | Aspecto por mejorar |
 |---|---|---|
@@ -67,7 +67,7 @@ Expliquen en dos o tres oraciones por qué cada integrante empieza en el rol que
 
 ## 3. Definition of Ready y Definition of Done
 
-El enfoque de trabajo, el calendario de sprints y los pasos de cada funcionalidad los define el curso. El equipo parte de la Definition of Ready y la Definition of Done mínimas del curso y **agrega los criterios propios** que necesite su proyecto.
+El enfoque de trabajo, el calendario de sprints y los pasos de cada especificación los define el curso. El equipo parte de la Definition of Ready y la Definition of Done mínimas del curso y **agrega los criterios propios** que necesite su proyecto. Los criterios se aplican a cada historia de usuario (HU).
 
 | Criterio | Ready o Done | Origen (curso o equipo) |
 |---|---|---|
@@ -76,18 +76,18 @@ El enfoque de trabajo, el calendario de sprints y los pasos de cada funcionalida
 
 ## 4. Planeación
 
-**Metas por sprint.** El calendario lo define el curso; el equipo define qué entrega en cada sprint.
+**Metas y épicas por sprint.** El calendario lo define el curso; el equipo define qué entrega en cada sprint. Cada integrante tiene al menos una épica por sprint. La épica es la unidad que se asigna; sus HU se planean y se siguen en la herramienta de seguimiento.
 
-| Sprint | Meta | Funcionalidades que se esperan |
+| Sprint | Meta | Épicas y responsable de cada una |
 |---|---|---|
 | Sprint 0 | | |
 | Sprint 1 | | |
 | Sprint 2 | | |
 | Sprint 3 | | |
 
-**Cronograma de hitos.** Enlace al cronograma. Se planea a nivel de **hitos y releases**, con las dependencias entre funcionalidades, no a nivel de tareas de código.
+**Cronograma de hitos.** Enlace al cronograma. Se planea a nivel de **hitos y releases**, con las dependencias entre épicas, no a nivel de tareas de código.
 
-**Ruta crítica.** Cuáles hitos o funcionalidades están en la ruta crítica y qué holgura tienen los demás. Expliquen qué pasa si se atrasa uno de la ruta.
+**Ruta crítica.** Cuáles hitos o épicas están en la ruta crítica y qué holgura tienen los demás. Expliquen qué pasa si se atrasa uno de la ruta.
 
 **Presupuesto base.** Por release:
 
@@ -107,7 +107,7 @@ Indiquen los supuestos, por ejemplo el valor de la hora o el plan de la herramie
 | Valor ganado | | | |
 | | | | |
 
-Una funcionalidad **cuenta como avance cuando está aceptada**, no cuando el agente generó el código.
+Una HU **cuenta como avance cuando está aceptada** y cumple la Definition of Done, no cuando el agente generó el código.
 
 **Riesgos.** Los cinco más importantes, al menos uno sobre el uso de la IA.
 
@@ -115,7 +115,7 @@ Una funcionalidad **cuenta como avance cuando está aceptada**, no cuando el age
 |---|---|---|---|---|
 | | | | | |
 
-**Seguimiento semanal.** Cómo se preparan para el weekly: quién publica el informe semanal y dónde, y cómo se registran los compromisos.
+**Seguimiento semanal.** Cómo se preparan para el weekly: quién publica el informe semanal y dónde, y cómo se registran los compromisos. En la herramienta de seguimiento se ven las épicas y las HU. En el weekly se revisa el avance de cada épica y, si alguien terminó, el equipo con el profesor aprueba una HU nueva: de su épica o, si no quedan, del backlog general.
 
 ## 6. Reuniones
 
@@ -131,7 +131,7 @@ Una funcionalidad **cuenta como avance cuando está aceptada**, no cuando el age
 
 ## 7. Control de cambios
 
-Se actualiza en cada cierre de sprint.
+Se actualiza en cada cierre de sprint. Incluye las HU nuevas aprobadas en el weekly y las que vuelven al backlog.
 
 | Fecha | Sprint | Qué cambió | Por qué |
 |---|---|---|---|
@@ -143,7 +143,8 @@ Se actualiza en cada cierre de sprint.
 
 - [ ] Los objetivos se pueden medir.
 - [ ] La EDT es de producto y llega solo hasta entregables.
-- [ ] La asignación de roles cubre los cuatro sprints y cada integrante pasa por los cuatro roles.
+- [ ] La asignación de roles cubre los cuatro sprints y sigue la rotación del curso.
+- [ ] Cada integrante tiene al menos una épica en cada sprint.
 - [ ] La Definition of Ready y la Definition of Done incluyen los mínimos del curso.
 - [ ] El cronograma muestra la ruta crítica.
 - [ ] El presupuesto incluye el costo de las herramientas de IA.

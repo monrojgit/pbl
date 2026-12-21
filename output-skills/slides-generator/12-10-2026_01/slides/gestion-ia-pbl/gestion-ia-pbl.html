@@ -111,7 +111,7 @@
     <text x="190" y="462" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700" ${F}>Etiqueta = lo que hace una persona</text>
   </svg>`;
 
-  // ── SVG: reparto vertical por funcionalidad ─────────────────────
+  // ── SVG: reparto vertical por épica ─────────────────────
   const layers = [['Interfaz', 40], ['Lógica transaccional', 92], ['Base de datos', 144]];
   const stripes = [C.blue, C.purple, C.green, C.orange];
   let vSVG = `<svg width="560px" height="200px" viewBox="0 0 560 200" fill="none" xmlns="http://www.w3.org/2000/svg">`;
@@ -119,7 +119,7 @@
   stripes.forEach((col, i) => {
     const x = 170 + i * 98;
     vSVG += `<rect x="${x}" y="30" width="70" height="166" rx="8" fill="${col}" opacity="0.88"/>
-      <text x="${x+35}" y="20" text-anchor="middle" fill="${col}" font-size="13" font-weight="700" ${F}>Func. ${i+1}</text>`;
+      <text x="${x+35}" y="20" text-anchor="middle" fill="${col}" font-size="13" font-weight="700" ${F}>Épica ${i+1}</text>`;
   });
   vSVG += `</svg>`;
 
@@ -146,7 +146,60 @@
       x += w;
     });
   });
-  eSVG += `<text x="66" y="122" fill="#5f6066" font-size="13" ${F}>Esfuerzo por funcionalidad. Esquema ilustrativo, no son datos medidos.</text></svg>`;
+  eSVG += `<text x="66" y="122" fill="#5f6066" font-size="13" ${F}>Esfuerzo por especificación. Esquema ilustrativo, no son datos medidos.</text></svg>`;
+
+
+  // ── SVG: épica, historia de usuario y especificación ────────────
+  function hbox(x, y, w, h, title, sub, col, dashed) {
+    const dash = dashed ? 'stroke-dasharray="6 5"' : '';
+    const fill = dashed ? '#FFFFFF' : col;
+    const tc = dashed ? '#5f6066' : '#FFFFFF';
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="${dashed ? '#9a9ba3' : col}" stroke-width="2" ${dash}/>
+      <text x="${x+w/2}" y="${y+h/2-3}" text-anchor="middle" fill="${tc}" font-size="15" font-weight="700" ${F}>${title}</text>
+      <text x="${x+w/2}" y="${y+h/2+16}" text-anchor="middle" fill="${tc}" font-size="13" ${F}>${sub}</text>`;
+  }
+  function link(x1, y1, x2, y2) { return `<path d="M${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}" stroke="#9a9ba3" stroke-width="2" fill="none"/>`; }
+  function level(y, name, verb, note, col) {
+    return `<rect x="0" y="${y}" width="236" height="64" rx="9" fill="#FFFFFF" stroke="${col}" stroke-width="2"/>
+      <rect x="0" y="${y}" width="8" height="64" rx="3" fill="${col}"/>
+      <text x="20" y="${y+22}" fill="${col}" font-size="17" font-weight="700" ${F}>${name}</text>
+      <text x="20" y="${y+40}" fill="${C.dark}" font-size="14" font-weight="700" ${F}>${verb}</text>
+      <text x="20" y="${y+56}" fill="#5f6066" font-size="12" ${F}>${note}</text>`;
+  }
+  const hx = [266, 450, 634, 818], hw = 170, hh = 58;
+  const r1 = 10, r2 = 112, r3 = 212;
+  const gSpec = '#2f9a5c';
+  let hSVG = `<svg width="1180px" height="350px" viewBox="0 0 1180 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="252" y="0" width="928" height="184" rx="12" fill="rgba(134,92,240,0.07)"/>
+    <rect x="252" y="196" width="928" height="154" rx="12" fill="rgba(76,185,121,0.09)"/>
+    <text x="1094" y="84" text-anchor="middle" fill="${C.purple}" font-size="14" font-weight="700" ${F}>Herramienta de</text>
+    <text x="1094" y="102" text-anchor="middle" fill="${C.purple}" font-size="14" font-weight="700" ${F}>seguimiento</text>
+    <text x="1094" y="246" text-anchor="middle" fill="${gSpec}" font-size="14" font-weight="700" ${F}>Repositorio</text>
+    ${level(r1-3, 'Épica', 'Para asignar', 'Al menos una por persona y sprint', C.blue)}
+    ${level(r2-3, 'Historia de usuario', 'Para planear y seguir', 'Se revisa en la weekly', C.purple)}
+    ${level(r3-3, 'Especificación', 'Para construir con el agente', 'Una HU o un grupo pequeño de HU', gSpec)}
+    ${hbox(334, r1, 586, hh, 'Épica: Reservas de productos', 'Estudiante A · Sprint 1', C.blue)}
+    ${hx.map(x => link(627, r1 + hh, x + hw/2, r2)).join('')}
+    ${hbox(hx[0], r2, hw, hh, 'Reservar un producto', 'transacción', C.purple)}
+    ${hbox(hx[1], r2, hw, hh, 'Cancelar una reserva', 'transacción', C.purple)}
+    ${hbox(hx[2], r2, hw, hh, 'Consultar reservas', 'sin regla propia', C.purple)}
+    ${hbox(hx[3], r2, hw, hh, 'Vencer reservas', 'si no alcanza', C.purple, true)}
+    ${link(hx[0]+hw/2, r2+hh, hx[0]+hw/2, r3)}
+    ${link(hx[1]+hw/2, r2+hh, (hx[1]+hx[2]+hw)/2, r3)}
+    ${link(hx[2]+hw/2, r2+hh, (hx[1]+hx[2]+hw)/2, r3)}
+    ${link(hx[3]+hw/2, r2+hh, hx[3]+hw/2, r3)}
+    ${hbox(hx[0], r3, hw, hh, 'Especificación 1', 'una transacción', gSpec)}
+    ${hbox(hx[1], r3, hx[2]+hw-hx[1], hh, 'Especificación 2', 'cancelar + consultar (la pequeña va con otra)', gSpec)}
+    ${hbox(hx[3], r3, hw, hh, 'Vuelve al backlog', 'o sigue si termina antes', gSpec, true)}
+    <text x="266" y="296" fill="${gSpec}" font-size="14" font-weight="700" ${F}>Cada especificación sigue:</text>`;
+  const chain = ['Plan y tareas del agente', 'PR revisado por otro', 'Pruebas manuales'];
+  chain.forEach((t, i) => {
+    const x = 266 + i * 250;
+    hSVG += `<rect x="${x}" y="306" width="214" height="34" rx="17" fill="#FFFFFF" stroke="${gSpec}" stroke-width="2"/>
+      <text x="${x+107}" y="328" text-anchor="middle" fill="${C.dark}" font-size="14" font-weight="700" ${F}>${t}</text>`;
+    if (i < chain.length - 1) hSVG += `<line x1="${x+218}" y1="323" x2="${x+244}" y2="323" stroke="${gSpec}" stroke-width="2.5"/><polyline points="${x+237},317 ${x+245},323 ${x+237},329" stroke="${gSpec}" stroke-width="2.5" fill="none"/>`;
+  });
+  hSVG += `</svg>`;
 
   const slides = [
 
@@ -192,7 +245,7 @@
       `<div class="stack" style="margin-top:-30px;">
         ${row(C.blue,   G.gear,    'Producir cuesta poco', 'HU, diagramas, código y pruebas los genera el agente en minutos.')}
         ${row(C.green,  G.balance, 'El valor se mueve', 'Entender el problema, decidir, priorizar y verificar.')}
-        ${row(C.purple, G.cycles,  'Modelo híbrido', 'Sprints por fuera; una especificación por funcionalidad por dentro.')}
+        ${row(C.purple, G.cycles,  'Modelo híbrido', 'Sprints por fuera; por dentro, una especificación por HU o grupo pequeño de HU.')}
         ${row(C.orange, G.alert,   'Riesgo principal', 'Un producto que funciona, pero que el estudiante no entiende ni defiende.')}
       </div>`,
       { type: 'graphic', html: flowSVG }
@@ -203,14 +256,14 @@
       'Del programa inicial a la propuesta',
       `<table class="roles-table cmp">
         <tr><th>N.º</th><th>Programa inicial</th><th>Propuesta</th><th>Cambio</th><th>Detalle</th></tr>
-        <tr><td><span class="pnum" style="background:${C.purple}">1</span></td><td>Equipo sin roles concretos</td><td>Dueño y revisor por funcionalidad, más roles transversales que rotan</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. <a class="go" href="#/4">5</a> y <a class="go" href="#/5">6</a></td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con dos defensas cortas al azar</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/6">Diap. 7</a></td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">3</span></td><td>EDT, ruta crítica, presupuesto y valor ganado</td><td>Una sola aplicación corta sobre el proyecto, a nivel de hitos y releases</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/7">Diap. 8</a></td></tr>
-        <tr><td><span class="pnum" style="background:${C.orange}">4</span></td><td>Puntos de historia, velocidad y burndown</td><td>Se enseñan y se discute cómo los distorsiona la IA; métricas de flujo</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/8">Diap. 9</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.purple}">1</span></td><td>Equipo sin roles concretos</td><td>Dueño de épica y revisor, más roles transversales que rotan</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>Diap. <a class="go" href="#/4">5</a>, <a class="go" href="#/5">6</a> y <a class="go" href="#/6">7</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">2</span></td><td>Seguimiento semanal con el profesor</td><td>Weekly de unos 20 min con dos defensas cortas al azar</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/7">Diap. 8</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">3</span></td><td>EDT, ruta crítica, presupuesto y valor ganado</td><td>Una sola aplicación corta sobre el proyecto, a nivel de hitos y releases</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/8">Diap. 9</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.orange}">4</span></td><td>Puntos de historia, velocidad y burndown</td><td>Se enseñan y se discute cómo los distorsiona la IA; métricas de flujo</td><td><span class="tag" style="background:${C.orange}">Se ajusta</span></td><td><a class="go" href="#/9">Diap. 10</a></td></tr>
         <tr><td><span class="pnum" style="background:${C.blue}">5</span></td><td>Enfoques prescriptivo, ágil e híbrido</td><td>Se agrega SDD como enfoque híbrido</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td><a class="go" href="#/2">Diap. 3</a></td></tr>
-        <tr><td><span class="pnum" style="background:${C.blue}">6</span></td><td>Épicas, HU y criterios de aceptación</td><td>Especificaciones verificables, con invariantes de negocio</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td><a class="go" href="#/9">Diap. 10</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.blue}">6</span></td><td>Épicas, HU y criterios de aceptación</td><td>Especificaciones verificables, con invariantes de negocio</td><td><span class="tag" style="background:${C.blue}">Se amplía</span></td><td><a class="go" href="#/10">Diap. 11</a></td></tr>
         <tr><td><span class="pnum" style="background:${C.purple}">7</span></td><td>No estaba</td><td>Constitución del proyecto, acuerdos de IA, Definition of Ready / Done</td><td><span class="tag" style="background:${C.purple}">Nuevo</span></td><td>—</td></tr>
-        <tr><td><span class="pnum" style="background:${C.green}">8</span></td><td>Tuckman, Belbin y reuniones</td><td>Se mantienen; las reuniones se practican con un facilitador que rota</td><td><span class="tag" style="background:${C.green}">Se mantiene</span></td><td><a class="go" href="#/10">Diap. 11</a></td></tr>
+        <tr><td><span class="pnum" style="background:${C.green}">8</span></td><td>Tuckman, Belbin y reuniones</td><td>Se mantienen; las reuniones se practican con un facilitador que rota</td><td><span class="tag" style="background:${C.green}">Se mantiene</span></td><td><a class="go" href="#/11">Diap. 12</a></td></tr>
       </table>
       <div class="chips">
         <div class="chip">${ic(C.green, G.lock, 30)}<span><b>No se quita ningún tema</b> del programa en gestión ni en equipo</span></div>
@@ -218,40 +271,52 @@
       </div>`
     ),
 
-    // 5 ─ Roles por funcionalidad
+    // 5 ─ Roles por épica
     icesi.slideTwoCols(
-      'Roles — capa 1: por funcionalidad',
+      'Roles — capa 1: por épica',
       `<div class="stack">
-        <div class="bcard"><h3>${ic(C.blue, G.doc, 30)} Dueño de especificación</h3>
-          <p>Especifica la funcionalidad, revisa el plan del agente, dirige la implementación y la defiende. <b>Mínimo 1 por integrante por sprint.</b></p></div>
+        <div class="bcard"><h3>${ic(C.blue, G.doc, 30)} Dueño de épica</h3>
+          <p>Especifica las HU de su épica, revisa el plan del agente, dirige la implementación y la defiende. <b>Al menos una épica por integrante por sprint.</b></p></div>
         <div class="bcard green"><h3>${ic(C.green, G.lens, 30)} Revisor</h3>
           <p>Revisa la especificación y el PR de <b>otro</b> integrante. Lo aprueba y responde por él.</p></div>
-        <p style="font-size:16px; line-height:22px; margin:2px 0 0 0;">Todos los integrantes tienen esta capa. Un rol transversal <b>no exime</b> de ser dueño.</p>
+        <p style="font-size:16px; line-height:22px; margin:2px 0 0 0;">Todos los integrantes tienen esta capa. Un rol transversal <b>no exime</b> de tener una épica.</p>
       </div>`,
       `<div class="bcard orange"><h3>${ic(C.orange, G.hero, 30)} El riesgo del héroe</h3>
-        <p>Con un agente, una persona puede construir casi todo. Por eso el reparto es <b>vertical por funcionalidad</b>, no por capas: así todos tocan el núcleo transaccional.</p></div>
+        <p>Con un agente, una persona puede construir casi todo. Por eso el reparto es <b>vertical por épica</b>, no por capas: así todos tocan el núcleo transaccional.</p></div>
        <div style="margin-top:14px;">${vSVG}</div>
-       <div class="caption">Cada integrante es dueño de funcionalidades completas, de la BD a la interfaz.</div>`
+       <div class="caption">Cada integrante es dueño de épicas completas, de la BD a la interfaz.</div>`
     ),
 
-    // 6 ─ Roles transversales
+
+    // 6 ─ Épica, historia de usuario y especificación
+    icesi.slideStandard(
+      'Épica, historia de usuario y especificación',
+      `<div style="margin-top:-14px;">${hSVG}</div>
+      <div class="chips" style="margin-top:6px;">
+        <div class="chip">${ic(C.orange, G.lock, 30)}<span><b>Una transacción de negocio</b> no se parte entre dos especificaciones</span></div>
+        <div class="chip">${ic(C.purple, G.puzzle, 30)}<span><b>Una HU pequeña</b> sin regla propia puede ir con otra</span></div>
+        <div class="chip">${ic(C.blue, G.doc, 30)}<span><b>"Funcionalidad"</b> es lo que describe una especificación, no otro nivel</span></div>
+      </div>`
+    ),
+
+    // 7 ─ Roles transversales
     icesi.slideStandard(
       'Roles — capa 2: transversales',
       `<table class="roles-table">
-        <tr><th>Rol (equipos de 4: uno por persona)</th><th>Responsabilidad</th><th>Evidencia</th></tr>
+        <tr><th>Rol (equipos de 5; calidad con dos personas)</th><th>Responsabilidad</th><th>Evidencia</th></tr>
         <tr><td>Dueño de producto / enlace con el cliente</td><td>Relación con el cliente, backlog, priorización (MoSCoW), aceptación</td><td>Backlog priorizado, actas con el cliente</td></tr>
         <tr><td>Facilitador</td><td>Reuniones e impedimentos, tablero, burndown y valor ganado</td><td>Actas, tablero al día, métricas</td></tr>
         <tr><td>Arquitecto / guardián de la constitución</td><td>Constitución, arquitectura de referencia, esquema de BD, configuración del agente</td><td><code>constitution.md</code>, ADR</td></tr>
-        <tr><td>Aseguramiento de la calidad</td><td>Plan de pruebas, trazabilidad de criterios a pruebas, análisis estático</td><td>Reporte de calidad por sprint</td></tr>
+        <tr><td>Aseguramiento de la calidad (2 personas)</td><td>Plan de pruebas, trazabilidad de criterios a pruebas, análisis estático</td><td>Reporte de calidad por sprint</td></tr>
       </table>
       <div class="chips">
         <div class="chip">${ic(C.blue, G.puzzle, 30)}<span><b>Sin integrador:</b> integrar es parte de la DoD y el despliegue manual de cada cierre rota</span></div>
         <div class="chip">${ic(C.purple, G.person, 30)}<span><b>Primera asignación</b> según Belbin (fortalezas)</span></div>
-        <div class="chip">${ic(C.green, G.rotate, 30)}<span><b>Rotación</b> en cada sprint: 4 periodos y 4 roles, cada persona pasa por todos</span></div>
+        <div class="chip">${ic(C.green, G.rotate, 30)}<span><b>Rotación:</b> los roles rotan durante los sprints</span></div>
       </div>`
     ),
 
-    // 7 ─ Seguimiento semanal
+    // 8 ─ Seguimiento semanal
     icesi.slideTwoCols(
       'Seguimiento',
       `<h3 style="margin:0 0 10px 0;">Tres ritmos</h3>
@@ -270,23 +335,23 @@
        </div>`
     ),
 
-    // 8 ─ Detalle de "Se ajusta": planeación y control
+    // 9 ─ Detalle de "Se ajusta": planeación y control
     icesi.slideStandard(
       'Se ajusta: planeación y control de costos',
       `<table class="roles-table adj">
         <tr><th>Tema del programa</th><th>Qué cambia con IA</th><th>Cómo se aplicaría en el proyecto</th></tr>
-        <tr><td>EDT</td><td>El agente descompone cada funcionalidad en tareas</td><td>EDT de producto: épicas y entregables, sin bajar a tareas de código</td></tr>
-        <tr><td>Cronograma y ruta crítica</td><td>Construir toma menos; pesan más el cliente, las decisiones, la revisión y la integración</td><td>Red de hitos y releases, con las dependencias entre funcionalidades</td></tr>
+        <tr><td>EDT</td><td>El agente descompone cada especificación en tareas</td><td>EDT de producto: épicas y entregables, sin bajar a tareas de código</td></tr>
+        <tr><td>Cronograma y ruta crítica</td><td>Construir toma menos; pesan más el cliente, las decisiones, la revisión y la integración</td><td>Red de hitos y releases, con las dependencias entre épicas</td></tr>
         <tr><td>Presupuesto base</td><td>Aparece un costo nuevo: licencias y consumo de IA</td><td>Horas del equipo más costo de las herramientas, por release</td></tr>
-        <tr><td>Valor ganado</td><td>El valor planeado es menos confiable, y código generado no es avance</td><td>El valor se gana cuando la funcionalidad está <b>revisada y aceptada</b></td></tr>
+        <tr><td>Valor ganado</td><td>El valor planeado es menos confiable, y código generado no es avance</td><td>El valor se gana cuando la HU está <b>revisada y aceptada</b></td></tr>
       </table>
       <div class="chips">
-        <div class="chip" style="flex:1.25;">${ic(C.orange, G.balance, 30)}<span><b>Ejemplo:</b> 4 funcionalidades de 25 h para hoy (VP = 100 h). El agente generó las 4, pero solo 2 están aceptadas: VG = 50 h y SPI = 0,5.</span></div>
+        <div class="chip" style="flex:1.25;">${ic(C.orange, G.balance, 30)}<span><b>Ejemplo:</b> 4 HU de 25 h para hoy (VP = 100 h). El agente generó las 4, pero solo 2 están aceptadas: VG = 50 h y SPI = 0,5.</span></div>
         <div class="chip">${ic(C.blue, G.puzzle, 30)}<span><b>Una sola aplicación corta:</b> los cuatro temas sobre el mismo proyecto, no un ejercicio por tema.</span></div>
       </div>`
     ),
 
-    // 9 ─ Detalle de "Se ajusta": estimación y seguimiento
+    // 10 ─ Detalle de "Se ajusta": estimación y seguimiento
     icesi.slideTwoCols(
       'Se ajusta: estimación y seguimiento ágil',
       `<h3 style="margin:0 0 8px 0;">Por qué se distorsionan</h3>
@@ -299,12 +364,12 @@
        <div class="stack">
         ${row(C.blue,   G.balance, 'Puntos de historia', 'Se estima por incertidumbre y esfuerzo de revisión, no por horas de programación.')}
         ${row(C.purple, G.cycles,  'Velocidad', 'Se calcula con lo aceptado. Sirve para planear el siguiente sprint, no para comparar equipos.')}
-        ${row(C.green,  G.flag,    'Burndown', 'Baja cuando una funcionalidad cumple la Definition of Done.')}
+        ${row(C.green,  G.flag,    'Burndown', 'Baja cuando una HU cumple la Definition of Done.')}
         ${row(C.orange, G.lens,    'Se suman métricas de flujo', 'Tiempo de especificación a merge y retrabajo.')}
        </div>`
     ),
 
-    // 10 ─ Propuesta 6: especificaciones
+    // 11 ─ Propuesta 6: especificaciones
     icesi.slideTwoCols(
       'De la historia de usuario a la especificación',
       `<h3 style="margin:0 0 8px 0;">Ejemplo: reservar un producto</h3>
@@ -323,7 +388,7 @@
        </div>`
     ),
 
-    // 11 ─ Propuesta 8: lo que se mantiene
+    // 12 ─ Propuesta 8: lo que se mantiene
     icesi.slideStandard(
       'Equipo y reuniones: se mantiene y se practica',
       `<table class="roles-table adj">
@@ -339,7 +404,7 @@
       </div>`
     ),
 
-    // 12 ─ Resumen
+    // 13 ─ Resumen
     icesi.slideCards('Resumen: qué se mantendría, ajustaría y agregaría', [
       { color:'green', icon: ic('rgba(255,255,255,0.25)', G.lock, 26), title:'Se mantendría',
         body:`<ul class="card-list" style="color:${C.green}">
@@ -362,11 +427,11 @@
           <li style="color:#393939">SDD como enfoque híbrido</li>
           <li style="color:#393939">Constitución del proyecto y acuerdos de IA</li>
           <li style="color:#393939">Roles de un equipo con IA</li>
-          <li style="color:#393939">Definition of Ready / Done de una especificación</li>
+          <li style="color:#393939">Definition of Ready / Done de cada HU</li>
           <li style="color:#393939">Invariantes de negocio en las especificaciones</li></ul>` }
     ]),
 
-    // 13 ─ Preguntas
+    // 14 ─ Preguntas
     icesi.slideSidebarLeftPurple(
       'Necesitamos sus aportes',
       `<div style="margin-top:-40px;">
@@ -387,11 +452,12 @@
   const props = {
     5:  [1, 'Roles del equipo', C.purple],
     6:  [1, 'Roles del equipo', C.purple],
-    7:  [2, 'Seguimiento semanal', C.orange],
-    8:  [3, 'Planeación y costos', C.orange],
-    9:  [4, 'Estimación y seguimiento ágil', C.orange],
-    10: [6, 'Especificaciones verificables', C.blue],
-    11: [8, 'Equipo y reuniones', C.green]
+    7:  [1, 'Roles del equipo', C.purple],
+    8:  [2, 'Seguimiento semanal', C.orange],
+    9:  [3, 'Planeación y costos', C.orange],
+    10: [4, 'Estimación y seguimiento ágil', C.orange],
+    11: [6, 'Especificaciones verificables', C.blue],
+    12: [8, 'Equipo y reuniones', C.green]
   };
   Object.entries(props).forEach(([n, [num, name, col]]) => {
     const badge = `<div class="prop-badge" style="border-color:${col}"><span class="pnum" style="background:${col}">${num}</span><span><b>Propuesta ${num}:</b> ${name}</span></div>`;
@@ -399,7 +465,7 @@
   });
 
   // ── Enlace de regreso a la tabla de propuestas (diapositiva 4) ──
-  [3, 5, 6, 7, 8, 9, 10, 11].forEach(n => {
+  [3, 5, 6, 7, 8, 9, 10, 11, 12].forEach(n => {
     slides[n - 1] = slides[n - 1].replace(/<section[^>]*>/, m => m + '<a class="back-link" href="#/3">&larr; Volver a las propuestas</a>');
   });
 
