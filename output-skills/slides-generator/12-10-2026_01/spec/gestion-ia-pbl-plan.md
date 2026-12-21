@@ -74,7 +74,7 @@
     - **Weekly** presencial, ~20 min por equipo, profesor del curso o líder técnico, alternando
     - Cierre de sprint con el cliente (semanas 6, 9, 12 y 16)
     - Informe previo: una página en el repositorio, 24 h antes
-  - Derecha, "Agenda del weekly": barra horizontal SVG de 20 min en 5 segmentos proporcionales: Compromisos 3 · **Defensas cortas 7** (resaltada) · Métricas 4 · Riesgos 3 · Próximos 3. Debajo, tres tarjetas: dos defensas cortas (dos integrantes al azar explican su trabajo, con el enfoque de quien conduce); el profesor del curso pregunta por gestión del proyecto, trabajo en equipo y funcionalidades del software (no la especificación técnica); el líder técnico pregunta por el producto, la especificación, los criterios de aceptación y el uso de la IA.
+  - Derecha, "Agenda del weekly": barra horizontal SVG de 20 min en 5 segmentos proporcionales: Compromisos 3 · **Defensas cortas 7** (resaltada) · Métricas 4 · Impedimentos 3 · Próximos 3. Debajo, tres tarjetas: dos defensas cortas (dos integrantes al azar explican su trabajo, con el enfoque de quien conduce); el profesor del curso pregunta por gestión del proyecto, trabajo en equipo y funcionalidades del software (no la especificación técnica); el líder técnico pregunta por el producto, la especificación, los criterios de aceptación y el uso de la IA.
 - **Visual Assets**: inline SVG de la barra de agenda; iconos inline SVG — chat (check-in), calendario (weekly), bandera (cierre).
 
 ### Slide 9: Se ajusta — planeación y control de costos

@@ -124,13 +124,13 @@
   vSVG += `</svg>`;
 
   // ── SVG: agenda del weekly (20 min) ─────────────────────────────
-  const agenda = [['Compromisos',3,C.blue],['Defensas cortas',7,C.orange],['Métricas',4,C.purple],['Riesgos',3,C.green],['Próximos',3,C.dark]];
+  const agenda = [['Compromisos',3,C.blue],['Defensas cortas',7,C.orange],['Métricas',4,C.purple],['Impedimentos',3,C.green],['Próximos',3,C.dark]];
   let ax = 14, aSVG = `<svg width="600px" height="120px" viewBox="0 0 608 120" fill="none" xmlns="http://www.w3.org/2000/svg">`;
   agenda.forEach(([l, m, col]) => {
     const w = m * 29;
     aSVG += `<rect x="${ax}" y="${l==='Defensas cortas'?4:14}" width="${w-4}" height="${l==='Defensas cortas'?62:52}" rx="8" fill="${col}"/>
       <text x="${ax+(w-4)/2}" y="47" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="700" ${F}>${m}'</text>
-      <text x="${ax+(w-4)/2}" y="92" text-anchor="middle" fill="${col}" font-size="14" font-weight="700" ${F}>${l}</text>`;
+      <text x="${ax+(w-4)/2}" y="92" text-anchor="middle" fill="${col}" font-size="13" font-weight="700" ${F}>${l}</text>`;
     ax += w;
   });
   aSVG += `<text x="304" y="116" text-anchor="middle" fill="#5f6066" font-size="13" ${F}>~20 minutos por equipo</text></svg>`;
