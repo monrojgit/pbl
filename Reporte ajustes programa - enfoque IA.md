@@ -233,7 +233,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 |---|---|---|
 | Tuckman, Belbin, reuniones | No cambia | Mantener. Agregar los **roles de un equipo con IA** (dueño de épica, revisor, dueño del producto, facilitador, arquitecto, asegurador de calidad). |
 | Enfoques prescriptivo, ágil e híbrido | Se amplía | Agregar **SDD como enfoque híbrido actual**: sprints por fuera, especificación → plan → tareas por dentro. |
-| Interesados, EDT, cronograma, **ruta crítica**, **presupuesto base** | Cambia su aplicación | **Mantener (están en el programa)**, aplicados a hitos y releases y no a tareas de código. El presupuesto puede incluir el costo de las herramientas de IA (licencias y consumo), un ángulo nuevo y realista. |
+| Interesados, EDT, cronograma, **ruta crítica**, **presupuesto base** | Cambia su aplicación | **Mantener interesados, EDT, cronograma y ruta crítica**, aplicados a hitos y releases y no a tareas de código. **El presupuesto base no se trabaja en este PBL** (decidido el 21/12/2026); hay que quitarlo del saber. |
 | Valor ganado | Se distorsiona | Mantener el método. Discutir cómo cambia el valor planeado cuando las estimaciones de construcción son poco confiables. |
 | Épicas, HU, criterios de aceptación | Gana peso | Mantener, sin reenseñar lo visto en los cursos previos de ingeniería de software. La épica pasa a ser la unidad de asignación (D17). Agregar **especificación verificable**: CA que se convierten en casos de prueba manuales, con **invariantes de negocio** declarados. Introducir SDD como continuación de lo visto en el Seminario de ingeniería de software, no desde cero. |
 | **Puntos de historia y velocidad**, burndown | Se distorsionan | **Mantener (están en el programa)** y discutir explícitamente por qué se inflan con IA. Complementar con estimación por incertidumbre y esfuerzo de revisión, y con métricas de flujo (tiempo de especificación a merge, retrabajo). |
@@ -241,7 +241,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 
 **Moderación y liderazgo de reuniones.** El programa incluye este saber y el PI 5-PI3 (reuniones efectivas). Se propone enseñarlo con una introducción corta y practicarlo todo el semestre: el **facilitador**, que rota durante los sprints, prepara la agenda, modera las reuniones del equipo, levanta el acta y hace seguimiento a los compromisos. El weekly y los cierres de sprint sirven para observarlo y retroalimentarlo.
 
-**Carga de la unidad.** Los ajustes agregan temas (SDD, constitución, acuerdos de IA, invariantes de negocio, roles) sin quitar ninguno, así que hay que definir de dónde sale el tiempo. Propuesta: mantener **ruta crítica, presupuesto base y valor ganado**, pero con **una sola aplicación corta e integrada sobre el proyecto**, a nivel de hitos y releases, en lugar de ejercicios separados por tema. El tiempo también se recupera al no reenseñar HU ni casos de uso, que ya vieron en cursos previos (decisión D9).
+**Carga de la unidad.** Los ajustes agregan temas (SDD, constitución, acuerdos de IA, invariantes de negocio, roles) sin quitar ninguno, así que hay que definir de dónde sale el tiempo. Propuesta: mantener **ruta crítica y valor ganado**, pero con **una sola aplicación corta e integrada sobre el proyecto**, a nivel de hitos y releases, en lugar de ejercicios separados por tema. El tiempo también se recupera al no reenseñar HU ni casos de uso, que ya vieron en cursos previos (decisión D9).
 
 **Seguimiento del proyecto (weekly).** La gestión que se enseña en esta unidad se practica en el seguimiento semanal. Con IA cambia qué se revisa: no basta con preguntar "qué hicieron", hay que comprobar con evidencia que entienden lo que entregan. La propuesta tiene tres ritmos (check-in asíncrono del equipo, weekly presencial de unos 20 minutos y cierre de sprint con el cliente), **dos defensas cortas** al azar en cada weekly, cuyo contenido depende de quién conduce, y una rúbrica (`Rúbrica weekly.md`) cuyo uso en la nota está pendiente (D4 y D15). El detalle está en el **Anexo C**.
 
@@ -375,7 +375,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 | D6 | ¿Cómo se cubren arquitectura y despliegue (manual)? | Nuevos saberes en U2 y U3–U5 / talleres del líder técnico / arquitectura de referencia + ADR coordinados con Ingesoft 3 | Pendiente |
 | D7 | ¿El curso entrega una **constitución base** común que cada equipo extiende? | Sí (reglas transaccionales mínimas) / cada equipo la define | **Pendiente**: se revisará en reunión |
 | D8 | Si el cliente es real, ¿qué información se puede compartir con servicios de IA? | Definir con el cliente y el lineamiento institucional | **Decidida (14/12/2026)**: no se comparten datos reales; los datos son inventados. Los procesos sí se pueden usar |
-| D9 | ¿Se mantienen ruta crítica, presupuesto base, valor ganado y puntos de historia tal como están en el programa? ¿Con qué profundidad? (ver 3.7, Unidad 1) | Mantener con una sola aplicación corta sobre el proyecto y discutir su distorsión con IA / mantener con la profundidad actual / modificar los saberes | **Pendiente**: se define en la reunión con los profesores de gestión de proyectos |
+| D9 | ¿Se mantienen ruta crítica, presupuesto base, valor ganado y puntos de historia tal como están en el programa? ¿Con qué profundidad? (ver 3.7, Unidad 1) | Mantener con una sola aplicación corta sobre el proyecto y discutir su distorsión con IA / mantener con la profundidad actual / modificar los saberes | **Parcial (21/12/2026)**: el presupuesto base (y la gestión de riesgos) no se trabaja en este PBL. Pendiente: profundidad de ruta crítica, valor ganado y puntos de historia |
 | D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 | **Decidida (17/12/2026)**: equipos de 5. Con 29 estudiantes: 5 equipos de 5 y 1 de 4. Cuatro roles (calidad con dos personas) que rotan durante los sprints |
 | D11 | ¿Qué mínimos de reparto fija el curso? (ver 3.6) | Especificaciones por integrante por sprint, PR revisados, rotación de roles | **Decidida (17/12/2026)**: al menos una épica por estudiante por sprint; HU nuevas aprobadas en la weekly (de su épica o del backlog general); revisor distinto del autor |
 | D12 | ¿Qué parte del diseño intentan los estudiantes antes de usar la IA? (ver 3.7, Unidad 2) | Boceto propio en decisiones transaccionales y comparación / delegar todo y revisar / todo a mano primero | **Pendiente**: se revisará en reunión |
@@ -420,7 +420,7 @@ El programa ya exige una sesión presencial semanal por equipo, con todos los in
 
 **El weekly**
 
-- **Antes:** el facilitador publica, 24 h antes, un **informe semanal de una página** en el repositorio: compromisos y su estado, enlaces a la evidencia, métricas, riesgos y próximos compromisos. El profesor lo lee y mira el repositorio antes de la reunión.
+- **Antes:** el facilitador publica, 24 h antes, un **informe semanal de una página** en el repositorio: compromisos y su estado, enlaces a la evidencia, métricas, impedimentos y próximos compromisos. El profesor lo lee y mira el repositorio antes de la reunión.
 - **Durante (~20 min):**
 
 | Min | Bloque | Qué se hace |
@@ -428,7 +428,7 @@ El programa ya exige una sesión presencial semanal por equipo, con todos los in
 | 3 | Compromisos | ¿Se cumplió lo acordado? Se revisan los enlaces, no las promesas. |
 | 7 | **Defensas cortas** | Dos de unos 3,5 minutos, cada una de un integrante elegido al azar. Con 3 o 4 weeklies por sprint, así alcanza para que cada integrante defienda al menos una vez. Lo que se defiende depende de quién conduce (*acordado el 15/12/2026*): con el **líder técnico**, una especificación o un PR de la semana elegido al azar (no necesariamente propio); con el **profesor del curso**, la épica del integrante vista por el usuario, sus compromisos y la evidencia de su rol transversal. Es el control más importante cuando el código lo genera un agente. |
 | 4 | Métricas y estado | Tablero (épicas e HU), burndown, PR abiertos hace muchos días, estado del último despliegue manual. |
-| 3 | Riesgos y decisiones | Impedimentos, decisiones de diseño (ADR), problemas con el agente. |
+| 3 | Impedimentos y decisiones | Impedimentos, decisiones de diseño (ADR), problemas con el agente. |
 | 3 | Próximos compromisos | Cada integrante nombra la HU de su épica y la especificación o el PR en que trabaja. Si alguien terminó su épica, el equipo con el profesor aprueba una HU nueva: de su épica o, si no quedan, del backlog general. |
 
 - **Después:** el profesor registra sus observaciones con la rúbrica. Cómo entran en la nota está pendiente (D4 y D15).

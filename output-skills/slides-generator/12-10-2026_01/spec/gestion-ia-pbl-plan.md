@@ -39,7 +39,7 @@
 
 ### Slide 4: Del programa inicial a la propuesta
 - **Layout Function**: `icesi.slideStandard(title, content)`
-- **Content**: tabla de 8 propuestas numeradas (N.º / Programa inicial / Propuesta / Cambio / Detalle). Las diapositivas 5 a 11 llevan arriba a la derecha una etiqueta con el número y el nombre de la propuesta que amplían: 1 Roles (5 y 6), 2 Seguimiento semanal (7), 3 Planeación y costos (8), 4 Estimación y seguimiento ágil (9), 6 Especificaciones (10), 8 Equipo y reuniones (11). La propuesta 7 (constitución, acuerdos de IA, DoR/DoD) no tiene diapositiva de detalle. Navegación: cada número de diapositiva en la columna Detalle es un enlace a esa diapositiva, y las diapositivas de detalle (3 y 5 a 11) llevan abajo a la derecha el botón "Volver a las propuestas", que regresa a la 4. Tabla con etiqueta de color: se mantiene, se amplía, se ajusta, nuevo. Reemplaza la antigua diapositiva "Unidad 1: qué se mantiene, ajusta y agrega". Dos notas al pie: no se quita ningún tema del programa; de la planeación detallada siguen OKR, MoSCoW y riesgos, y sale TSP.
+- **Content**: tabla de 8 propuestas numeradas (N.º / Programa inicial / Propuesta / Cambio / Detalle). Las diapositivas 5 a 11 llevan arriba a la derecha una etiqueta con el número y el nombre de la propuesta que amplían: 1 Roles (5 y 6), 2 Seguimiento semanal (7), 3 Planeación y control (8), 4 Estimación y seguimiento ágil (9), 6 Especificaciones (10), 8 Equipo y reuniones (11). La propuesta 7 (constitución, acuerdos de IA, DoR/DoD) no tiene diapositiva de detalle. Navegación: cada número de diapositiva en la columna Detalle es un enlace a esa diapositiva, y las diapositivas de detalle (3 y 5 a 11) llevan abajo a la derecha el botón "Volver a las propuestas", que regresa a la 4. Tabla con etiqueta de color: se mantiene, se amplía, se ajusta, nuevo. Reemplaza la antigua diapositiva "Unidad 1: qué se mantiene, ajusta y agrega". Dos notas al pie: del programa solo sale el presupuesto base; de la planeación detallada siguen OKR y MoSCoW, y salen TSP y riesgos.
 
 ### Slide 5: Roles — capa 1, por épica
 - **Layout Function**: `icesi.slideTwoCols(title, left, right)`
@@ -79,7 +79,7 @@
 
 ### Slide 9: Se ajusta — planeación y control de costos
 - **Layout Function**: `icesi.slideStandard(title, content)`
-- **Content**: detalle de la fila "Se ajusta" de la diapositiva 4. Tabla con EDT, cronograma y ruta crítica, presupuesto base y valor ganado: qué cambia con IA y cómo se aplicaría. Al pie, un ejemplo de valor ganado (VP 100 h, VG 50 h, SPI 0,5) y la propuesta de una sola aplicación corta.
+- **Content**: detalle de la fila "Se ajusta" de la diapositiva 4. Tabla con EDT, cronograma y ruta crítica, y valor ganado (sin presupuesto base): qué cambia con IA y cómo se aplicaría. Al pie, un ejemplo de valor ganado (VP 100 h, VG 50 h, SPI 0,5) y la propuesta de una sola aplicación corta.
 
 ### Slide 10: Se ajusta — estimación y seguimiento ágil
 - **Layout Function**: `icesi.slideTwoCols(title, left, right)`

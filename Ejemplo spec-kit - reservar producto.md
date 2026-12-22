@@ -187,7 +187,7 @@ Es un criterio de trabajo para discutir entre los profesores, no una regla de sp
 | Sesión | Qué aportan los ejemplos |
 |---|---|
 | 2.2 Modelo en V y verificación en SDD | Aceptación en `spec.md`, integración en `plan.md`, unitarias en `tasks.md` |
-| 3.3 Backlog: HU, priorización, roadmap y riesgos | La HU de partida y cómo se agrupan las HU en especificaciones (granularidad) |
+| 3.3 Backlog: HU, priorización y roadmap | La HU de partida y cómo se agrupan las HU en especificaciones (granularidad) |
 | 3.4 Criterios de aceptación como pruebas | Escenarios Given/When/Then y casos límite |
 | 4.1 Constitución | Pruebas primero, límites de transacción, aislamiento justificado |
 | 4.2 `/speckit.specify` y `/speckit.clarify` | La especificación y la marca `[NEEDS CLARIFICATION]` |

@@ -20,8 +20,8 @@ El plan muestra cómo el equipo va a **organizar, planear y controlar** el proye
 | 1. El proyecto | Problema, objetivos, interesados y alcance | Marco de gestión |
 | 2. El equipo | Asignación de los roles por sprint según las fortalezas | Conformación del equipo · 5-PI1 |
 | 3. Definition of Ready y Done | Criterios que el equipo agrega a los mínimos del curso | Modelo de ciclo de vida |
-| 4. Planeación | Metas por sprint, hitos, ruta crítica y presupuesto | Marco de gestión · 5-PI2 |
-| 5. Seguimiento y control | Métricas, riesgos y seguimiento semanal | 5-PI2 |
+| 4. Planeación | Metas por sprint, hitos y ruta crítica | Marco de gestión · 5-PI2 |
+| 5. Seguimiento y control | Métricas y seguimiento semanal | 5-PI2 |
 | 6. Reuniones | Tipos, agenda, moderación y actas | 5-PI3 |
 | 7. Control de cambios | Qué cambió en cada sprint y por qué | 5-PI2 |
 
@@ -89,14 +89,6 @@ El enfoque de trabajo, el calendario de sprints y los pasos de cada especificaci
 
 **Ruta crítica.** Cuáles hitos o épicas están en la ruta crítica y qué holgura tienen los demás. Expliquen qué pasa si se atrasa uno de la ruta.
 
-**Presupuesto base.** Por release:
-
-| Release | Horas del equipo | Costo de las horas | Herramientas (licencias y consumo de IA) | Total |
-|---|---|---|---|---|
-| | | | | |
-
-Indiquen los supuestos, por ejemplo el valor de la hora o el plan de la herramienta de IA.
-
 ## 5. Seguimiento y control
 
 **Métricas.** Qué miden, cada cuánto y quién las actualiza.
@@ -108,12 +100,6 @@ Indiquen los supuestos, por ejemplo el valor de la hora o el plan de la herramie
 | | | | |
 
 Una HU **cuenta como avance cuando está aceptada** y cumple la Definition of Done, no cuando el agente generó el código.
-
-**Riesgos.** Los cinco más importantes, al menos uno sobre el uso de la IA.
-
-| Riesgo | Probabilidad | Impacto | Respuesta | Responsable |
-|---|---|---|---|---|
-| | | | | |
 
 **Seguimiento semanal.** Cómo se preparan para el weekly: quién publica el informe semanal y dónde, y cómo se registran los compromisos. En la herramienta de seguimiento se ven las épicas y las HU. En el weekly se revisa el avance de cada épica y, si alguien terminó, el equipo con el profesor aprueba una HU nueva: de su épica o, si no quedan, del backlog general.
 
@@ -147,8 +133,6 @@ Se actualiza en cada cierre de sprint. Incluye las HU nuevas aprobadas en el wee
 - [ ] Cada integrante tiene al menos una épica en cada sprint.
 - [ ] La Definition of Ready y la Definition of Done incluyen los mínimos del curso.
 - [ ] El cronograma muestra la ruta crítica.
-- [ ] El presupuesto incluye el costo de las herramientas de IA.
-- [ ] Hay al menos un riesgo sobre el uso de la IA.
 - [ ] Cada reunión tiene un responsable de moderar y un lugar para el acta.
 - [ ] Los enlaces a los artefactos funcionan.
 - [ ] Todo el equipo leyó el plan y puede explicar cualquier sección.

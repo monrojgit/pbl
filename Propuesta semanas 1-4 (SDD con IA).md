@@ -55,7 +55,7 @@ C = profesor del curso · T = profesor técnico. El nivel de IAG sigue la escala
 |---|---|---|---|---|---|
 | 3.1 | C | U1 | **Procesos de negocio, alcance y transacciones de negocio** | Mapeo de procesos (BPMN ligero). En el proceso se identifican las **transacciones de negocio**: qué debe ser atómico, qué se puede compensar y qué es concurrente. EDT de producto = épicas. | 3 |
 | 3.2 | T | U3 | Implementación manual del patrón DAO | *Sin cambios.* | — |
-| 3.3 | C | U1 | **Backlog: HU, priorización, roadmap y riesgos** | El equipo escribe un borrador propio de HU. Luego la IA lo refina y el equipo justifica qué acepta y qué no. MoSCoW. Roadmap de alto nivel por sprint (hitos, sin ruta crítica de tareas de código). Riesgos, incluidos los de usar IA. | 3 |
+| 3.3 | C | U1 | **Backlog: HU, priorización y roadmap** | El equipo escribe un borrador propio de HU. Luego la IA lo refina y el equipo justifica qué acepta y qué no. MoSCoW. Roadmap de alto nivel por sprint (hitos, sin ruta crítica de tareas de código). | 3 |
 | 3.4 | C | U5 | **Criterios de aceptación como pruebas** | Diseño de pruebas de caja negra (partición de equivalencias, valores límite) aplicado a escribir criterios de aceptación verificables (*Given/When/Then*). **Ejercicio:** encontrar los casos que la IA omitió en un conjunto de CA generado. | 3 |
 
 **Seguimiento (profesor del curso):** revisión del backlog y elección de la **funcionalidad piloto**. Debe ser pequeña, tocar al menos dos entidades y tener una regla de atomicidad clara.
@@ -81,7 +81,7 @@ C = profesor del curso · T = profesor técnico. El nivel de IAG sigue la escala
 | Artefacto / entrega | Antes | Propuesta |
 |---|---|---|
 | Plan y escenarios de pruebas (5 %) | Semana 2 | **Semana 5.** Los escenarios salen de los CA de las HU. |
-| Plan de gestión del proyecto (5 %) | Semana 4 | Semana 4, con este contenido: equipo y roles, carta del equipo, proceso (cadencia, DoR/DoD), interesados y comunicaciones (una página), backlog priorizado y roadmap, riesgos, **constitución y acuerdos de IA**. |
+| Plan de gestión del proyecto (5 %) | Semana 4 | Semana 4, con este contenido: equipo y roles, carta del equipo, proceso (cadencia, DoR/DoD), interesados y comunicaciones (una página), backlog priorizado y roadmap, **constitución y acuerdos de IA**. |
 | Matriz de descomposición funcional | Semana 3 | **Se elimina.** Repite las épicas e HU. |
 | CU contextual | Semana 2 | Opcional. |
 | Mapeo de procesos de negocio | Semana 3 | Semanas 2–3, **con más peso**: ahí se identifican las transacciones de negocio. |
