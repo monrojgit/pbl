@@ -67,11 +67,11 @@ En este PBL no hay pruebas automatizadas ni despliegue continuo (CI/CD): las pru
 
 ## 5. Cobertura de Saber Pro compartida con el PBL Web
 
-*Acordado el 16/12/2026.*
+*Acordado el 16/12/2026. El 22/12/2026 se precisó que riesgos, costos y presupuesto van en el PBL Web.*
 
 El curso no tiene que cubrir todos los temas de formulación, evaluación y gestión de proyectos que pregunta Saber Pro. Se reparten con el PBL Web:
 - **Aquí:** EDT, cronograma, ruta crítica y las fases del proyecto.
-- **En el PBL Web:** viabilidad, costo de oportunidad, DOFA, estudio de mercado y evaluación financiera.
+- **En el PBL Web:** gestión de riesgos, costos y presupuesto, además de viabilidad, costo de oportunidad, DOFA, estudio de mercado y evaluación financiera.
 
 ## 6. Los cambios al programa son propuestas hasta que se decidan
 

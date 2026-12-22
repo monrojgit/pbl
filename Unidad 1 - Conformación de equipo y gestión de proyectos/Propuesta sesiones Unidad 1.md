@@ -12,7 +12,7 @@ PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 
 
 - **Horas.** La Unidad 1 tiene 18 sesiones de 2 h. Hay 9 en las semanas 1 a 4 y las demás en las semanas 6, 7, 8, 9, 12 y 16.
 - **Decisiones tomadas:**
-  - Equipos de 5 y cuatro roles (dos aseguradores de calidad) que rotan durante los sprints, sin integrador. Se rota también en la semana 14 (22/12/2026; no va en el programa).
+  - Equipos de 5, con uno de 4 como excepción, y cuatro roles (dos aseguradores de calidad; uno en el equipo de 4) que rotan durante los sprints, sin integrador. Se rota también en la semana 14 (22/12/2026; no va en el programa).
   - Primero el taller de conformación y luego los estudiantes eligen sus equipos (22/12/2026).
   - El equipo crea las épicas y las HU de forma manual y luego las refina con la IA. Quedan en Jira y en el repositorio (22/12/2026).
   - Uso responsable de la IA (22/12/2026): trabajo sin IA → revisión con IA → uso de la IA para completar → verificación o auditoría de lo generado.
@@ -21,7 +21,7 @@ PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 
   - Épica para asignar, HU para seguir y especificación para construir.
   - Sprints de 3 semanas, con reviews en las semanas 6, 9, 12 y 16.
   - Pruebas y despliegue manuales.
-- **No se trabajan en este PBL** (decidido el 21/12/2026): **presupuesto base** y **gestión de riesgos**.
+- **No se trabajan en este PBL: riesgos, costos y presupuesto.** Serán temas del PBL Web (decidido el 21/12/2026 y precisado el 22/12/2026).
 - **Saber Pro:** aquí se practican EDT, cronograma, ruta crítica y las fases del proyecto.
 - **Entregas de la unidad:** plan de gestión (semana 4, 5 %) y Product Backlog con épicas, HU y especificaciones (semana 6, 10 %).
 
@@ -30,7 +30,7 @@ PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 
 1. **1.3** agrega el desarrollo asistido por IA como enfoque.
 2. **2.3** agrega la carta del equipo con los acuerdos de IA.
 3. **4.1** agrega la Definition of Ready y la Definition of Done.
-4. **El valor ganado** se trabaja en las reviews de las semanas 9 y 12, **en horas y sin costos monetarios**.
+4. **El valor ganado** se trabaja en las reviews de las semanas 9 y 12, **en horas y sin costos**.
 
 ---
 
@@ -121,7 +121,7 @@ Los títulos vienen del planeador. Los contenidos son sugerencia, salvo las revi
 **8.2 —** En el planeador no tiene tema nuevo asignado.
 
 **9.4 — Review y retrospectiva del Sprint 1 · Valor ganado · Planeación del Sprint 2**
-- **Valor ganado en horas** 💡 *sugerencia*: valor planeado (VP), valor ganado (VG) y costo real en horas (CR); SPI y CPI. Una HU suma valor solo cuando está aceptada.
+- **Valor ganado en horas** 💡 *sugerencia*: valor planeado (VP) y valor ganado (VG), con la variación (SV) y el índice (SPI) del cronograma. Costo real, CV y CPI quedan para el PBL Web. Una HU suma valor solo cuando está aceptada.
 - Velocidad real frente a la estimada; con ella se planea el Sprint 2.
 
 **12.1 — Review y retrospectiva del Sprint 2 · Control · Planeación del Sprint 3**
@@ -175,9 +175,9 @@ Los títulos vienen del planeador. Los contenidos son sugerencia, salvo las revi
 
 ## 6. Lo que hay que ajustar en el programa
 
-Como el presupuesto no se trabaja, el programa queda prometiendo cosas que no se hacen:
+Riesgos, costos y presupuesto pasan al PBL Web. El texto del programa se ajusta a mano:
 - **Saber:** "…método de ruta crítica **y elaboración de presupuestos base**". Hay que quitar la última parte.
-- **Saber:** "Método de valor ganado para monitoreo y **control de costos**". Con valor ganado en horas, podría decir "para el monitoreo y control del avance del proyecto".
+- **Saber:** "Método de valor ganado para monitoreo y **control de costos**". Redacción propuesta: "Método de valor ganado para el monitoreo y control del avance del proyecto frente al cronograma." 💡 *sugerencia*
 - **Desempeño:** "…usar herramientas para la gestión de interesados, alcance, cronograma **y costos**". Hay que quitar "y costos".
 
 Por la decisión del 22/12/2026 sobre el ciclo de vida:
