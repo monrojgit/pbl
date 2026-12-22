@@ -1,7 +1,7 @@
 # Propuesta: sesiones de la Unidad 1, una por una
 
 PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 2027-1
-**Base:** los temas de las semanas 1 a 4 del planeador (versión del 21/12/2026), las decisiones de la reunión del 22/12/2026, la Unidad 1 del programa, la [Constitución del PBL](Constituci%C3%B3n%20del%20PBL.md) y las decisiones registradas en el reporte.
+**Base:** los temas de las semanas 1 a 4 del planeador (versión del 21/12/2026), las decisiones de la reunión del 22/12/2026, la Unidad 1 del programa, la [Constitución del PBL](../Constituci%C3%B3n%20del%20PBL.md) y las decisiones registradas en el reporte.
 **Estado:** propuesta para discutir.
 
 **Cómo leerla:** lo que no tiene marca viene del planeador (temas de las semanas 1 a 4 que pasaste el 21/12/2026) o de una decisión ya tomada. Lo marcado con 💡 *sugerencia* lo propuse yo y **no está aprobado**.

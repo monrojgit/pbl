@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documento — PBL Transaccional</title>
 <style>
-  @font-face { font-family: "Jakarta"; src: url("output-skills/slides-generator/12-10-2026_01/resources/fonts/PlusJakartaSans-Regular.ttf") format("truetype"); font-weight: 400; }
-  @font-face { font-family: "Jakarta"; src: url("output-skills/slides-generator/12-10-2026_01/resources/fonts/PlusJakartaSans-Bold.ttf") format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Jakarta"; src: url("output-skills/slides-generator/12-11-2026_01/resources/fonts/PlusJakartaSans-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Jakarta"; src: url("output-skills/slides-generator/12-11-2026_01/resources/fonts/PlusJakartaSans-Bold.ttf") format("truetype"); font-weight: 700; }
   :root { --blue:#5454E9; --purple:#865CF0; --green:#4CB979; --ink:#26262e; --muted:#5f6066; --line:#e2e2ec; --bg:#f6f6fb; }
   * { box-sizing: border-box; min-width: 0; }
   html { scroll-padding-top: 20px; }
@@ -54,11 +54,12 @@
 {
   const DOCS = {
     reporte:   { file: "Reporte ajustes programa - enfoque IA.md", title: "Reporte de ajustes al programa" },
-    rubrica:   { file: "Rúbrica weekly.md", title: "Rúbrica del weekly" },
+    rubrica:   { file: "Unidad 1 - Conformación de equipo y gestión de proyectos/Rúbrica weekly.md", title: "Rúbrica del weekly" },
     propuesta: { file: "Propuesta semanas 1-4 (SDD con IA).md", title: "Propuesta de las semanas 1–4" },
     ejemplo:   { file: "Ejemplo spec-kit - reservar producto.md", title: "Ejemplos con spec-kit" },
     constitucion: { file: "Constitución del PBL.md", title: "Constitución del PBL" },
-    plangestion: { file: "Plantilla plan de gestión del proyecto.md", title: "Plantilla del plan de gestión" }
+    plangestion: { file: "Unidad 1 - Conformación de equipo y gestión de proyectos/Plantilla plan de gestión del proyecto.md", title: "Plantilla del plan de gestión" },
+    unidad5: { file: "Unidad 5 - Aspectos de calidad en el SW/Reporte de ajustes Unidad 5.md", title: "Planeación Unidad 5" }
   };
   const key = new URLSearchParams(location.search).get("d") || "reporte";
   const doc = DOCS[key];
@@ -72,7 +73,7 @@
     art.innerHTML = '<p class="msg">Documento no encontrado. <a href="index.html">Volver al inicio</a>.</p>';
   } else {
     document.title = doc.title + " — PBL Transaccional";
-    const url = encodeURIComponent(doc.file);
+    const url = doc.file.split("/").map(encodeURIComponent).join("/");
     document.getElementById("raw").href = "https://github.com/monrojgit/pbl/blob/main/" + url;
     fetch(url + "?v=" + Date.now())
       .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
