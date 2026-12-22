@@ -1,7 +1,7 @@
 # Propuesta: sesiones de la Unidad 1, una por una
 
 PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 2027-1
-**Base:** los temas de las semanas 1 a 4 del planeador (versión del 21/12/2026), la Unidad 1 del programa, la [Constitución del PBL](Constituci%C3%B3n%20del%20PBL.md) y las decisiones registradas en el reporte.
+**Base:** los temas de las semanas 1 a 4 del planeador (versión del 21/12/2026), las decisiones de la reunión del 22/12/2026, la Unidad 1 del programa, la [Constitución del PBL](Constituci%C3%B3n%20del%20PBL.md) y las decisiones registradas en el reporte.
 **Estado:** propuesta para discutir.
 
 **Cómo leerla:** lo que no tiene marca viene del planeador (temas de las semanas 1 a 4 que pasaste el 21/12/2026) o de una decisión ya tomada. Lo marcado con 💡 *sugerencia* lo propuse yo y **no está aprobado**.
@@ -12,7 +12,11 @@ PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 
 
 - **Horas.** La Unidad 1 tiene 18 sesiones de 2 h. Hay 9 en las semanas 1 a 4 y las demás en las semanas 6, 7, 8, 9, 12 y 16.
 - **Decisiones tomadas:**
-  - Equipos de 5 y cuatro roles (dos aseguradores de calidad) que rotan durante los sprints, sin integrador.
+  - Equipos de 5 y cuatro roles (dos aseguradores de calidad) que rotan durante los sprints, sin integrador. Se rota también en la semana 14 (22/12/2026; no va en el programa).
+  - Primero el taller de conformación y luego los estudiantes eligen sus equipos (22/12/2026).
+  - El equipo crea las épicas y las HU de forma manual y luego las refina con la IA. Quedan en Jira y en el repositorio (22/12/2026).
+  - Uso responsable de la IA (22/12/2026): trabajo sin IA → revisión con IA → uso de la IA para completar → verificación o auditoría de lo generado.
+  - La semana 16 conserva sus 8 horas (22/12/2026).
   - Al menos una épica por estudiante por sprint.
   - Épica para asignar, HU para seguir y especificación para construir.
   - Sprints de 3 semanas, con reviews en las semanas 6, 9, 12 y 16.
@@ -23,8 +27,8 @@ PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 
 
 ## 2. Cambios frente al planeador (todos son sugerencias)
 
-1. **1.3** agrega el desarrollo asistido por IA como enfoque y un ejercicio para elegir un ciclo de vida sobre otro caso.
-2. **2.3** agrega los cuatro roles acordados y la carta del equipo con los acuerdos de IA.
+1. **1.3** agrega el desarrollo asistido por IA como enfoque.
+2. **2.3** agrega la carta del equipo con los acuerdos de IA.
 3. **4.1** agrega la Definition of Ready y la Definition of Done.
 4. **El valor ganado** se trabaja en las reviews de las semanas 9 y 12, **en horas y sin costos monetarios**.
 
@@ -44,14 +48,14 @@ PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 
 **1.3 — Enfoques de proyecto y reuniones** *(taller de identificación de enfoques y taller de reuniones)*
 - Enfoques predictivo, ágil e híbrido, y marcos metodológicos.
 - **El desarrollo asistido por agentes de IA y guiado por especificaciones como enfoque híbrido:** iteraciones por fuera, especificaciones por dentro. 💡 *sugerencia* (lo pide el saber del programa; la ubicación aquí es sugerencia)
-- **Ejercicio:** sobre un caso distinto al proyecto, elegir y justificar un modelo de ciclo de vida (cubre el desempeño del programa). 💡 *sugerencia*
 - Tipos de reuniones, preparación de la agenda, acta y seguimiento de acciones.
 
 ### Semana 2
 
 **2.3 — Conformación de equipos y roles** *(taller de definición de roles)*
 - Tuckman y Belbin. Identificación de roles y formación de equipos.
-- Conformar los equipos con CATME: los estudiantes responden una encuesta y la herramienta propone los equipos. 💡 *sugerencia* Ver la nota al final.
+- **Después del taller, los estudiantes se eligen entre ellos** para formar los equipos (decidido el 22/12/2026).
+- CATME. 💡 *sugerencia* Con la decisión anterior ya no serviría para armar los equipos; quedaría su uso para la coevaluación. Ver la nota al final.
 - **Los cuatro roles del curso:** facilitador, dueño del producto, arquitecto y asegurador de calidad (dos personas). Rotan durante los sprints. No hay integrador: integrar es parte de la DoD.
 - **Cada integrante tiene al menos una épica por sprint.**
 - **Taller de definición de roles.**
@@ -73,8 +77,13 @@ PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 
 - *Ojo:* son cinco temas en 2 h, y el plan de gestión de la semana 4 pide aplicarlos al proyecto. Conviene preparar ejercicios cortos de ruta crítica tipo Saber Pro como trabajo autónomo. 💡 *sugerencia*
 
 **3.4 — Backlog** *(taller de épicas y HU del proyecto)*
-- Crear **épicas, HU y criterios de aceptación** del proyecto.
-- Partir de la EDT de producto; el equipo escribe su borrador, la IA lo refina y el equipo justifica qué acepta. 💡 *sugerencia*
+- Crear **épicas, HU y criterios de aceptación** del proyecto, en este orden (decidido el 22/12/2026):
+  1. Leer e identificar el problema.
+  2. Crear las épicas y las HU de forma manual, sin IA.
+  3. Refinarlas con la IA, con sus criterios de aceptación.
+  4. Montarlas en Jira y dejarlas también en el repositorio, para que el agente las use.
+- Verificar lo que generó la IA: el equipo justifica qué acepta y qué no. 💡 *sugerencia* (aplica aquí el último paso de la secuencia de uso responsable)
+- Partir de la EDT de producto. 💡 *sugerencia*
 - Roadmap de épicas por sprint y asignación tentativa de épicas. 💡 *sugerencia*
 - *Por aclarar:* qué son los "indicadores" del título.
 
@@ -99,12 +108,17 @@ PBL – Arquitectura e Ingeniería de Software para Sistemas Transaccionales · 
 
 ### Semanas 6 a 16
 
-Los títulos vienen del planeador (versión del 4/12/2026). Los contenidos son sugerencia, salvo las reviews y planeaciones de sprint.
+Los títulos vienen del planeador. Los contenidos son sugerencia, salvo las reviews y planeaciones de sprint.
 
 **6.1 — Review y retrospectiva del Sprint 0 · Planeación del Sprint 1**
 - Review: plan de gestión y backlog.
 - Retrospectiva leída con Tuckman. 💡 *sugerencia*
 - Planeación: asignación de épicas, estimación de las HU del sprint y rotación de roles según lo defina el curso.
+
+**7.2 — Weekly** *(seguimiento)*
+- Reunión de seguimiento con cada equipo, como está en el planeador.
+
+**8.2 —** En el planeador no tiene tema nuevo asignado.
 
 **9.4 — Review y retrospectiva del Sprint 1 · Valor ganado · Planeación del Sprint 2**
 - **Valor ganado en horas** 💡 *sugerencia*: valor planeado (VP), valor ganado (VG) y costo real en horas (CR); SPI y CPI. Una HU suma valor solo cuando está aceptada.
@@ -121,7 +135,7 @@ Los títulos vienen del planeador (versión del 4/12/2026). Los contenidos son s
 **16.2 — Cierre del proyecto** 💡 *sugerencia*
 - Fase de cierre: lecciones aprendidas, plan frente a lo ejecutado (alcance y cronograma), retrospectiva final y coevaluación.
 
-**16.3 y 16.4 — Por decidir.** El planeador ya indica que 8 h en la semana 16 son demasiadas.
+**16.3 y 16.4** — Se conservan (22/12/2026): la semana 16 queda con 8 horas, también para poder hacer una súper entrega. Falta validar si se necesita tiempo para las actividades de evaluación de los SO.
 
 ---
 
@@ -134,7 +148,7 @@ Los títulos vienen del planeador (versión del 4/12/2026). Los contenidos son s
 | Técnicas de moderación y liderazgo en reuniones | 1.3, 2.4 |
 | Enfoques prescriptivo, ágil e híbrido, incluido el desarrollo con agentes | 1.3 |
 | Principios y reglas técnicas del proyecto | Líderes técnicos (fuera de estas sesiones) |
-| Acuerdos de uso responsable de la IA | 2.3 |
+| Acuerdos de uso responsable de la IA | 2.3 💡 *sugerencia* y 3.4 (secuencia del 22/12/2026) |
 | Matrices de interesados, EDT, cronograma, ruta crítica, ~~presupuesto base~~ | 3.3 (el presupuesto no se trabaja) |
 | Valor ganado | 9.4, 12.1 (en horas) |
 | Historias épicas, HU, criterios de aceptación y tareas | 3.4 |
@@ -147,7 +161,7 @@ Los títulos vienen del planeador (versión del 4/12/2026). Los contenidos son s
 |---|---|
 | Explicar Tuckman y Belbin | 2.3 |
 | Preparación y seguimiento de acciones de reuniones | 1.3, 2.4 |
-| Plantear un proyecto seleccionando un modelo de ciclo de vida | 1.3 |
+| Plantear un proyecto ~~seleccionando~~ usando un modelo de ciclo de vida | 1.3 y el proyecto |
 | Procesos de la gerencia; interesados, alcance, cronograma y costos | 1.1, 3.3 (sin costos) |
 | Monitorear con una técnica cuantitativa | 9.4, 12.1 |
 | Prácticas ágiles: estimación, planeación, especificación, seguimiento | 3.4, 4.1, 6.1 (la especificación, con los líderes técnicos) |
@@ -155,7 +169,9 @@ Los títulos vienen del planeador (versión del 4/12/2026). Los contenidos son s
 ## 5. Puntos abiertos
 
 - **Definition of Ready y Definition of Done:** la sugerencia es ponerlas en 4.1, junto con la estimación. Falta decidir.
-- **¿Qué pasa con 7.2 y 8.2?** En la versión del planeador del 4/12/2026 tenían gestión del tiempo y presentaciones efectivas, que ahora están en 4.2 y 4.4.
+- **Sesión 8.2:** falta asignarle tema.
+- **Uso responsable de la IA:** ya está la secuencia. Falta definir en qué talleres se aplica y si hay un taller propio.
+- **Semana 16:** falta validar qué necesitan las actividades de evaluación de los SO.
 
 ## 6. Lo que hay que ajustar en el programa
 
@@ -163,6 +179,9 @@ Como el presupuesto no se trabaja, el programa queda prometiendo cosas que no se
 - **Saber:** "…método de ruta crítica **y elaboración de presupuestos base**". Hay que quitar la última parte.
 - **Saber:** "Método de valor ganado para monitoreo y **control de costos**". Con valor ganado en horas, podría decir "para el monitoreo y control del avance del proyecto".
 - **Desempeño:** "…usar herramientas para la gestión de interesados, alcance, cronograma **y costos**". Hay que quitar "y costos".
+
+Por la decisión del 22/12/2026 sobre el ciclo de vida:
+- **Desempeño:** "plantear un proyecto… **seleccionando** un modelo de ciclo de vida" pasa a "**usando** un modelo de ciclo de vida".
 
 ---
 
@@ -172,4 +191,4 @@ CATME (*Comprehensive Assessment of Team Member Effectiveness*) es una herramien
 - **Formar equipos** (*Team-Maker*): los estudiantes responden una encuesta (horarios, habilidades, experiencia) y la herramienta arma equipos según los criterios que fija el profesor.
 - **Coevaluación** (*Peer Evaluation*): cada estudiante califica su aporte y el de sus compañeros en cinco dimensiones (contribuir al trabajo, interactuar con el equipo, mantener el rumbo, esperar calidad y tener los conocimientos necesarios).
 
-**No está aprobada.** El programa pide coevaluación, pero no nombra una herramienta. Hay que decidir si se usa CATME, otra herramienta o un formulario propio, y si los equipos los arma el profesor, una herramienta o los estudiantes. Puede requerir una suscripción institucional; habría que verificar si Icesi la tiene.
+**No está aprobada.** El programa pide coevaluación, pero no nombra una herramienta. Los equipos los eligen los estudiantes (decidido el 22/12/2026), así que solo queda decidir si para la coevaluación se usa CATME, otra herramienta o un formulario propio. Puede requerir una suscripción institucional; habría que verificar si Icesi la tiene.

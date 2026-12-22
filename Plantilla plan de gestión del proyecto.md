@@ -7,7 +7,7 @@
 **Uso de IA:** nivel 2, planificación con IA. Pueden usarla para generar ideas y revisar el borrador, pero el documento final lo escribe el equipo, porque las decisiones de gestión son suyas.
 **Lo que no va aquí:** las herramientas (gestión del trabajo, repositorio, ambientes, agente de IA) y la trazabilidad entre la historia y el PR se documentan en el entregable de configuración del ambiente.
 
-> **Para el profesor.** Las herramientas se evalúan en el entregable de configuración del ambiente, y el enfoque, el calendario y los roles los define el curso (decidido el 17/12/2026). Quedan dos puntos por decidir. (1) El reporte propone subir este entregable al nivel 3 de IA. (2) Un desempeño de la Unidad 1 dice "plantear un proyecto… seleccionando un modelo de ciclo de vida", pero el equipo no elige el de su proyecto. Se puede cubrir con un ejercicio en clase sobre otro caso. El RAA1 no tiene este problema, porque pide configurar la estructura de gestión "considerando" el modelo de ciclo de vida, no elegirlo.
+> **Para el profesor.** Las herramientas se evalúan en el entregable de configuración del ambiente, y el enfoque, el calendario y los roles los define el curso (decidido el 17/12/2026). Queda un punto por decidir: el reporte propone subir este entregable al nivel 3 de IA. Sobre el modelo de ciclo de vida, el 22/12/2026 se decidió que el desempeño diga "usando" en lugar de "seleccionando": el equipo usa el que define el curso, no lo elige.
 
 ---
 
@@ -76,7 +76,7 @@ El enfoque de trabajo, el calendario de sprints y los pasos de cada especificaci
 
 ## 4. Planeación
 
-**Metas y épicas por sprint.** El calendario lo define el curso; el equipo define qué entrega en cada sprint. Cada integrante tiene al menos una épica por sprint. La épica es la unidad que se asigna; sus HU se planean y se siguen en la herramienta de seguimiento.
+**Metas y épicas por sprint.** El calendario lo define el curso; el equipo define qué entrega en cada sprint. Cada integrante tiene al menos una épica por sprint. La épica es la unidad que se asigna; sus HU se planean y se siguen en la herramienta de seguimiento. Las épicas y las HU están también en el repositorio, para que el agente las use.
 
 | Sprint | Meta | Épicas y responsable de cada una |
 |---|---|---|

@@ -132,6 +132,7 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 | Tema | Qué definir |
 |---|---|
 | Herramientas | **Decidido el 14/12/2026 (D1):** cada estudiante usa el agente que pueda pagar; el curso no garantiza acceso equitativo. Opciones gratuitas: Gemini CLI y OpenCode. Conviene que todo lo que se pida se pueda hacer con una opción gratuita. |
+| Secuencia de trabajo | **Decidido el 22/12/2026 (D22):** trabajo sin IA → revisión con IA → uso de la IA para completar → verificación o auditoría de lo generado. Falta definir en qué talleres se aplica. |
 | Registro | El registro de uso es el **repositorio**: especificaciones, planes, constitución, descripciones de PR y un archivo de prompts por especificación. Así se evita un documento paralelo. |
 | Qué no se delega | Decisiones de alcance y prioridad, aceptación de criterios, aprobación de PR, justificación de diseño y comunicación con el cliente. |
 | Verificación | Todo código generado debe pasar pruebas y revisión humana antes de integrarse. Quien aprueba un PR responde por él. |
@@ -151,7 +152,7 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 - **Sesiones semanales de seguimiento:** agregar, en nivel general, que cada integrante explica y sustenta su trabajo. La agenda, las defensas cortas y los tiempos van en las guías (principio 2; ver Anexo C).
 - **Tamaño de los equipos:** **decidido el 17/12/2026 (D10):** equipos de 5 integrantes. Con 29 estudiantes quedan 6 equipos: 5 de 5 y 1 de 4. El programa debe cambiar "5 a 6" por "5" (ver 3.6).
 - **Sprints:** **decidido el 17/12/2026:** sprints de 3 semanas con planeación y review, según el planeador (reviews en las semanas 6, 9, 12 y 16). Las fechas no van en el programa.
-- **Herramienta de gestión:** **decidido el 14/12/2026 (D3):** Jira (Pi2tools). No se nombra en el programa: allí se dice "herramienta de seguimiento". Como spec-kit se integra con GitHub y no con Jira, la trazabilidad se mantiene con la clave de la historia de Jira en el nombre de la rama, los commits y el PR.
+- **Herramienta de gestión:** **decidido el 14/12/2026 (D3):** Jira (Pi2tools). No se nombra en el programa: allí se dice "herramienta de seguimiento". Las épicas y las HU están en Jira y también en el repositorio, y los cambios que surgen en el desarrollo se llevan a Jira por MCP (**decidido el 22/12/2026, D19**). La clave de la historia de Jira va en el nombre de la rama, los commits y el PR.
 
 ### 3.6 Organización de los equipos y reparto del trabajo
 
@@ -181,6 +182,12 @@ El calendario cumple los cortes institucionales (30 % a la semana 8 y 60 % a la 
 | Primera asignación de roles (según Belbin) | Los cuatro roles (facilitador, dueño del producto, arquitecto, asegurador de calidad) rotan durante los sprints |
 | Cómo se coordinan | El reparto es visible en la herramienta de seguimiento (épicas e HU) y se revisa en la weekly |
 
+**Cómo se crean las épicas y las HU (decidido el 22/12/2026, D19).**
+1. Los estudiantes leen, identifican el problema y crean las épicas y las HU de forma manual.
+2. Las refinan con la IA, junto con los criterios de aceptación.
+3. Las montan en Jira, para el seguimiento. También quedan en el repositorio, porque el agente las necesita.
+4. Empieza el desarrollo con la especificación (hoy, en spec-kit). Los cambios que surjan se llevan a Jira por MCP.
+
 **Roles del equipo (para equipos de 5 personas).** Se proponen dos capas.
 
 *Capa 1: roles por épica (todos los integrantes).*
@@ -206,9 +213,11 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
   - **El despliegue de cada cierre de sprint lo hace un integrante distinto**, con una lista de chequeo en el repositorio. Es una tarea por sprint, no un rol, y asegura que todos practiquen el despliegue (RAA6).
 - **Sin "responsable de IA" aparte.** Todos usan el agente. Si se le asigna a una sola persona, se recrea el problema del héroe. La configuración del agente queda con el arquitecto, porque la constitución es, en la práctica, el contexto del agente.
 
+*Conformación de los equipos (decidido el 22/12/2026, D18).* Primero se da el taller de conformación de equipos y luego los estudiantes se eligen entre ellos.
+
 *Asignación y rotación.*
 - **Primera asignación según Belbin.** Cada persona arranca en un rol que aprovecha sus fortalezas, como pide 5-PI1 ("considerando las debilidades y fortalezas de los integrantes").
-- **Los roles rotan durante los sprints (acordado el 17/12/2026).** Es lo único que queda en el programa. El momento de cada rotación (por ejemplo, si en el último sprint se rota en la semana 14) lo definen los profesores en la planeación. Quien entrega un rol deja una nota corta de traspaso.
+- **Los roles rotan durante los sprints (acordado el 17/12/2026).** Es lo único que queda en el programa. El momento de cada rotación lo definen los profesores en la planeación; el 22/12/2026 se aprobó rotar en la semana 14. Quien entrega un rol deja una nota corta de traspaso.
 
 *Roles fuera del equipo (referencia).*
 
@@ -233,6 +242,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 |---|---|---|
 | Tuckman, Belbin, reuniones | No cambia | Mantener. Agregar los **roles de un equipo con IA** (dueño de épica, revisor, dueño del producto, facilitador, arquitecto, asegurador de calidad). |
 | Enfoques prescriptivo, ágil e híbrido | Se amplía | Agregar **SDD como enfoque híbrido actual**: sprints por fuera, especificación → plan → tareas por dentro. |
+| Modelo de ciclo de vida (desempeño) | No cambia | **Decidido el 22/12/2026 (D21):** cambiar "seleccionando" por "usando un modelo de ciclo de vida". No se agrega como tema. |
 | Interesados, EDT, cronograma, **ruta crítica**, **presupuesto base** | Cambia su aplicación | **Mantener interesados, EDT, cronograma y ruta crítica**, aplicados a hitos y releases y no a tareas de código. **El presupuesto base no se trabaja en este PBL** (decidido el 21/12/2026); hay que quitarlo del saber. |
 | Valor ganado | Se distorsiona | Mantener el método. Discutir cómo cambia el valor planeado cuando las estimaciones de construcción son poco confiables. |
 | Épicas, HU, criterios de aceptación | Gana peso | Mantener, sin reenseñar lo visto en los cursos previos de ingeniería de software. La épica pasa a ser la unidad de asignación (D17). Agregar **especificación verificable**: CA que se convierten en casos de prueba manuales, con **invariantes de negocio** declarados. Introducir SDD como continuación de lo visto en el Seminario de ingeniería de software, no desde cero. |
@@ -376,7 +386,7 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 | D7 | ¿El curso entrega una **constitución base** común que cada equipo extiende? | Sí (reglas transaccionales mínimas) / cada equipo la define | **Pendiente**: se revisará en reunión |
 | D8 | Si el cliente es real, ¿qué información se puede compartir con servicios de IA? | Definir con el cliente y el lineamiento institucional | **Decidida (14/12/2026)**: no se comparten datos reales; los datos son inventados. Los procesos sí se pueden usar |
 | D9 | ¿Se mantienen ruta crítica, presupuesto base, valor ganado y puntos de historia tal como están en el programa? ¿Con qué profundidad? (ver 3.7, Unidad 1) | Mantener con una sola aplicación corta sobre el proyecto y discutir su distorsión con IA / mantener con la profundidad actual / modificar los saberes | **Parcial (21/12/2026)**: el presupuesto base (y la gestión de riesgos) no se trabaja en este PBL. Pendiente: profundidad de ruta crítica, valor ganado y puntos de historia |
-| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 | **Decidida (17/12/2026)**: equipos de 5. Con 29 estudiantes: 5 equipos de 5 y 1 de 4. Cuatro roles (calidad con dos personas) que rotan durante los sprints |
+| D10 | ¿El tamaño de los equipos (5–6) sigue siendo adecuado? (ver 3.6) | Mantener y ampliar el alcance del proyecto / reducir a 4–5 | **Decidida (17/12/2026)**: equipos de 5. Con 29 estudiantes: 5 equipos de 5 y 1 de 4. Cuatro roles (calidad con dos personas) que rotan durante los sprints. Confirmada el 22/12/2026, con rotación en la semana 14 (en la planeación, no en el programa) |
 | D11 | ¿Qué mínimos de reparto fija el curso? (ver 3.6) | Especificaciones por integrante por sprint, PR revisados, rotación de roles | **Decidida (17/12/2026)**: al menos una épica por estudiante por sprint; HU nuevas aprobadas en la weekly (de su épica o del backlog general); revisor distinto del autor |
 | D12 | ¿Qué parte del diseño intentan los estudiantes antes de usar la IA? (ver 3.7, Unidad 2) | Boceto propio en decisiones transaccionales y comparación / delegar todo y revisar / todo a mano primero | **Pendiente**: se revisará en reunión |
 | D13 | ¿Qué se vio exactamente en Sistemas intensivos en datos? (ver 1, Perfil de entrada) | Confirmar con su profesor para no repetir modelado ni gestión de RDBMS | Pendiente |
@@ -384,6 +394,11 @@ Esta capa evita que una persona construya todo con la IA y es la base del factor
 | D15 | ¿Cómo entran la rúbrica del weekly y sus registros en la nota? (ver `Rúbrica weekly.md`) | Criterios individuales al factor individual y grupales a la nota de proceso del sprint / solo como evidencia cualitativa | **Pendiente**: el 14/12/2026 se había acordado que entrara al factor multiplicador individual; el 18/12/2026 volvió a quedar abierta |
 | D16 | ¿Cuándo se entregan y evalúan el modelo conceptual y el esquema del núcleo? ¿Se ajusta la secuencia de los talleres de BD? (ver 3.7, Unidad 2) | Entregable del Sprint 0 + talleres de esquema aplicados al núcleo en semanas 5–6 / entregable del Sprint 1 | Pendiente |
 | D17 | ¿Cómo se relacionan la épica, la HU y la especificación? (ver 3.6 y la Constitución del PBL) | Una especificación por HU o grupo pequeño de HU / una especificación por épica | **Decidida (18/12/2026)**: épica para asignar, HU para planear y seguir, especificación por HU o grupo pequeño de HU |
+| D18 | ¿Quién conforma los equipos? (ver 3.6) | Los profesores / los estudiantes | **Decidida (22/12/2026)**: primero el taller de conformación de equipos y luego los estudiantes se eligen entre ellos |
+| D19 | ¿Quién crea las épicas y las HU, y dónde quedan? (ver 3.6) | El equipo o la IA; en Jira o en el repositorio | **Decidida (22/12/2026)**: el equipo las crea de forma manual y luego las refina con la IA. Quedan en Jira (seguimiento) y en el repositorio (el agente las necesita). Los cambios que surgen en el desarrollo se llevan a Jira (MCP) |
+| D20 | ¿La semana 16 se queda con 8 horas? (ver 3.7, Unidad 1) | Dejar 8 horas / reducir a 4 | **Decidida (22/12/2026)**: se dejan las 8 horas, también para poder hacer una súper entrega. Falta validar si se necesita tiempo para las actividades de evaluación de los SO |
+| D21 | ¿El ciclo de vida se quita del programa o se incluye como tema? (ver 3.7, Unidad 1) | Quitarlo / incluirlo como tema | **Decidida (22/12/2026)**: el desempeño dirá "usando un modelo de ciclo de vida" en lugar de "seleccionando…". No se agrega como tema |
+| D22 | ¿Cómo se incluye el uso responsable de la IA? (ver 3.4) | Un solo taller / varios talleres / consignas en talleres técnicos | **Parcial (22/12/2026)**: secuencia trabajo sin IA → revisión con IA → uso de la IA para completar → verificación o auditoría de lo generado. Falta definir en qué talleres se aplica y si hay un taller propio |
 
 ---
 

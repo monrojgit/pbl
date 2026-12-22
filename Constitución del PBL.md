@@ -38,14 +38,14 @@ Así el curso puede ajustar esos detalles cada semestre sin cambiar el programa.
 
 ## 3. Épica, historia de usuario y especificación
 
-*Acordado el 18/12/2026.*
+*Acordado el 18/12/2026. El 22/12/2026 se acordó que las épicas y las HU estén también en el repositorio.*
 
 El trabajo se organiza en tres niveles, cada uno con un propósito distinto:
 
 | Nivel | Qué es | Tamaño aproximado | Dónde vive | Para qué sirve |
 |---|---|---|---|---|
-| **Épica** | Una capacidad grande del negocio | El trabajo de una persona en un sprint | Herramienta de seguimiento | **Asignar**: cada estudiante tiene al menos una por sprint |
-| **Historia de usuario (HU)** | Algo que un usuario puede hacer y le da valor, con criterios de aceptación | Días; cabe en una semana | Herramienta de seguimiento | **Planear y seguir**: se estima, se revisa en la weekly y allí se aprueban las HU nuevas |
+| **Épica** | Una capacidad grande del negocio | El trabajo de una persona en un sprint | Herramienta de seguimiento y repositorio | **Asignar**: cada estudiante tiene al menos una por sprint |
+| **Historia de usuario (HU)** | Algo que un usuario puede hacer y le da valor, con criterios de aceptación | Días; cabe en una semana | Herramienta de seguimiento y repositorio | **Planear y seguir**: se estima, se revisa en la weekly y allí se aprueban las HU nuevas |
 | **Especificación** | La descripción verificable del comportamiento del sistema para esa HU: escenarios, criterios, reglas de negocio, casos límite y requisitos no funcionales | Una HU o un grupo pequeño de HU muy relacionadas | Repositorio | **Construir y verificar**: de ella salen el plan, las tareas, la implementación con el agente y las pruebas manuales |
 
 **Cómo se agrupan las HU en una especificación:**
@@ -55,7 +55,7 @@ El trabajo se organiza en tres niveles, cada uno con un propósito distinto:
 
 **"Funcionalidad" no es un nivel aparte.** Es la palabra general para lo que el sistema le entrega al usuario: lo que describe una especificación y se construye, prueba y despliega completo. En el programa y en las guías se usan épica, HU y especificación.
 
-**Trazabilidad:** épica → HU con criterios de aceptación → especificación → plan y tareas del agente → PR revisado por alguien distinto del autor → pruebas manuales. En la herramienta de seguimiento se ven las épicas y las HU; las tareas del agente quedan en el repositorio. Cada especificación y cada PR indican a qué HU pertenecen.
+**Trazabilidad:** épica → HU con criterios de aceptación → especificación → plan y tareas del agente → PR revisado por alguien distinto del autor → pruebas manuales. Las épicas y las HU las crea el equipo de forma manual y luego las refina con la IA. Están en la herramienta de seguimiento, para el seguimiento, y en el repositorio, porque el agente las necesita. Los cambios que surgen en el desarrollo se llevan a la herramienta de seguimiento. Las tareas del agente quedan solo en el repositorio. Cada especificación y cada PR indican a qué HU pertenecen.
 
 ## 4. Pruebas y despliegue manuales
 
