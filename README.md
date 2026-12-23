@@ -20,6 +20,10 @@ Material de trabajo para el montaje del curso **Arquitectura e Ingeniería de So
 - [Ver la presentación en línea](https://monrojgit.github.io/pbl/Unidad%201%20-%20Conformaci%C3%B3n%20de%20equipo%20y%20gesti%C3%B3n%20de%20proyectos/Presentaci%C3%B3n%20gesti%C3%B3n%20de%20proyectos/slides/gestion-ia-pbl/gestion-ia-pbl.html)
 - [Plan de la presentación](Unidad%201%20-%20Conformaci%C3%B3n%20de%20equipo%20y%20gesti%C3%B3n%20de%20proyectos/Presentaci%C3%B3n%20gesti%C3%B3n%20de%20proyectos/spec/gestion-ia-pbl-plan.md)
 
+## Planeación Unidad 1
+
+- [Reporte de ajustes de la Unidad 1](https://monrojgit.github.io/pbl/documento.html?d=unidad1) ([archivo .md](Unidad%201%20-%20Conformaci%C3%B3n%20de%20equipo%20y%20gesti%C3%B3n%20de%20proyectos/Reporte%20de%20ajustes%20Unidad%201.md)): lo ya ajustado, lo que falta en el programa y el planeador, propuesta de sesiones y puntos por decidir.
+
 ## Planeación Unidad 5
 
 - [Reporte de ajustes de la Unidad 5](https://monrojgit.github.io/pbl/documento.html?d=unidad5) ([archivo .md](Unidad%205%20-%20Aspectos%20de%20calidad%20en%20el%20SW/Reporte%20de%20ajustes%20Unidad%205.md)): comparación del programa con el planeador, propuesta de sesiones y puntos por decidir.
